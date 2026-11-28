@@ -15,13 +15,13 @@
 <link href="manifest.json" rel="manifest"/>
 <title>VoleyFit Pro · Rutina 7 Días, Vóley &amp; Examen Físico</title>
 <script>
-    // SISTEMA DE CONTROL DE VERSIONES Y AUTO-ACTUALIZACIÓN VOLEYFIT PRO V13
-    const APP_VERSION = 'v13';
+    // SISTEMA DE CONTROL DE VERSIONES Y AUTO-ACTUALIZACIÓN VOLEYFIT PRO V14
+    const APP_VERSION = 'v14';
 
     // 1. Registro y actualización inmediata del Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('./sw.js?v=13').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=14').then(function(reg) {
           reg.update(); // Forzar chequeo de nueva versión en cada carga
           reg.addEventListener('updatefound', function() {
             var newWorker = reg.installing;
@@ -1279,12 +1279,169 @@
     .alt-video-btn:hover {
       text-decoration: underline;
     }
+
+    /* Mejoras v14: Badges Bitácora en Tarjetas, Timer Pro, Bitácora Pro y Nutrición */
+    .ex-chip-logged {
+      font-size: 0.65rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .ex-chip-ready {
+      font-size: 0.65rem;
+      font-weight: 800;
+      background: rgba(249, 115, 22, 0.2);
+      color: #fdba74;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(249, 115, 22, 0.45);
+    }
+    .timer-bar {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .timer-bar.ringing {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
+    }
+    .timer-toast {
+      position: fixed;
+      bottom: calc(74px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #065f46, #0f172a);
+      border: 1px solid #10b981;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      z-index: 120;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 24px);
+    }
+    .timer-toast.show { display: flex; }
+    .tracker-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px;
+    }
+    .tracker-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tracker-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .tracker-btn.primary {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    .tracker-btn.active {
+      background: var(--accent-orange);
+      border-color: transparent;
+      color: #fff;
+    }
+    .tracker-search {
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: #fff;
+      font-size: 0.78rem;
+      outline: none;
+    }
+    .tracker-search:focus { border-color: var(--accent-blue); }
+    .tracker-entry-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .mini-icon-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-secondary);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+    .mini-icon-btn.danger {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.25);
+    }
+    .surplus-check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .surplus-check-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    .surplus-check-item.done {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.1);
+      color: #a7f3d0;
+    }
+    @media print {
+      .app-header, .bottom-bar, .timer-bar, .tabs-nav, #updateNotificationBanner, .timer-toast, .reset-day-btn, .log-weight-btn, .video-link-btn, .alt-video-btn, .warmup-video-btn, .ex-check-circle, .ex-compact-arrow, .tracker-toolbar, #tab-tracker, #tab-medical form {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding-bottom: 0 !important;
+      }
+      .app-container * {
+        color: #111827 !important;
+        text-shadow: none !important;
+        box-shadow: none !important;
+      }
+      .day-view-block, .tab-pane, .warmup-content { display: block !important; }
+      .ex-compact-body { display: block !important; background: #ffffff !important; }
+      .ex-compact-card, .day-header-card, .profile-card, .form-card, .exercise-card, .warmup-box, .alt-block, .ex-section-box, .ex-biofeedback-box, .ex-mistakes-box, .ex-params-grid, .profile-stat, .prematch-routine-card, .prematch-step-box {
+        background: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+    }
 </style>
 </head>
 <body>
   <!-- Banner flotante de auto-actualización disponible -->
   <div id="updateNotificationBanner" style="display:none; position:fixed; top:0; left:0; right:0; background:linear-gradient(90deg, #10b981, #0284c7); color:#ffffff; padding:10px 14px; text-align:center; font-size:0.75rem; font-weight:800; z-index:999999; box-shadow:0 4px 16px rgba(0,0,0,0.6); align-items:center; justify-content:center; gap:10px;">
-    <span>🚀 ¡Nueva versión disponible (v13)!</span>
+    <span>🚀 ¡Nueva versión disponible (v14)!</span>
     <button onclick="forceAppUpdate(false)" style="background:#ffffff; color:#0f172a; border:none; padding:4px 10px; border-radius:12px; font-weight:800; cursor:pointer; font-size:0.72rem;">Actualizar Ahora</button>
   </div>
 
@@ -1301,9 +1458,9 @@
 </div>
 </div>
 <div class="user-pill" style="display:flex; align-items:center; gap:8px;">
-<span>1.72 m · 55.3 kg · 8.8% Grasa</span>
-<button onclick="forceAppUpdate(false)" style="background: linear-gradient(135deg, #10b981, #0284c7); border: none; color: #ffffff; font-size: 0.68rem; font-weight: 800; padding: 4px 10px; border-radius: 12px; cursor: pointer; box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); display: flex; align-items: center; gap: 4px;" title="Forzar recarga de última versión v13">
-          🔄 Actualizar v13
+<span id="headerUserStats">1.72 m · 55.3 kg · 8.8% Grasa</span>
+<button onclick="forceAppUpdate(false)" style="background: linear-gradient(135deg, #10b981, #0284c7); border: none; color: #ffffff; font-size: 0.68rem; font-weight: 800; padding: 4px 10px; border-radius: 12px; cursor: pointer; box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); display: flex; align-items: center; gap: 4px;" title="Forzar recarga de última versión v14">
+          🔄 Actualizar v14
         </button>
 </div>
 </div>
@@ -1312,7 +1469,7 @@
 <!-- Card de Perfil & Objetivos -->
 <div class="profile-card" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); border: 1px solid rgba(129, 140, 248, 0.3);">
 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
-<span class="day-tag" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); font-size: 0.65rem; font-weight: 800;">
+<span class="day-tag" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); font-size: 0.65rem; font-weight: 800;" id="profileExamDateTag">
           INFORME NUTRI QALY · 05/11/2026
         </span>
 <span style="font-size: 0.72rem; color: #a5b4fc; font-weight: 700;">
@@ -1328,15 +1485,15 @@
 <div class="profile-grid" style="grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 6px; margin-top: 10px;">
 <div class="profile-stat">
 <div class="lbl">Peso Real</div>
-<div class="val" style="color: #38bdf8;">55.3 kg</div>
+<div class="val" id="statWeight" style="color: #38bdf8;">55.3 kg</div>
 </div>
 <div class="profile-stat">
 <div class="lbl">% Grasa (PBF)</div>
-<div class="val" style="color: #f59e0b;">8.8% <span style="font-size:0.65rem; color:#94a3b8;">(4.9kg)</span></div>
+<div class="val" id="statFat" style="color: #f59e0b;">8.8% <span style="font-size:0.65rem; color:#94a3b8;">(4.9kg)</span></div>
 </div>
 <div class="profile-stat">
 <div class="lbl">Músculo (SMM)</div>
-<div class="val" style="color: #10b981;">28.3 kg</div>
+<div class="val" id="statMuscle" style="color: #10b981;">28.3 kg</div>
 </div>
 <div class="profile-stat">
 <div class="lbl">Meta Clínica</div>
@@ -1364,19 +1521,22 @@
 <!-- TAB 1: RUTINA 7 DÍAS -->
 <section class="tab-pane" id="tab-workout" style="display: block;">
 <!-- Temporizador Flotante de Descanso -->
-<div class="timer-bar">
+<div class="timer-bar" id="timerBar">
 <div>
 <div style="font-size: 0.58rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Descanso</div>
 <div class="timer-display" id="timerDisplay">01:30</div>
 </div>
 <div class="timer-presets">
-<button class="preset-btn" onclick="setTimerSeconds(60)">60s</button>
+<button class="preset-btn" id="pbtn-45" onclick="setTimerSeconds(45)">45s</button>
+<button class="preset-btn" id="pbtn-60" onclick="setTimerSeconds(60)">60s</button>
 <button class="preset-btn active" id="pbtn-90" onclick="setTimerSeconds(90)">90s</button>
-<button class="preset-btn" onclick="setTimerSeconds(120)">120s</button>
+<button class="preset-btn" id="pbtn-120" onclick="setTimerSeconds(120)">120s</button>
 </div>
 <div class="timer-controls">
+<button class="timer-btn" onclick="adjustTimerSeconds(-15)" title="Restar 15 segundos" style="width:auto; padding:0 7px; font-size:0.7rem; font-weight:800;">-15s</button>
 <button class="timer-btn primary" id="timerToggleBtn" onclick="toggleTimer()">▶</button>
 <button class="timer-btn" onclick="resetTimer()">↺</button>
+<button class="timer-btn" onclick="adjustTimerSeconds(15)" title="Sumar 15 segundos" style="width:auto; padding:0 7px; font-size:0.7rem; font-weight:800;">+15s</button>
 </div>
 </div>
 <!-- Selector de Días 1 al 7 -->
@@ -1516,11 +1676,11 @@
 <div class="ex-compact-info">
 <div class="ex-compact-title">
 <span class="ex-compact-num">#1</span>
-<span class="ex-compact-name">Press de Banca con Mancuernas en Banco Plano</span>
+<span class="ex-compact-name">Press de Banca Plano con Barra (o Mancuernas)</span>
 </div>
 <div class="ex-compact-sub">
-<span class="ex-chip-sets">4 series · 10 - 12 reps</span>
-<span class="ex-chip-weight">6 kg a 8 kg por mancuerna</span>
+<span class="ex-chip-sets">4 series · 8 - 12 reps</span>
+<span class="ex-chip-weight">30 kg con barra (o 12–14 kg c/manc)</span>
 <span class="ex-chip-muscle">Pectoral Mayor</span>
 </div>
 </div>
@@ -1529,43 +1689,43 @@
 <div class="ex-compact-body" id="body-d1-ex1" style="display: none;">
 <div class="ex-params-grid">
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">4 series</div></div>
-<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">10 - 12 reps</div></div>
-<div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">90 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">6 kg a 8 kg por mancuerna</div></div>
+<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">8 - 12 reps</div></div>
+<div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">90 - 120 seg</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">30 kg con barra (meta 32.5–35 kg al lograr 12 reps)</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
-<div class="ex-sec-text">Acuéstate con escápulas retraídas y firmes contra el banco. Baja las mancuernas en 2-3 segundos con los codos en flecha a 45°-60° respecto al cuerpo hasta rozar la línea media del pecho. Empuja en arco natural sin chocar las mancuernas arriba.</div>
+<div class="ex-sec-text">Acuéstate con ojos bajo la barra, escápulas retraídas y pies firmes en el suelo. Agarra la barra ligeramente más ancho que los hombros. Baja controlando en 2-3 segundos hasta rozar la línea media-baja del pecho con codos en flecha a 45°-60°. Empuja firme hacia arriba (si usas mancuernas: 12-14 kg por mano sin chocarlas arriba).</div>
 </div>
 <div class="ex-biofeedback-box">
 <div class="ex-sec-title" style="color:#34d399;">💡 ¿Cómo saber si lo estás haciendo bien?</div>
 <ul class="ex-check-list">
-<li>✓ Sientes congestión y ardor directo en el centro y parte superior del pecho al empujar.</li><li>✓ Tus antebrazos se mantienen perfectamente verticales perpendiculares al suelo en todo el recorrido.</li><li>✓ NO sientes pinchazos en la parte frontal del hombro (los codos no están abiertos a 90°).</li>
+<li>✓ Sientes congestión y ardor directo en el centro y parte superior del pecho al empujar.</li><li>✓ Tus antebrazos se mantienen perfectamente verticales perpendiculares al suelo en el punto bajo.</li><li>✓ NO sientes pinchazos en la parte frontal del hombro (los codos no están abiertos a 90°).</li>
 </ul>
 </div>
 <div class="ex-mistakes-box">
 <div class="ex-sec-title" style="color:#f87171;">⚠️ Errores comunes a evitar</div>
 <ul class="ex-mistake-list">
-<li>✗ Abrir los codos a 90° en cruz (lesivo para la cápsula del hombro y manguito rotador).</li><li>✗ Chocar las mancuernas arriba perdiendo la tensión muscular continua en el pecho.</li><li>✗ Arquear en exceso la espalda baja despegando los glúteos del banco.</li>
+<li>✗ Abrir los codos a 90° en cruz (lesivo para la cápsula del hombro y manguito rotador).</li><li>✗ Rebotar la barra contra el esternón en lugar de controlar el roce limpio.</li><li>✗ Despegar los glúteos del banco arqueando en exceso la espalda baja.</li>
 </ul>
 </div>
 <div class="ex-actions-bar">
-<a class="video-link-btn" href="https://www.youtube.com/results?search_query=Press+de+Banca+con+Mancuernas+en+Banco+Plano+tecnica" rel="noopener noreferrer" target="_blank">
+<a class="video-link-btn" href="https://www.youtube.com/results?search_query=press+de+banca+plano+con+barra+tecnica+correcta" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d1-ex1', 'Press de Banca con Mancuernas en Banco Plano')">
+<button class="log-weight-btn" onclick="openLogModal('d1-ex1', 'Press de Banca Plano con Barra (o Mancuernas)', 8, 12)">
             📝 Anotar Peso
           </button>
 </div>
 <div class="alt-block dumbbell-alt">
 <div class="alt-header">
 <span class="alt-badge">🏋️ Plan B: Alternativa Mancuernas / Piso</span>
-<span class="alt-condition">(Si material ocupado)</span>
+<span class="alt-condition">(Si banco de barra ocupado)</span>
 </div>
-<div class="alt-name"><strong>Floor Press con Mancuernas (Press en el Suelo)</strong></div>
-<div class="alt-technique"><strong>Técnica:</strong> Acuéstate boca arriba en el suelo con rodillas flexionadas. Baja hasta que los tríceps toquen suavemente el suelo y empuja explosivo. Protege al 100% los hombros.</div>
-<div class="alt-bio"><strong>Sensación correcta:</strong> Toque suave en el suelo sin rebotar, máxima contracción de pecho arriba.</div>
-<a class="alt-video-btn" href="https://www.youtube.com/results?search_query=floor+press+con+mancuernas+tecnica" rel="noopener noreferrer" target="_blank">
+<div class="alt-name"><strong>Press Plano con Mancuernas (12–14 kg c/u) o Floor Press</strong></div>
+<div class="alt-technique"><strong>Técnica:</strong> Misma retracción escapular y codos a 45°. Si tampoco hay banco libre, acuéstate en colchoneta haciendo Floor Press hasta tocar suave los tríceps en el suelo.</div>
+<div class="alt-bio"><strong>Sensación correcta:</strong> Mayor amplitud de estiramiento en el pecho con mancuernas sin chocarlas arriba.</div>
+<a class="alt-video-btn" href="https://www.youtube.com/results?search_query=press+banca+con+mancuernas+plano+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
 </div>
@@ -1597,8 +1757,8 @@
 <span class="ex-compact-name">Jalón al Pecho en Polea Alta (Lat Pulldown)</span>
 </div>
 <div class="ex-compact-sub">
-<span class="ex-chip-sets">4 series · 10 - 12 reps</span>
-<span class="ex-chip-weight">20 kg a 25 kg en placas</span>
+<span class="ex-chip-sets">4 series · 8 - 12 reps</span>
+<span class="ex-chip-weight">11 kg a 15 kg (tu marca: 11 kg · buscar 10-12 reps)</span>
 <span class="ex-chip-muscle">Dorsal Ancho</span>
 </div>
 </div>
@@ -1607,9 +1767,9 @@
 <div class="ex-compact-body" id="body-d1-ex2" style="display: none;">
 <div class="ex-params-grid">
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">4 series</div></div>
-<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">10 - 12 reps</div></div>
+<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">8 - 12 reps</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">90 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">20 kg a 25 kg en placas</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">11 kg a 15 kg en selector (subir al lograr 12 reps)</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -1631,7 +1791,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Jalón+al+Pecho+en+Polea+Alta+(Lat+Pulldown)+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d1-ex2', 'Jalón al Pecho en Polea Alta (Lat Pulldown)')">
+<button class="log-weight-btn" onclick="openLogModal('d1-ex2', 'Jalón al Pecho en Polea Alta (Lat Pulldown)', 8, 12)">
             📝 Anotar Peso
           </button>
 </div>
@@ -1675,8 +1835,8 @@
 <span class="ex-compact-name">Press Militar Sentado con Mancuernas</span>
 </div>
 <div class="ex-compact-sub">
-<span class="ex-chip-sets">4 series · 10 - 12 reps</span>
-<span class="ex-chip-weight">4 kg a 6 kg por mancuerna</span>
+<span class="ex-chip-sets">4 series · 8 - 12 reps</span>
+<span class="ex-chip-weight">8 kg a 10 kg por mancuerna (11 reps → ¡cerca de subir!)</span>
 <span class="ex-chip-muscle">Deltoides Anterior</span>
 </div>
 </div>
@@ -1685,9 +1845,9 @@
 <div class="ex-compact-body" id="body-d1-ex3" style="display: none;">
 <div class="ex-params-grid">
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">4 series</div></div>
-<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">10 - 12 reps</div></div>
+<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">8 - 12 reps</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">90 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">4 kg a 6 kg por mancuerna</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">8 kg a 10 kg por mancuerna</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -1709,7 +1869,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Press+Militar+Sentado+con+Mancuernas+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d1-ex3', 'Press Militar Sentado con Mancuernas')">
+<button class="log-weight-btn" onclick="openLogModal('d1-ex3', 'Press Militar Sentado con Mancuernas', 8, 12)">
             📝 Anotar Peso
           </button>
 </div>
@@ -1753,8 +1913,8 @@
 <span class="ex-compact-name">Remo en Polea Baja con Agarre Neutro (Seated Cable Row)</span>
 </div>
 <div class="ex-compact-sub">
-<span class="ex-chip-sets">4 series · 10 - 12 reps</span>
-<span class="ex-chip-weight">20 kg a 25 kg en placas</span>
+<span class="ex-chip-sets">4 series · 8 - 12 reps</span>
+<span class="ex-chip-weight">29 kg a 32.5 kg en placas (11 reps → ¡cerca de subir!)</span>
 <span class="ex-chip-muscle">Espalda Media</span>
 </div>
 </div>
@@ -1763,9 +1923,9 @@
 <div class="ex-compact-body" id="body-d1-ex4" style="display: none;">
 <div class="ex-params-grid">
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">4 series</div></div>
-<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">10 - 12 reps</div></div>
+<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">8 - 12 reps</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">90 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">20 kg a 25 kg en placas</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">29 kg a 32.5 kg en placas</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -1787,7 +1947,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Remo+en+Polea+Baja+con+Agarre+Neutro+(Seated+Cable+Row)+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d1-ex4', 'Remo en Polea Baja con Agarre Neutro (Seated Cable Row)')">
+<button class="log-weight-btn" onclick="openLogModal('d1-ex4', 'Remo en Polea Baja con Agarre Neutro (Seated Cable Row)', 8, 12)">
             📝 Anotar Peso
           </button>
 </div>
@@ -1832,7 +1992,7 @@
 </div>
 <div class="ex-compact-sub">
 <span class="ex-chip-sets">4 series · 12 - 15 reps</span>
-<span class="ex-chip-weight">10 kg a 15 kg en placas</span>
+<span class="ex-chip-weight">12.5 kg a 17.5 kg en placas (progresión controlada)</span>
 <span class="ex-chip-muscle">Deltoides Posterior</span>
 </div>
 </div>
@@ -1843,7 +2003,7 @@
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">4 series</div></div>
 <div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">12 - 15 reps</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">60 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">10 kg a 15 kg en placas</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">12.5 kg a 17.5 kg en placas</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -1865,7 +2025,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Face+Pull+con+Cuerda+en+Polea+Alta+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d1-ex5', 'Face Pull con Cuerda en Polea Alta')">
+<button class="log-weight-btn" onclick="openLogModal('d1-ex5', 'Face Pull con Cuerda en Polea Alta', 12, 15)">
             📝 Anotar Peso
           </button>
 </div>
@@ -1875,7 +2035,7 @@
 <span class="alt-condition">(Si material ocupado)</span>
 </div>
 <div class="alt-name"><strong>Pájaros con Mancuernas Inclinado (Rear Delt Fly)</strong></div>
-<div class="alt-technique"><strong>Técnica:</strong> Inclina el torso a 45° con espalda recta. Con mancuernas ligeras (2-4 kg), abre los brazos en cruz con codos semi-flexionados.</div>
+<div class="alt-technique"><strong>Técnica:</strong> Inclina el torso a 45° con espalda recta. Con mancuernas ligeras (3-5 kg), abre los brazos en cruz con codos semi-flexionados.</div>
 <div class="alt-bio"><strong>Sensación correcta:</strong> Focalización pura en el deltoides posterior sin balanceo del tronco.</div>
 <a class="alt-video-btn" href="https://www.youtube.com/results?search_query=pajaros+con+mancuernas+deltoides+posterior" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
@@ -1909,8 +2069,8 @@
 <span class="ex-compact-name">Elevaciones Laterales con Mancuernas</span>
 </div>
 <div class="ex-compact-sub">
-<span class="ex-chip-sets">4 series · 12 - 15 reps</span>
-<span class="ex-chip-weight">3 kg a 4 kg por mancuerna (¡técnica estricta!)</span>
+<span class="ex-chip-sets">4 series · 10 - 12 reps</span>
+<span class="ex-chip-weight">6 kg por mancuerna (9 reps → meta 12 limpias)</span>
 <span class="ex-chip-muscle">Deltoides Lateral (Hombros Anchos 3D)</span>
 </div>
 </div>
@@ -1919,9 +2079,9 @@
 <div class="ex-compact-body" id="body-d1-ex6" style="display: none;">
 <div class="ex-params-grid">
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">4 series</div></div>
-<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">12 - 15 reps</div></div>
+<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">10 - 12 reps</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">60 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">3 kg a 4 kg por mancuerna (¡técnica estricta!)</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">6 kg por mancuerna (¡técnica estricta!)</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -1943,7 +2103,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Elevaciones+Laterales+con+Mancuernas+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d1-ex6', 'Elevaciones Laterales con Mancuernas')">
+<button class="log-weight-btn" onclick="openLogModal('d1-ex6', 'Elevaciones Laterales con Mancuernas', 10, 12)">
             📝 Anotar Peso
           </button>
 </div>
@@ -2108,7 +2268,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Saltos+con+Contramovimiento+(Countermovement+Jumps+-+CMJ)+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d2-ex1', 'Saltos con Contramovimiento (Countermovement Jumps - CMJ)')">
+<button class="log-weight-btn" onclick="openLogModal('d2-ex1', 'Saltos con Contramovimiento (Countermovement Jumps - CMJ)', 5, 5)">
             📝 Anotar Peso
           </button>
 </div>
@@ -2152,8 +2312,8 @@
 <span class="ex-compact-name">Prensa a 45° o Sentadilla Hack / Smith (Intensity Gym)</span>
 </div>
 <div class="ex-compact-sub">
-<span class="ex-chip-sets">4 series · 8 - 10 reps</span>
-<span class="ex-chip-weight">40 kg a 50 kg en discos (ajustar según fuerza)</span>
+<span class="ex-chip-sets">4 series · 8 - 12 reps</span>
+<span class="ex-chip-weight">55 kg a 65 kg en discos (¡50 kg x 12 superado!)</span>
 <span class="ex-chip-muscle">Cuádriceps (Vasto Interno/Externo)</span>
 </div>
 </div>
@@ -2162,9 +2322,9 @@
 <div class="ex-compact-body" id="body-d2-ex2" style="display: none;">
 <div class="ex-params-grid">
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">4 series</div></div>
-<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">8 - 10 reps</div></div>
+<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">8 - 12 reps</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">90 - 120 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">40 kg a 50 kg en discos (ajustar según fuerza)</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">55 kg a 65 kg en discos (progresión desde 50 kg)</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -2186,7 +2346,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Prensa+a+45°+o+Sentadilla+Hack+/+Smith+(Intensity+Gym)+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d2-ex2', 'Prensa a 45° o Sentadilla Hack / Smith (Intensity Gym)')">
+<button class="log-weight-btn" onclick="openLogModal('d2-ex2', 'Prensa a 45° o Sentadilla Hack / Smith (Intensity Gym)', 8, 12)">
             📝 Anotar Peso
           </button>
 </div>
@@ -2231,7 +2391,7 @@
 </div>
 <div class="ex-compact-sub">
 <span class="ex-chip-sets">3 series · 8 - 10 reps por pierna</span>
-<span class="ex-chip-weight">4 kg a 6 kg por mancuerna</span>
+<span class="ex-chip-weight">8 kg a 10 kg por mancuerna</span>
 <span class="ex-chip-muscle">Glúteo Mayor</span>
 </div>
 </div>
@@ -2242,7 +2402,7 @@
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">3 series</div></div>
 <div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">8 - 10 reps por pierna</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">90 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">4 kg a 6 kg por mancuerna</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">8 kg a 10 kg por mancuerna</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -2264,7 +2424,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Sentadilla+Búlgara+con+Mancuernas+(Bulgarian+Split+Squat)+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d2-ex3', 'Sentadilla Búlgara con Mancuernas (Bulgarian Split Squat)')">
+<button class="log-weight-btn" onclick="openLogModal('d2-ex3', 'Sentadilla Búlgara con Mancuernas (Bulgarian Split Squat)', 8, 10)">
             📝 Anotar Peso
           </button>
 </div>
@@ -2305,11 +2465,11 @@
 <div class="ex-compact-info">
 <div class="ex-compact-title">
 <span class="ex-compact-num">#4</span>
-<span class="ex-compact-name">Hip Thrust con Barra o Mancuerna en Banco</span>
+<span class="ex-compact-name">Hip Thrust en Máquina (Glute Drive / Empuje de Cadera)</span>
 </div>
 <div class="ex-compact-sub">
 <span class="ex-chip-sets">3 series · 10 - 12 reps</span>
-<span class="ex-chip-weight">20 kg a 30 kg en barra acolchada o mancuerna pesada</span>
+<span class="ex-chip-weight">7.5 kg a 10 kg por lado/selector (12 reps logradas → ¡subir!)</span>
 <span class="ex-chip-muscle">Glúteos (Motor principal de la extensión de cadera)</span>
 </div>
 </div>
@@ -2320,47 +2480,47 @@
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">3 series</div></div>
 <div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">10 - 12 reps</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">90 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">20 kg a 30 kg en barra acolchada o mancuerna pesada</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">10 kg a 12.5 kg (progresión desde 7.5 kg x 12)</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
-<div class="ex-sec-text">Espalda alta apoyada en el borde del banco justo debajo de las escápulas. Mancuerna o barra sobre las caderas. Empuja desde los talones hasta alinear rodillas, caderas y hombros en tabla horizontal apretando glúteos 1-2 segundos arriba con barbilla al pecho.</div>
+<div class="ex-sec-text">Siéntate en la máquina y apoya la espalda alta sobre el respaldo pivotante (justo bajo los omóplatos). Ajusta el cinturón o rodillo acolchado firmemente sobre los pliegues de la cadera (no en el abdomen blando). Coloca los pies en la plataforma al ancho de hombros, desbloquea el seguro lateral y empuja desde los talones hasta alinear rodillas, caderas y hombros en tabla horizontal manteniendo la barbilla al pecho y apretando glúteos 1-2 segundos arriba. Traba el seguro antes de soltar el peso.</div>
 </div>
 <div class="ex-biofeedback-box">
 <div class="ex-sec-title" style="color:#34d399;">💡 ¿Cómo saber si lo estás haciendo bien?</div>
 <ul class="ex-check-list">
-<li>✓ Sientes una contracción máxima en los glúteos en el punto alto.</li><li>✓ Tus espinillas quedan completamente verticales perpendiculares al suelo a 90°.</li><li>✓ La barbilla se mantiene pegada al pecho mirando al frente (no dejes caer la cabeza atrás).</li>
+<li>✓ Sientes una contracción máxima y aislada en ambos glúteos en el punto alto.</li><li>✓ Tus espinillas quedan perpendiculares a la plataforma/suelo (90°) al extender arriba.</li><li>✓ La cintura y costillas se mueven como un bloque único (sin quebrar la espalda baja ni dejar caer la cabeza atrás).</li>
 </ul>
 </div>
 <div class="ex-mistakes-box">
 <div class="ex-sec-title" style="color:#f87171;">⚠️ Errores comunes a evitar</div>
 <ul class="ex-mistake-list">
-<li>✗ Arquear la espalda baja en exceso en lugar de bascular la pelvis hacia arriba.</li><li>✗ Pies demasiado lejos (activa solo isquios) o demasiado cerca (sobrecarga rodillas).</li><li>✗ Subir rápido sin hacer la pausa de 1-2 segundos arriba.</li>
+<li>✗ Arquear la zona lumbar al final del recorrido en lugar de hacer retroversión pélvica.</li><li>✗ Colocar el cinturón/almohadilla muy arriba (aplasta costillas) o muy abajo sobre los muslos.</li><li>✗ Dejar caer el carro de golpe sin controlar la bajada de 2-3 segundos ni trabar el seguro.</li>
 </ul>
 </div>
 <div class="ex-actions-bar">
-<a class="video-link-btn" href="https://www.youtube.com/results?search_query=Hip+Thrust+con+Barra+o+Mancuerna+en+Banco+tecnica" rel="noopener noreferrer" target="_blank">
+<a class="video-link-btn" href="https://www.youtube.com/results?search_query=hip+thrust+en+maquina+glute+drive+tecnica+correcta" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d2-ex4', 'Hip Thrust con Barra o Mancuerna en Banco')">
+<button class="log-weight-btn" onclick="openLogModal('d2-ex4', 'Hip Thrust en Máquina (Glute Drive)', 10, 12)">
             📝 Anotar Peso
           </button>
 </div>
 <div class="alt-block dumbbell-alt">
 <div class="alt-header">
-<span class="alt-badge">🏋️ Plan B: Alternativa Mancuernas / Piso</span>
-<span class="alt-condition">(Si material ocupado)</span>
+<span class="alt-badge">🏋️ Plan B: Alternativa Libre / Banco</span>
+<span class="alt-condition">(Si la máquina está ocupada)</span>
 </div>
-<div class="alt-name"><strong>Puente de Glúteos en el Suelo con Mancuerna Pesada (Glute Bridge)</strong></div>
-<div class="alt-technique"><strong>Técnica:</strong> Acuéstate boca arriba en suelo con rodillas flexionadas y pies planos. Apoya la mancuerna en la pelvis y elévate apretando glúteos 2 segundos.</div>
-<div class="alt-bio"><strong>Sensación correcta:</strong> Extensión pura de cadera sin necesidad de banco ni máquinas.</div>
-<a class="alt-video-btn" href="https://www.youtube.com/results?search_query=puente+de+gluteo+con+mancuerna+en+suelo+tecnica" rel="noopener noreferrer" target="_blank">
+<div class="alt-name"><strong>Hip Thrust con Barra o Mancuerna en Banco / Glute Bridge en Suelo</strong></div>
+<div class="alt-technique"><strong>Técnica:</strong> Apoya la espalda alta en banco plano con colchoneta/mancuerna pesada sobre la cadera y empuja desde talones manteniendo espinillas a 90°.</div>
+<div class="alt-bio"><strong>Sensación correcta:</strong> Misma extensión pura de cadera con pausa de 2 segundos arriba.</div>
+<a class="alt-video-btn" href="https://www.youtube.com/results?search_query=hip+thrust+con+mancuerna+o+barra+en+banco+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
 </div>
 <div class="alt-block cable-alt">
 <div class="alt-header">
-<span class="alt-badge cable">🔄 Plan C: Alternativa Libre / Polea</span>
+<span class="alt-badge cable">🔄 Plan C: Alternativa Polea</span>
 <span class="alt-condition">(Variante complementaria)</span>
 </div>
 <div class="alt-name"><strong>Patada de Glúteo en Polea Baja con Tobillera o Cable Pull-Through</strong></div>
@@ -2387,7 +2547,7 @@
 </div>
 <div class="ex-compact-sub">
 <span class="ex-chip-sets">4 series · 12 - 15 reps</span>
-<span class="ex-chip-weight">25 kg a 35 kg en máquina o con mancuernas</span>
+<span class="ex-chip-weight">35 kg a 45 kg en máquina (o mancuernas de 12–14 kg)</span>
 <span class="ex-chip-muscle">Gastrocnemio (Gemelos)</span>
 </div>
 </div>
@@ -2398,7 +2558,7 @@
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">4 series</div></div>
 <div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">12 - 15 reps</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">60 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">25 kg a 35 kg en máquina o con mancuernas</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">35 kg a 45 kg en máquina o con mancuernas</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -2420,7 +2580,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Elevación+de+Talones+de+Pie+en+Máquina+o+Escalón+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d2-ex5', 'Elevación de Talones de Pie en Máquina o Escalón')">
+<button class="log-weight-btn" onclick="openLogModal('d2-ex5', 'Elevación de Talones de Pie en Máquina o Escalón', 12, 15)">
             📝 Anotar Peso
           </button>
 </div>
@@ -2465,8 +2625,8 @@
 </div>
 <div class="ex-compact-sub">
 <span class="ex-chip-sets">3 series · 12 - 15 reps</span>
-<span class="ex-chip-weight">15 kg a 25 kg en placas</span>
-<span class="ex-chip-muscle">Cuádriceps Aislado (Recto Femoral</span>
+<span class="ex-chip-weight">25 kg a 35 kg en placas</span>
+<span class="ex-chip-muscle">Cuádriceps Aislado (Recto Femoral)</span>
 </div>
 </div>
 <div class="ex-compact-arrow" id="arrow-d2-ex6">▼</div>
@@ -2476,7 +2636,7 @@
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">3 series</div></div>
 <div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">12 - 15 reps</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">60 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">15 kg a 25 kg en placas</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">25 kg a 35 kg en placas</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -2498,7 +2658,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Extensión+de+Cuádriceps+en+Máquina+(Leg+Extension+-+Intensity+Gym)+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d2-ex6', 'Extensión de Cuádriceps en Máquina (Leg Extension - Intensity Gym)')">
+<button class="log-weight-btn" onclick="openLogModal('d2-ex6', 'Extensión de Cuádriceps en Máquina (Leg Extension - Intensity Gym)', 12, 15)">
             📝 Anotar Peso
           </button>
 </div>
@@ -2622,7 +2782,7 @@
 </div>
 <div class="ex-compact-sub">
 <span class="ex-chip-sets">4 series · 45 - 60 seg de aguante</span>
-<span class="ex-chip-weight">Peso corporal (o disco de 2.5-5 kg en regazo)</span>
+<span class="ex-chip-weight">Peso corporal (o disco de 5 kg en regazo si ya dominas)</span>
 <span class="ex-chip-muscle">Tendón Rotuliano</span>
 </div>
 </div>
@@ -2633,7 +2793,7 @@
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">4 series</div></div>
 <div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">45 - 60 seg de aguante</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">60 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">Peso corporal (o disco de 2.5-5 kg en regazo)</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">Peso corporal (o disco de 5 kg en regazo)</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -2655,7 +2815,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Isometría+en+Pared+para+Tendón+Rotuliano+(Wall+Sit+a+90°)+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d3-ex1', 'Isometría en Pared para Tendón Rotuliano (Wall Sit a 90°)')">
+<button class="log-weight-btn" onclick="openLogModal('d3-ex1', 'Isometría en Pared para Tendón Rotuliano (Wall Sit a 90°)', 45, 60)">
             📝 Anotar Peso
           </button>
 </div>
@@ -2700,8 +2860,8 @@
 </div>
 <div class="ex-compact-sub">
 <span class="ex-chip-sets">3 series · 12 - 15 reps por lado</span>
-<span class="ex-chip-weight">1 kg a 3 kg con mancuerna pequeña (o disco pequeño)</span>
-<span class="ex-chip-muscle">Manguito Rotador (Infraespinoso</span>
+<span class="ex-chip-weight">2 kg a 3 kg con mancuerna pequeña (técnica estricta)</span>
+<span class="ex-chip-muscle">Manguito Rotador (Infraespinoso)</span>
 </div>
 </div>
 <div class="ex-compact-arrow" id="arrow-d3-ex2">▼</div>
@@ -2711,7 +2871,7 @@
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">3 series</div></div>
 <div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">12 - 15 reps por lado</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">45 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">1 kg a 3 kg con mancuerna pequeña (o disco pequeño)</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">2 kg a 3 kg con mancuerna pequeña</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -2733,7 +2893,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Rotación+Externa+de+Hombro+Tumbado+de+Lado+en+Colchoneta+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d3-ex2', 'Rotación Externa de Hombro Tumbado de Lado en Colchoneta')">
+<button class="log-weight-btn" onclick="openLogModal('d3-ex2', 'Rotación Externa de Hombro Tumbado de Lado en Colchoneta', 12, 15)">
             📝 Anotar Peso
           </button>
 </div>
@@ -2811,7 +2971,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Plancha+Frontal+con+Toque+de+Hombros+en+Colchoneta+(Shoulder+Taps)+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d3-ex3', 'Plancha Frontal con Toque de Hombros en Colchoneta (Shoulder Taps)')">
+<button class="log-weight-btn" onclick="openLogModal('d3-ex3', 'Plancha Frontal con Toque de Hombros en Colchoneta (Shoulder Taps)', 20, 20)">
             📝 Anotar Peso
           </button>
 </div>
@@ -2889,7 +3049,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Bird-Dog+en+Colchoneta+con+Pausa+Isométrica+de+3+Segundos+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d3-ex4', 'Bird-Dog en Colchoneta con Pausa Isométrica de 3 Segundos')">
+<button class="log-weight-btn" onclick="openLogModal('d3-ex4', 'Bird-Dog en Colchoneta con Pausa Isométrica de 3 Segundos', 10, 10)">
             📝 Anotar Peso
           </button>
 </div>
@@ -2967,7 +3127,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Circuito+de+Movilidad+Torácica+&amp;+Caderas+en+Colchoneta+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d3-ex5', 'Circuito de Movilidad Torácica &amp; Caderas en Colchoneta')">
+<button class="log-weight-btn" onclick="openLogModal('d3-ex5', 'Circuito de Movilidad Torácica &amp; Caderas en Colchoneta', 45, 45)">
             📝 Anotar Peso
           </button>
 </div>
@@ -3011,7 +3171,7 @@
 <p>Segundo estímulo de torso de la semana. Énfasis en pecho clavicular, dorsales unilaterales y potencia del tronco para el remate.</p>
 <div class="day-meta-chips">
 <span class="meta-chip" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3);"><strong>⚡ Horario Jueves: 6:30 PM - 7:30 PM (Tarde libre desde las 4 PM)</strong></span>
-<span class="meta-chip">Músculos: <strong>Pecho Superior, Tracción Unilateral, Rotación en Polea &amp; Brazos</strong></span>
+<span class="meta-chip">Músculos: <strong>Pecho Superior, Tracción Unilateral, Rotación en Máquina &amp; Brazos</strong></span>
 <span class="meta-chip">Ejercicios: <strong>5</strong></span>
 <span class="meta-chip">Duración: <strong>45 - 60 min</strong></span>
 </div>
@@ -3090,7 +3250,7 @@
 </div>
 <div class="ex-compact-sub">
 <span class="ex-chip-sets">4 series · 8 - 10 reps</span>
-<span class="ex-chip-weight">6 kg a 8 kg por mancuerna</span>
+<span class="ex-chip-weight">10 kg a 12 kg por mancuerna (proporcional a 30 kg plano)</span>
 <span class="ex-chip-muscle">Pectoral Superior (Haz Clavicular)</span>
 </div>
 </div>
@@ -3101,7 +3261,7 @@
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">4 series</div></div>
 <div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">8 - 10 reps</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">90 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">6 kg a 8 kg por mancuerna</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">10 kg a 12 kg por mancuerna</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -3123,7 +3283,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Press+Inclinado+con+Mancuernas+(30°+de+inclinación)+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d4-ex1', 'Press Inclinado con Mancuernas (30° de inclinación)')">
+<button class="log-weight-btn" onclick="openLogModal('d4-ex1', 'Press Inclinado con Mancuernas (30° de inclinación)', 8, 10)">
             📝 Anotar Peso
           </button>
 </div>
@@ -3164,11 +3324,11 @@
 <div class="ex-compact-info">
 <div class="ex-compact-title">
 <span class="ex-compact-num">#2</span>
-<span class="ex-compact-name">Remo Unilateral con Mancuerna en Banco</span>
+<span class="ex-compact-name">Remo Unilateral (Polea o Mancuerna en Banco)</span>
 </div>
 <div class="ex-compact-sub">
-<span class="ex-chip-sets">4 series · 8 - 10 reps por brazo</span>
-<span class="ex-chip-weight">8 kg a 10 kg por mancuerna</span>
+<span class="ex-chip-sets">4 series · 8 - 12 reps por brazo</span>
+<span class="ex-chip-weight">12 kg a 14 kg por brazo (¡12 reps logradas, listo para subir!)</span>
 <span class="ex-chip-muscle">Dorsal Ancho</span>
 </div>
 </div>
@@ -3177,13 +3337,13 @@
 <div class="ex-compact-body" id="body-d4-ex2" style="display: none;">
 <div class="ex-params-grid">
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">4 series</div></div>
-<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">8 - 10 reps por brazo</div></div>
+<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">8 - 12 reps por brazo</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">75 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">8 kg a 10 kg por mancuerna</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">12 kg a 14 kg por brazo (progresión desde 12 kg x 12)</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
-<div class="ex-sec-text">Una rodilla y mano apoyadas en el banco plano, espalda recta paralela al suelo. Con el brazo libre, jala la mancuerna hacia tu cadera/bolsillo llevando el codo hacia el techo y rozando las costillas.</div>
+<div class="ex-sec-text">Puedes hacerlo en polea media unilateral de pie (en zancada estable) o con mancuerna apoyando rodilla y mano en banco plano con espalda recta. Jala hacia tu cadera/bolsillo llevando el codo hacia atrás rozando las costillas sin rotar el tronco.</div>
 </div>
 <div class="ex-biofeedback-box">
 <div class="ex-sec-title" style="color:#34d399;">💡 ¿Cómo saber si lo estás haciendo bien?</div>
@@ -3201,7 +3361,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Remo+Unilateral+con+Mancuerna+en+Banco+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d4-ex2', 'Remo Unilateral con Mancuerna en Banco')">
+<button class="log-weight-btn" onclick="openLogModal('d4-ex2', 'Remo Unilateral (Polea o Mancuerna en Banco)', 8, 12)">
             📝 Anotar Peso
           </button>
 </div>
@@ -3242,12 +3402,12 @@
 <div class="ex-compact-info">
 <div class="ex-compact-title">
 <span class="ex-compact-num">#3</span>
-<span class="ex-compact-name">Leñador en Polea Alta a Baja (Cable Woodchopper)</span>
+<span class="ex-compact-name">Máquina de Rotación de Torso (Torso Rotation Machine)</span>
 </div>
 <div class="ex-compact-sub">
-<span class="ex-chip-sets">3 series · 12 reps por lado</span>
-<span class="ex-chip-weight">10 kg a 15 kg en placas</span>
-<span class="ex-chip-muscle">Oblicuos</span>
+<span class="ex-chip-sets">3 series · 12 - 15 reps por lado</span>
+<span class="ex-chip-weight">15 kg a 25 kg en placas (controlado sin impulso)</span>
+<span class="ex-chip-muscle">Oblicuos &amp; Core Rotacional</span>
 </div>
 </div>
 <div class="ex-compact-arrow" id="arrow-d4-ex3">▼</div>
@@ -3255,41 +3415,41 @@
 <div class="ex-compact-body" id="body-d4-ex3" style="display: none;">
 <div class="ex-params-grid">
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">3 series</div></div>
-<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">12 reps por lado</div></div>
+<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">12 - 15 reps por lado</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">60 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">10 kg a 15 kg en placas</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">15 kg a 25 kg en placas</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
-<div class="ex-sec-text">Polea en el punto más alto. De lado a la máquina, sujeta el mango con ambas manos y brazos semi-extendidos. Jala diagonalmente hacia abajo cruzando el cuerpo hasta la cadera opuesta girando el torso con control.</div>
+<div class="ex-sec-text">Ajusta la altura del asiento para que las hombreras o agarres queden a nivel del pecho con la espalda erguida. Bloquea las rodillas/piernas contra la almohadilla inferior y selecciona el ángulo inicial en el pin. Gira el torso de forma controlada hacia un lado contrayendo los oblicuos durante 1 segundo y frena el regreso en 2 segundos sin que las placas choquen. Luego cambia el selector hacia el lado opuesto.</div>
 </div>
 <div class="ex-biofeedback-box">
 <div class="ex-sec-title" style="color:#34d399;">💡 ¿Cómo saber si lo estás haciendo bien?</div>
 <ul class="ex-check-list">
-<li>✓ Sientes cómo los oblicuos y el abdomen bajo se contraen en diagonal al rotar el tronco.</li><li>✓ El movimiento nace de la rotación del tronco y caderas, no solo de jalar con los brazos.</li><li>✓ El regreso hacia arriba es lento y resistido en 2 segundos.</li>
+<li>✓ Sientes la contracción profunda y lateral en los oblicuos desde la cintura y costillas.</li><li>✓ Tus hombros y pecho permanecen estables apuntando al frente mientras gira la pelvis/cintura (o viceversa según diseño de la máquina), sin tirar con los brazos.</li><li>✓ El regreso hacia la posición neutra es lento y resistido en 2 segundos sin golpear las placas.</li>
 </ul>
 </div>
 <div class="ex-mistakes-box">
 <div class="ex-sec-title" style="color:#f87171;">⚠️ Errores comunes a evitar</div>
 <ul class="ex-mistake-list">
-<li>✗ Doblar los codos jalando con los brazos como si fuera un remo.</li><li>✗ Encorvar la columna lumbar durante el giro.</li><li>✗ Girar rápido perdiendo el control de frenado.</li>
+<li>✗ Empujar con fuerza usando brazos y hombros en lugar de rotar desde el abdomen/oblicuos.</li><li>✗ Girar demasiado rápido buscando un rango exagerado que sobrecargue la zona lumbar.</li><li>✗ Cargar placas excesivas sacrificando el control del freno excéntrico.</li>
 </ul>
 </div>
 <div class="ex-actions-bar">
-<a class="video-link-btn" href="https://www.youtube.com/results?search_query=Leñador+en+Polea+Alta+a+Baja+(Cable+Woodchopper)+tecnica" rel="noopener noreferrer" target="_blank">
+<a class="video-link-btn" href="https://www.youtube.com/results?search_query=maquina+de+rotacion+de+torso+oblicuos+tecnica+correcta" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d4-ex3', 'Leñador en Polea Alta a Baja (Cable Woodchopper)')">
+<button class="log-weight-btn" onclick="openLogModal('d4-ex3', 'Máquina de Rotación de Torso (Torso Rotation Machine)', 12, 15)">
             📝 Anotar Peso
           </button>
 </div>
 <div class="alt-block dumbbell-alt">
 <div class="alt-header">
 <span class="alt-badge">🏋️ Plan B: Alternativa Mancuernas / Piso</span>
-<span class="alt-condition">(Si material ocupado)</span>
+<span class="alt-condition">(Si la máquina está ocupada)</span>
 </div>
-<div class="alt-name"><strong>Russian Twists en Colchoneta con Mancuerna de 4 kg</strong></div>
-<div class="alt-technique"><strong>Técnica:</strong> Sentado con rodillas dobladas y pies apenas elevados, gira la mancuerna de lado a lado tocando suave el suelo.</div>
+<div class="alt-name"><strong>Russian Twists en Colchoneta con Disco o Mancuerna de 6–8 kg</strong></div>
+<div class="alt-technique"><strong>Técnica:</strong> Sentado con rodillas dobladas y pies apenas elevados, gira la mancuerna de lado a lado tocando suave el suelo con pecho erguido.</div>
 <div class="alt-bio"><strong>Sensación correcta:</strong> Contracción constante en oblicuos y pared abdominal.</div>
 <a class="alt-video-btn" href="https://www.youtube.com/results?search_query=russian+twist+con+mancuerna+core+voley" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
@@ -3300,15 +3460,15 @@
 <span class="alt-badge cable">🔄 Plan C: Alternativa Libre / Polea</span>
 <span class="alt-condition">(Variante complementaria)</span>
 </div>
-<div class="alt-name"><strong>Woodchopper Horizontal en Polea Media</strong></div>
-<div class="alt-technique"><strong>Técnica:</strong> Polea a la altura del pecho, rota el tronco en un plano horizontal resistiendo el retorno.</div>
-<div class="alt-bio"><strong>Sensación de trabajo:</strong> Potencia rotacional pura para el remate cruzado.</div>
-<a class="alt-video-btn" href="https://www.youtube.com/results?search_query=horizontal+cable+woodchopper+tecnica+polea" rel="noopener noreferrer" target="_blank">
+<div class="alt-name"><strong>Press Pallof / Giro Horizontal en Polea Media</strong></div>
+<div class="alt-technique"><strong>Técnica:</strong> Polea a la altura del pecho, rota o resiste el giro del tronco en plano horizontal controlando el retorno.</div>
+<div class="alt-bio"><strong>Sensación de trabajo:</strong> Potencia rotacional y estabilidad de core para el remate cruzado.</div>
+<a class="alt-video-btn" href="https://www.youtube.com/results?search_query=torso+rotation+machine+vs+cable+pallof+press" rel="noopener noreferrer" target="_blank">
             ▶ Ver Variante en Video
           </a>
 </div>
 <div class="ex-voley-benefit">
-<strong>🏐 Transferencia a Voleibol &amp; Salto:</strong> Patrón motor 100% idéntico a la torsión y latigazo del remate potente de voleibol.
+<strong>🏐 Transferencia a Voleibol &amp; Salto:</strong> Potencia directa en el torque rotacional del tronco para acelerar el latigazo del remate cuidando las vértebras lumbares.
         </div>
 </div>
 </div>
@@ -3324,7 +3484,7 @@
 </div>
 <div class="ex-compact-sub">
 <span class="ex-chip-sets">3 series · 8 - 10 reps</span>
-<span class="ex-chip-weight">Asistencia de 20-25 kg en máquina (o peso corporal)</span>
+<span class="ex-chip-weight">Asistencia de 10-15 kg en máquina (o peso corporal libre)</span>
 <span class="ex-chip-muscle">Tríceps</span>
 </div>
 </div>
@@ -3335,7 +3495,7 @@
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">3 series</div></div>
 <div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">8 - 10 reps</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">90 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">Asistencia de 20-25 kg en máquina (o peso corporal)</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">Asistencia de 10-15 kg (o peso corporal libre)</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -3357,7 +3517,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Fondos+en+Máquina+Asistida+o+Paralelas+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d4-ex4', 'Fondos en Máquina Asistida o Paralelas')">
+<button class="log-weight-btn" onclick="openLogModal('d4-ex4', 'Fondos en Máquina Asistida o Paralelas', 8, 10)">
             📝 Anotar Peso
           </button>
 </div>
@@ -3401,8 +3561,8 @@
 <span class="ex-compact-name">Superserie de Brazos: Curl Bíceps en Banco Inclinado + Tríceps Polea</span>
 </div>
 <div class="ex-compact-sub">
-<span class="ex-chip-sets">3 series · 10 reps cada uno sin descanso</span>
-<span class="ex-chip-weight">Mancuernas 5-6 kg (Bíceps) / Placas 15 kg (Tríceps)</span>
+<span class="ex-chip-sets">3 series · 10 - 12 reps cada uno sin descanso</span>
+<span class="ex-chip-weight">Mancuernas 8 kg (Bíceps) / Placas 20-25 kg (Tríceps)</span>
 <span class="ex-chip-muscle">Bíceps Braquial (Cabeza Larga) + Tríceps (Cabeza Lateral)</span>
 </div>
 </div>
@@ -3411,9 +3571,9 @@
 <div class="ex-compact-body" id="body-d4-ex5" style="display: none;">
 <div class="ex-params-grid">
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">3 series</div></div>
-<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">10 reps cada uno sin descanso</div></div>
+<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">10 - 12 reps cada uno sin descanso</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">75 seg al terminar ambos</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">Mancuernas 5-6 kg (Bíceps) / Placas 15 kg (Tríceps)</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">Mancuernas 8 kg (Bíceps) / Placas 20-25 kg (Tríceps)</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -3435,7 +3595,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Superserie+de+Brazos:+Curl+Bíceps+en+Banco+Inclinado+++Tríceps+Polea+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d4-ex5', 'Superserie de Brazos: Curl Bíceps en Banco Inclinado + Tríceps Polea')">
+<button class="log-weight-btn" onclick="openLogModal('d4-ex5', 'Superserie de Brazos: Curl Bíceps en Banco Inclinado + Tríceps Polea', 10, 12)">
             📝 Anotar Peso
           </button>
 </div>
@@ -3591,7 +3751,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Saltos+Reactivos+con+Aterrizaje+Amortiguado+(PAP)+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d5-ex1', 'Saltos Reactivos con Aterrizaje Amortiguado (PAP)')">
+<button class="log-weight-btn" onclick="openLogModal('d5-ex1', 'Saltos Reactivos con Aterrizaje Amortiguado (PAP)', 4, 4)">
             📝 Anotar Peso
           </button>
 </div>
@@ -3669,7 +3829,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Isometría+Analgésica+de+Tendón+Rotuliano+en+Wall+Sit+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d5-ex2', 'Isometría Analgésica de Tendón Rotuliano en Wall Sit')">
+<button class="log-weight-btn" onclick="openLogModal('d5-ex2', 'Isometría Analgésica de Tendón Rotuliano en Wall Sit', 35, 45)">
             📝 Anotar Peso
           </button>
 </div>
@@ -3714,7 +3874,7 @@
 </div>
 <div class="ex-compact-sub">
 <span class="ex-chip-sets">3 series · 8 - 10 reps controladas</span>
-<span class="ex-chip-weight">15 kg a 20 kg (carga ligera moderada)</span>
+<span class="ex-chip-weight">15 kg a 20 kg (activación moderada, RIR 3-4)</span>
 <span class="ex-chip-muscle">Dorsal Ancho</span>
 </div>
 </div>
@@ -3725,7 +3885,7 @@
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">3 series</div></div>
 <div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">8 - 10 reps controladas</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">60 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">15 kg a 20 kg (carga ligera moderada)</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">15 kg a 20 kg (activación moderada sin fatiga)</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -3747,7 +3907,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Jalón+Dorsal+con+Agarre+Neutro+/+Estrecho+en+Polea+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d5-ex3', 'Jalón Dorsal con Agarre Neutro / Estrecho en Polea')">
+<button class="log-weight-btn" onclick="openLogModal('d5-ex3', 'Jalón Dorsal con Agarre Neutro / Estrecho en Polea', 8, 10)">
             📝 Anotar Peso
           </button>
 </div>
@@ -3792,7 +3952,7 @@
 </div>
 <div class="ex-compact-sub">
 <span class="ex-chip-sets">3 series · 12 - 15 reps</span>
-<span class="ex-chip-weight">7.5 kg a 10 kg (peso pluma)</span>
+<span class="ex-chip-weight">10 kg a 12.5 kg (lubricación articular ligera)</span>
 <span class="ex-chip-muscle">Manguito Rotador (Infraespinoso)</span>
 </div>
 </div>
@@ -3803,7 +3963,7 @@
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">3 series</div></div>
 <div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">12 - 15 reps</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">45 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">7.5 kg a 10 kg (peso pluma)</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">10 kg a 12.5 kg (lubricación ligera)</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -3825,7 +3985,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Face+Pulls+Ligeros+con+Cuerda+para+Hombro+de+Remate+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d5-ex4', 'Face Pulls Ligeros con Cuerda para Hombro de Remate')">
+<button class="log-weight-btn" onclick="openLogModal('d5-ex4', 'Face Pulls Ligeros con Cuerda para Hombro de Remate', 12, 15)">
             📝 Anotar Peso
           </button>
 </div>
@@ -3903,7 +4063,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=PARTIDO+DE+VÓLEY+VIERNES+(Exigencia+Física+con+Compañeros)+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d5-ex5', 'PARTIDO DE VÓLEY VIERNES (Exigencia Física con Compañeros)')">
+<button class="log-weight-btn" onclick="openLogModal('d5-ex5', 'PARTIDO DE VÓLEY VIERNES (Exigencia Física con Compañeros)', 1, 1)">
             📝 Anotar Peso
           </button>
 </div>
@@ -4035,7 +4195,7 @@
 </div>
 <div class="ex-compact-sub">
 <span class="ex-chip-sets">4 series · 8 - 10 reps</span>
-<span class="ex-chip-weight">8 kg a 10 kg por mancuerna</span>
+<span class="ex-chip-weight">12 kg a 16 kg por mancuerna (usa straps si falla el agarre)</span>
 <span class="ex-chip-muscle">Isquiosurales (Femorales)</span>
 </div>
 </div>
@@ -4046,7 +4206,7 @@
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">4 series</div></div>
 <div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">8 - 10 reps</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">90 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">8 kg a 10 kg por mancuerna</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">12 kg a 16 kg por mancuerna</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -4068,7 +4228,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Peso+Muerto+Rumano+con+Mancuernas+(RDL)+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d6-ex1', 'Peso Muerto Rumano con Mancuernas (RDL)')">
+<button class="log-weight-btn" onclick="openLogModal('d6-ex1', 'Peso Muerto Rumano con Mancuernas (RDL)', 8, 10)">
             📝 Anotar Peso
           </button>
 </div>
@@ -4113,7 +4273,7 @@
 </div>
 <div class="ex-compact-sub">
 <span class="ex-chip-sets">4 series · 10 - 12 reps</span>
-<span class="ex-chip-weight">20 kg a 30 kg en placas</span>
+<span class="ex-chip-weight">25 kg a 35 kg en placas</span>
 <span class="ex-chip-muscle">Aislamiento de Isquiosurales (Bíceps Femoral)</span>
 </div>
 </div>
@@ -4124,7 +4284,7 @@
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">4 series</div></div>
 <div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">10 - 12 reps</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">75 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">20 kg a 30 kg en placas</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">25 kg a 35 kg en placas</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -4146,7 +4306,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Leg+Curl+/+Femoral+Sentado+en+Máquina+(Intensity+Gym)+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d6-ex2', 'Leg Curl / Femoral Sentado en Máquina (Intensity Gym)')">
+<button class="log-weight-btn" onclick="openLogModal('d6-ex2', 'Leg Curl / Femoral Sentado en Máquina (Intensity Gym)', 10, 12)">
             📝 Anotar Peso
           </button>
 </div>
@@ -4191,8 +4351,8 @@
 </div>
 <div class="ex-compact-sub">
 <span class="ex-chip-sets">4 series · 12 - 15 reps</span>
-<span class="ex-chip-weight">20 kg a 30 kg en máquina o con mancuernas en rodillas</span>
-<span class="ex-chip-muscle">Músculo Sóleo (Pantorrilla Profunda</span>
+<span class="ex-chip-weight">25 kg a 35 kg en máquina o discos</span>
+<span class="ex-chip-muscle">Músculo Sóleo (Pantorrilla Profunda)</span>
 </div>
 </div>
 <div class="ex-compact-arrow" id="arrow-d6-ex3">▼</div>
@@ -4202,7 +4362,7 @@
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">4 series</div></div>
 <div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">12 - 15 reps</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">60 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">20 kg a 30 kg en máquina o con mancuernas en rodillas</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">25 kg a 35 kg en máquina o con mancuernas en rodillas</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -4224,7 +4384,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Elevación+de+Talones+tipo+Sóleo+(Sentado+con+Carga)+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d6-ex3', 'Elevación de Talones tipo Sóleo (Sentado con Carga)')">
+<button class="log-weight-btn" onclick="openLogModal('d6-ex3', 'Elevación de Talones tipo Sóleo (Sentado con Carga)', 12, 15)">
             📝 Anotar Peso
           </button>
 </div>
@@ -4268,8 +4428,8 @@
 <span class="ex-compact-name">Press Militar con Mancuernas Sentado (o Press Arnold)</span>
 </div>
 <div class="ex-compact-sub">
-<span class="ex-chip-sets">3 series · 8 - 10 reps</span>
-<span class="ex-chip-weight">5 kg a 7 kg por mancuerna</span>
+<span class="ex-chip-sets">3 series · 8 - 12 reps</span>
+<span class="ex-chip-weight">8 kg a 10 kg por mancuerna (11 reps → ¡cerca de subir!)</span>
 <span class="ex-chip-muscle">Deltoides Anterior</span>
 </div>
 </div>
@@ -4278,9 +4438,9 @@
 <div class="ex-compact-body" id="body-d6-ex4" style="display: none;">
 <div class="ex-params-grid">
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">3 series</div></div>
-<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">8 - 10 reps</div></div>
+<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">8 - 12 reps</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">75 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">5 kg a 7 kg por mancuerna</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">8 kg a 10 kg por mancuerna</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -4302,7 +4462,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Press+Militar+con+Mancuernas+Sentado+(o+Press+Arnold)+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d6-ex4', 'Press Militar con Mancuernas Sentado (o Press Arnold)')">
+<button class="log-weight-btn" onclick="openLogModal('d6-ex4', 'Press Militar con Mancuernas Sentado (o Press Arnold)', 8, 12)">
             📝 Anotar Peso
           </button>
 </div>
@@ -4346,8 +4506,8 @@
 <span class="ex-compact-name">Elevaciones Laterales en Polea o con Mancuernas</span>
 </div>
 <div class="ex-compact-sub">
-<span class="ex-chip-sets">4 series · 12 - 15 reps</span>
-<span class="ex-chip-weight">3 kg a 4 kg mancuernas (o 5 kg en polea)</span>
+<span class="ex-chip-sets">4 series · 10 - 12 reps</span>
+<span class="ex-chip-weight">6 kg mancuernas (9 reps) o 7.5 kg polea</span>
 <span class="ex-chip-muscle">Deltoides Lateral (Hombros 3D)</span>
 </div>
 </div>
@@ -4356,9 +4516,9 @@
 <div class="ex-compact-body" id="body-d6-ex5" style="display: none;">
 <div class="ex-params-grid">
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">4 series</div></div>
-<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">12 - 15 reps</div></div>
+<div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">10 - 12 reps</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">60 seg</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">3 kg a 4 kg mancuernas (o 5 kg en polea)</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">6 kg mancuernas (o 7.5 kg en polea)</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -4380,7 +4540,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Elevaciones+Laterales+en+Polea+o+con+Mancuernas+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d6-ex5', 'Elevaciones Laterales en Polea o con Mancuernas')">
+<button class="log-weight-btn" onclick="openLogModal('d6-ex5', 'Elevaciones Laterales en Polea o con Mancuernas', 10, 12)">
             📝 Anotar Peso
           </button>
 </div>
@@ -4425,7 +4585,7 @@
 </div>
 <div class="ex-compact-sub">
 <span class="ex-chip-sets">3 series · 10 - 12 reps cada uno sin pausa</span>
-<span class="ex-chip-weight">Mancuernas 6-8 kg (Martillo) / Polea 15 kg (Tríceps)</span>
+<span class="ex-chip-weight">Mancuernas 8-10 kg (Martillo) / Polea 20-25 kg (Tríceps)</span>
 <span class="ex-chip-muscle">Braquiorradial</span>
 </div>
 </div>
@@ -4436,7 +4596,7 @@
 <div class="param-box"><div class="p-lbl">Series</div><div class="p-val">3 series</div></div>
 <div class="param-box"><div class="p-lbl">Repeticiones</div><div class="p-val">10 - 12 reps cada uno sin pausa</div></div>
 <div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">75 seg al terminar ambos</div></div>
-<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">Mancuernas 6-8 kg (Martillo) / Polea 15 kg (Tríceps)</div></div>
+<div class="param-box"><div class="p-lbl">Peso Sugerido</div><div class="p-val">Mancuernas 8-10 kg (Martillo) / Polea 20-25 kg (Tríceps)</div></div>
 </div>
 <div class="ex-section-box">
 <div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>
@@ -4458,7 +4618,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Súperserie+Brazos:+Curl+Martillo+++Tríceps+en+Polea+con+Cuerda+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d6-ex6', 'Súperserie Brazos: Curl Martillo + Tríceps en Polea con Cuerda')">
+<button class="log-weight-btn" onclick="openLogModal('d6-ex6', 'Súperserie Brazos: Curl Martillo + Tríceps en Polea con Cuerda', 10, 12)">
             📝 Anotar Peso
           </button>
 </div>
@@ -4605,7 +4765,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Libro+Abierto+en+Colchoneta+(Open+Books+para+Movilidad+Torácica)+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d7-ex1', 'Libro Abierto en Colchoneta (Open Books para Movilidad Torácica)')">
+<button class="log-weight-btn" onclick="openLogModal('d7-ex1', 'Libro Abierto en Colchoneta (Open Books para Movilidad Torácica)', 10, 10)">
             📝 Anotar Peso
           </button>
 </div>
@@ -4683,7 +4843,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Estiramiento+del+Psoas+/+Flexores+de+Cadera+en+Estocada+Baja+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d7-ex2', 'Estiramiento del Psoas / Flexores de Cadera en Estocada Baja')">
+<button class="log-weight-btn" onclick="openLogModal('d7-ex2', 'Estiramiento del Psoas / Flexores de Cadera en Estocada Baja', 45, 45)">
             📝 Anotar Peso
           </button>
 </div>
@@ -4761,7 +4921,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Estiramiento+de+la+Paloma+(Pigeon+Pose+para+Glúteos+y+Cadera)+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d7-ex3', 'Estiramiento de la Paloma (Pigeon Pose para Glúteos y Cadera)')">
+<button class="log-weight-btn" onclick="openLogModal('d7-ex3', 'Estiramiento de la Paloma (Pigeon Pose para Glúteos y Cadera)', 45, 60)">
             📝 Anotar Peso
           </button>
 </div>
@@ -4839,7 +4999,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Estiramiento+de+Pectorales+en+Esquina+o+Marco+de+Puerta+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d7-ex4', 'Estiramiento de Pectorales en Esquina o Marco de Puerta')">
+<button class="log-weight-btn" onclick="openLogModal('d7-ex4', 'Estiramiento de Pectorales en Esquina o Marco de Puerta', 45, 45)">
             📝 Anotar Peso
           </button>
 </div>
@@ -4917,7 +5077,7 @@
 <a class="video-link-btn" href="https://www.youtube.com/results?search_query=Ducha+Caliente+Relajante+/+Sauna+en+el+Gimnasio+tecnica" rel="noopener noreferrer" target="_blank">
             ▶ Ver Técnica en Video
           </a>
-<button class="log-weight-btn" onclick="openLogModal('d7-ex5', 'Ducha Caliente Relajante / Sauna en el Gimnasio')">
+<button class="log-weight-btn" onclick="openLogModal('d7-ex5', 'Ducha Caliente Relajante / Sauna en el Gimnasio', 1, 1)">
             📝 Anotar Peso
           </button>
 </div>
@@ -5869,13 +6029,26 @@
 </section>
 <section class="tab-pane" id="tab-tracker" style="display: none;">
 <div class="day-header-card">
-<span class="day-tag tag-strength">SOBRECARGA PROGRESIVA</span>
+<span class="day-tag tag-strength">SOBRECARGA PROGRESIVA · v14</span>
 <h2>Tu Bitácora de Fuerza Personal</h2>
-<p>Anota los pesos que levantas hoy para saber exactamente cuánto superar la próxima semana.</p>
+<p>Registra, edita o respalda tus marcas. El último peso anotado de cada ejercicio aparece automáticamente en tu rutina.</p>
 </div>
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-<h3 style="font-size: 0.95rem; font-weight: 800; color: #ffffff;">Levantamientos Guardados</h3>
-<button class="log-weight-btn" onclick="openLogModal('', 'Ejercicio Libre')">➕ Anotar Peso</button>
+<div class="tracker-toolbar">
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+<div class="tracker-actions-row">
+<button class="tracker-btn active" id="trackerViewSummaryBtn" onclick="setTrackerView('summary')">📊 Por Ejercicio (PRs)</button>
+<button class="tracker-btn" id="trackerViewHistoryBtn" onclick="setTrackerView('history')">🕒 Historial Completo</button>
+</div>
+<button class="log-weight-btn" onclick="openLogModal('', '')">➕ Anotar Peso</button>
+</div>
+<input class="tracker-search" id="trackerSearchInput" oninput="renderSavedLogs()" placeholder="🔎 Buscar ejercicio (ej. Prensa, Press, Militar, Hip Thrust)..." type="text"/>
+<div class="tracker-actions-row">
+<button class="tracker-btn primary" onclick="syncBaselineLogs(true)" title="Agrega tus marcas base de Nov 2026 sin borrar registros previos">📥 Cargar Marcas Nov 2026</button>
+<button class="tracker-btn" onclick="exportLogsJson()">📤 Exportar JSON</button>
+<button class="tracker-btn" onclick="document.getElementById('importLogsFile').click()">📥 Importar JSON</button>
+<button class="tracker-btn" onclick="copyLogsSummary()">📋 Copiar Resumen</button>
+<input accept="application/json,.json" id="importLogsFile" onchange="importLogsJson(event)" style="display:none;" type="file"/>
+</div>
 </div>
 <div id="logsHistoryList" style="display: flex; flex-direction: column; gap: 8px;">
 <!-- Se llena con SafeStorage de forma compatible con voleyfit_logs_v2 -->
@@ -5923,6 +6096,30 @@
 <strong>💧 Protocolo de Hidratación (Por tu ECF de 13.8 L):</strong><br/>
           Lleva a la universidad tu botella shaker de 1L. Bébetela 2 veces durante tus clases (7:00 AM a 1:30 PM y de 2:00 a 6:00 PM). En el entrenamiento nocturno, añade una pizca de sal y limón a tu termo para recuperar el espacio extracelular y evitar calambres en la noche.
         </div>
+</div>
+<!-- PLAN ANTI-ESTANCAMIENTO DE PESO CORPORAL -->
+<div style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, #151f36 100%); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: var(--radius-lg); padding: 14px; margin-bottom: 14px;">
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+<h3 style="font-size: 0.92rem; font-weight: 800; color: #fbbf24; margin: 0;">🔥 Plan Anti-Estancamiento: ¿Subes pesos pero no subes de peso corporal?</h3>
+<span style="background: rgba(245, 158, 11, 0.2); color: #fde68a; font-size: 0.66rem; font-weight: 800; padding: 2px 8px; border-radius: 10px;">+350 a +450 kcal/día</span>
+</div>
+<p style="font-size: 0.74rem; color: #e2e8f0; line-height: 1.45; margin-bottom: 8px;">
+          Que ya levantes el doble en press plano, press militar o laterales demuestra que <strong>el gimnasio SÍ está funcionando</strong> (tu sistema nervioso y fibras ya responden). Si la balanza sigue en 55–56 kg es porque con <strong>7 días de gym + 2 de vóley + caminatas en UNSAAC</strong> quemas casi 2,700 kcal diarias. Aplica estos 3 agregados baratos sin sentirte empalagado:
+        </p>
+<div style="font-size: 0.72rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 10px;">
+          • <strong>1. Aceite extra en almuerzo y cena (+240 kcal):</strong> Añade 1 cucharada de aceite de oliva o vegetal sobre tu arroz/papa ya servido (0 esfuerzo digestivo).<br/>
+          • <strong>2. Maní tostado en la mochila (+175 kcal):</strong> 30 g extra de maní entre clases o antes de dormir.<br/>
+          • <strong>3. Batido nocturno si llegas corto (+320 kcal):</strong> 250 ml leche + 50 g avena + 1 plátano antes de dormir si algún día fallaste una comida.
+        </div>
+<div style="font-size: 0.7rem; font-weight: 800; color: #a7f3d0; text-transform: uppercase;">✅ Checklist Diario de Superávit (Hoy):</div>
+<div class="surplus-check-grid" id="surplusCheckGrid">
+<div class="surplus-check-item" data-skey="m1" onclick="toggleSurplusCheck('m1')"><span>⬜</span><span>Desayuno 3 huevos + avena</span></div>
+<div class="surplus-check-item" data-skey="m2" onclick="toggleSurplusCheck('m2')"><span>⬜</span><span>Snack AM (Pan palta/queso)</span></div>
+<div class="surplus-check-item" data-skey="m3" onclick="toggleSurplusCheck('m3')"><span>⬜</span><span>Almuerzo + huevo/atún extra</span></div>
+<div class="surplus-check-item" data-skey="m4" onclick="toggleSurplusCheck('m4')"><span>⬜</span><span>Pre-entreno + Aceite/Maní +kcal</span></div>
+<div class="surplus-check-item" data-skey="m5" onclick="toggleSurplusCheck('m5')"><span>⬜</span><span>Cena reparadora post-gym</span></div>
+<div class="surplus-check-item" data-skey="w2" onclick="toggleSurplusCheck('w2')"><span>⬜</span><span>2.5 L Agua + 7.5h Sueño</span></div>
+</div>
 </div>
 <!-- CRONOGRAMA DIARIO SINCRONIZADO CON TUS CLASES -->
 <div style="background: var(--bg-card); border: 1px solid rgba(255, 107, 53, 0.3); border-radius: var(--radius-lg); padding: 14px; margin-bottom: 14px;">
@@ -6072,10 +6269,6 @@
 <span class="icon">📋</span>
 <span>Examen</span>
 </button>
-<button class="nav-item" id="nav-btn-tests" onclick="switchMainTab('tab-tests')">
-<span class="icon">📈</span>
-<span>Tests</span>
-</button>
 <button class="nav-item" id="nav-btn-tracker" onclick="switchMainTab('tab-tracker')">
 <span class="icon">📊</span>
 <span>Pesos</span>
@@ -6086,6 +6279,10 @@
 </button>
 </div>
 </nav>
+<div class="timer-toast" id="timerToast">
+<span>⏰ ¡Tiempo de descanso terminado! Siguiente serie.</span>
+<button onclick="dismissTimerToast()" style="background:#10b981; color:#042f2e; border:none; border-radius:999px; padding:3px 9px; font-weight:800; cursor:pointer; font-size:0.7rem;">Listo</button>
+</div>
 <!-- Modal para Anotar Pesos (Bitácora) -->
 <div class="modal-overlay" id="logModal">
 <div class="modal-box">
@@ -6095,9 +6292,10 @@
 </div>
 <form id="logWeightForm" onsubmit="saveExerciseLog(event)">
 <input id="modalExId" type="hidden" value=""/>
+<input id="modalEditIndex" type="hidden" value="-1"/>
 <div class="input-group" style="margin-bottom:8px;">
 <label>Ejercicio</label>
-<input id="modalExName" readonly="" required="" style="background:rgba(255,255,255,0.05); color:#fff;" type="text"/>
+<input id="modalExName" placeholder="Nombre del ejercicio" readonly="" required="" style="background:rgba(255,255,255,0.05); color:#fff;" type="text"/>
 </div>
 <!-- Indicador de Doble Progresión y Último Peso -->
 <div id="modalTargetRepsInfo" style="background:rgba(129,140,248,0.1); border:1px solid rgba(129,140,248,0.3); border-radius:6px; padding:8px 10px; margin-bottom:8px; font-size:0.72rem; color:#cbd5e1; line-height:1.4;"></div>
@@ -6118,7 +6316,7 @@
 <label>Notas / Sensaciones (RIR, dolor, comodidad)</label>
 <input id="modalExNotes" placeholder="ej. RIR 2, sentí buen ardor, sin dolor articular" type="text"/>
 </div>
-<button class="save-primary-btn" style="margin-top:12px;" type="submit">
+<button class="save-primary-btn" id="modalSubmitBtn" style="margin-top:12px;" type="submit">
           💾 Guardar en mi Bitácora &amp; Progreso
         </button>
 </form>
@@ -6147,6 +6345,42 @@
     };
 
     var currentActiveDay = 1;
+    var currentTrackerView = 'summary';
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    const EXERCISE_ALIASES = {
+      'd1-ex1': ['Press de Banca Plano con Barra (o Mancuernas)', 'Press de Banca con Mancuernas en Banco Plano'],
+      'd1-ex2': ['Jalón al Pecho en Polea Alta (Lat Pulldown)'],
+      'd1-ex3': ['Press Militar Sentado con Mancuernas', 'Press Militar con Mancuernas Sentado (o Press Arnold)'],
+      'd1-ex4': ['Remo en Polea Baja con Agarre Neutro (Seated Cable Row)'],
+      'd1-ex6': ['Elevaciones Laterales con Mancuernas', 'Elevaciones Laterales en Polea o con Mancuernas'],
+      'd2-ex2': ['Prensa a 45° o Sentadilla Hack / Smith (Intensity Gym)'],
+      'd2-ex4': ['Hip Thrust en Máquina (Glute Drive)', 'Hip Thrust con Barra o Mancuerna en Banco'],
+      'd4-ex2': ['Remo Unilateral (Polea o Mancuerna en Banco)', 'Remo Unilateral con Mancuerna en Banco'],
+      'd4-ex3': ['Máquina de Rotación de Torso (Torso Rotation Machine)', 'Leñador en Polea Alta a Baja (Cable Woodchopper)'],
+      'd6-ex4': ['Press Militar con Mancuernas Sentado (o Press Arnold)', 'Press Militar Sentado con Mancuernas'],
+      'd6-ex5': ['Elevaciones Laterales en Polea o con Mancuernas', 'Elevaciones Laterales con Mancuernas']
+    };
+
+    const BASELINE_LOGS_V14 = [
+      { exId: 'd1-ex1', name: 'Press de Banca Plano con Barra (o Mancuernas)', weight: '30 kg (barra)', reps: '10', notes: 'Marca base Nov 2026', date: '28 nov 2026' },
+      { exId: 'd1-ex2', name: 'Jalón al Pecho en Polea Alta (Lat Pulldown)', weight: '11 kg', reps: '8', notes: 'Marca base Nov 2026 · consolidar 10-12 reps', date: '28 nov 2026' },
+      { exId: 'd1-ex3', name: 'Press Militar Sentado con Mancuernas', weight: '8 kg c/manc', reps: '11', notes: 'Marca base Nov 2026 · cerca de 12 reps', date: '28 nov 2026' },
+      { exId: 'd1-ex4', name: 'Remo en Polea Baja con Agarre Neutro (Seated Cable Row)', weight: '29 kg', reps: '11', notes: 'Marca base Nov 2026 · cerca de 12 reps', date: '28 nov 2026' },
+      { exId: 'd1-ex6', name: 'Elevaciones Laterales con Mancuernas', weight: '6 kg c/manc', reps: '9', notes: 'Marca base Nov 2026', date: '28 nov 2026' },
+      { exId: 'd2-ex2', name: 'Prensa a 45° o Sentadilla Hack / Smith (Intensity Gym)', weight: '50 kg', reps: '12', notes: 'Tope 12 reps alcanzado · subir a 55-60 kg', date: '28 nov 2026' },
+      { exId: 'd2-ex4', name: 'Hip Thrust en Máquina (Glute Drive)', weight: '7.5 kg', reps: '12', notes: 'Tope 12 reps alcanzado en máquina · listo para subir', date: '28 nov 2026' },
+      { exId: 'd4-ex2', name: 'Remo Unilateral (Polea o Mancuerna en Banco)', weight: '12 kg', reps: '12', notes: 'Tope 12 reps alcanzado · subir a 14 kg', date: '28 nov 2026' }
+    ];
 
     // Cambiar Pestañas Principales
     function switchMainTab(tabId) {
@@ -6171,9 +6405,10 @@
       window.scrollTo(0, 0);
 
       if (tabId === 'tab-medical') renderMedicalSummary();
-      if (tabId === 'tab-tests') renderTestsHistory();
       if (tabId === 'tab-tracker') renderSavedLogs();
+      if (tabId === 'tab-nutrition') loadSurplusChecks();
       loadAllChecks();
+      refreshWorkoutWeightBadges();
     }
 
     // Cambiar de Día (1 al 7)
@@ -6208,10 +6443,11 @@
       }
     }
 
-    // Temporizador de Descanso
+    // Temporizador de Descanso basado en Date.now() + Web Audio API + Toast no bloqueante
     var timerSeconds = 90;
     var timerTotal = 90;
-    var timerTimer = null;
+    var timerInterval = null;
+    var timerEndTime = null;
     var isTimerRunning = false;
 
     function updateTimerDisplay() {
@@ -6235,36 +6471,92 @@
       if (b) b.classList.add('active');
     }
 
+    function adjustTimerSeconds(delta) {
+      var next = Math.max(15, timerSeconds + delta);
+      timerSeconds = next;
+      if (!isTimerRunning) {
+        timerTotal = next;
+      } else {
+        timerEndTime = Date.now() + next * 1000;
+      }
+      updateTimerDisplay();
+    }
+
     function toggleTimer() {
       if (isTimerRunning) pauseTimer();
       else startTimer();
     }
 
+    function playTimerBeep() {
+      try {
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        var ctx = new AudioCtx();
+        [0, 0.22].forEach(function(delay, idx) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = idx === 0 ? 784 : 1046.5;
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + 0.19);
+        });
+      } catch(e) {}
+    }
+
+    function showTimerToast() {
+      var bar = document.getElementById('timerBar');
+      var toast = document.getElementById('timerToast');
+      if (bar) bar.classList.add('ringing');
+      if (toast) toast.classList.add('show');
+      if (navigator.vibrate) {
+        try { navigator.vibrate([200, 100, 200]); } catch(e) {}
+      }
+      playTimerBeep();
+      setTimeout(dismissTimerToast, 8000);
+    }
+
+    function dismissTimerToast() {
+      var bar = document.getElementById('timerBar');
+      var toast = document.getElementById('timerToast');
+      if (bar) bar.classList.remove('ringing');
+      if (toast) toast.classList.remove('show');
+    }
+
     function startTimer() {
       if (isTimerRunning) return;
+      dismissTimerToast();
       isTimerRunning = true;
+      if (timerSeconds <= 0) timerSeconds = timerTotal;
+      timerEndTime = Date.now() + timerSeconds * 1000;
       var btn = document.getElementById('timerToggleBtn');
       if (btn) {
         btn.textContent = '⏸';
         btn.style.background = 'var(--accent-orange)';
       }
 
-      timerTimer = setInterval(function() {
-        if (timerSeconds > 0) {
-          timerSeconds--;
-          updateTimerDisplay();
-        } else {
+      timerInterval = setInterval(function() {
+        var remaining = Math.max(0, Math.ceil((timerEndTime - Date.now()) / 1000));
+        timerSeconds = remaining;
+        updateTimerDisplay();
+        if (remaining <= 0) {
           pauseTimer();
-          alert('⏰ ¡Tiempo de descanso terminado! Siguiente serie.');
+          showTimerToast();
           timerSeconds = timerTotal;
           updateTimerDisplay();
         }
-      }, 1000);
+      }, 250);
     }
 
     function pauseTimer() {
       isTimerRunning = false;
-      if (timerTimer) clearInterval(timerTimer);
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
       var btn = document.getElementById('timerToggleBtn');
       if (btn) {
         btn.textContent = '▶';
@@ -6274,168 +6566,14 @@
 
     function resetTimer() {
       pauseTimer();
+      dismissTimerToast();
       timerSeconds = timerTotal;
       updateTimerDisplay();
     }
 
-    // BITÁCORA DE PESOS (Conserva las claves existentes)
-    function openLogModal(exId, exName) {
-      document.getElementById('modalExId').value = exId;
-      document.getElementById('modalExName').value = exName;
-      document.getElementById('modalExWeight').value = '';
-      document.getElementById('modalExReps').value = '';
-      document.getElementById('modalExNotes').value = '';
-      document.getElementById('logModal').classList.add('open');
-    }
-
-    
     // ==========================================================================
-    // SISTEMA DE INTERACCIÓN COMPACTA, CHECKS Y ASISTENTE DE SOBRECARGA
+    // BITÁCORA PRO, CHECKS Y ASISTENTE DE SOBRECARGA PROGRESIVA
     // ==========================================================================
-
-    // Desplegar / Colapsar detalles de un ejercicio
-    function toggleExerciseDetails(exId) {
-      var body = document.getElementById('body-' + exId);
-      var card = document.getElementById('card-' + exId);
-      if (!body) return;
-      var isExpanded = (body.style.display !== 'none');
-      body.style.display = isExpanded ? 'none' : 'block';
-      if (card) {
-        if (isExpanded) card.classList.remove('expanded');
-        else card.classList.add('expanded');
-      }
-    }
-
-    // Alternar Check de completado en un ejercicio
-    function toggleExerciseCheck(e, exId, dayNum) {
-      if (e) e.stopPropagation();
-      var checks = JSON.parse(SafeStorage.get('voleyfit_checks', '{}'));
-      checks[exId] = !checks[exId];
-      SafeStorage.set('voleyfit_checks', JSON.stringify(checks));
-      applyCheckUI(exId, checks[exId]);
-      updateDayProgress(dayNum);
-    }
-
-    // Aplicar estado visual del check
-    function applyCheckUI(exId, isChecked) {
-      var card = document.getElementById('card-' + exId);
-      var btn = document.getElementById('check-' + exId);
-      if (btn) {
-        if (isChecked) btn.classList.add('checked');
-        else btn.classList.remove('checked');
-      }
-      if (card) {
-        if (isChecked) card.classList.add('completed');
-        else card.classList.remove('completed');
-      }
-    }
-
-    // Actualizar barra y contador de progreso del día
-    function updateDayProgress(dayNum) {
-      var dayBlock = document.getElementById('day-view-' + dayNum);
-      if (!dayBlock) return;
-      var checks = JSON.parse(SafeStorage.get('voleyfit_checks', '{}'));
-      var cards = dayBlock.querySelectorAll('.ex-compact-card');
-      var total = cards.length;
-      if (total === 0) return;
-      var completed = 0;
-      cards.forEach(function(card) {
-        var id = card.id.replace('card-', '');
-        if (checks[id]) completed++;
-      });
-      var pct = Math.round((completed / total) * 100);
-      var bar = document.getElementById('progressBar-d' + dayNum);
-      var count = document.getElementById('progressCount-d' + dayNum);
-      if (bar) bar.style.width = pct + '%';
-      if (count) count.textContent = completed + ' / ' + total + ' completados (' + pct + '%)';
-    }
-
-    // Desmarcar todos los checks del día
-    function resetDayChecks(dayNum) {
-      if (!confirm('¿Deseas desmarcar todos los ejercicios del Día ' + dayNum + ' para una nueva sesión?')) return;
-      var dayBlock = document.getElementById('day-view-' + dayNum);
-      if (!dayBlock) return;
-      var checks = JSON.parse(SafeStorage.get('voleyfit_checks', '{}'));
-      var cards = dayBlock.querySelectorAll('.ex-compact-card');
-      cards.forEach(function(card) {
-        var id = card.id.replace('card-', '');
-        delete checks[id];
-        applyCheckUI(id, false);
-      });
-      SafeStorage.set('voleyfit_checks', JSON.stringify(checks));
-      updateDayProgress(dayNum);
-    }
-
-    // Cargar checks guardados para todos los días
-    function loadAllChecks() {
-      var checks = JSON.parse(SafeStorage.get('voleyfit_checks', '{}'));
-      for (var id in checks) {
-        if (checks[id]) applyCheckUI(id, true);
-      }
-      for (var d = 1; d <= 7; d++) {
-        updateDayProgress(d);
-      }
-    }
-
-    // Abrir modal con Asistente de Sobrecarga Progresiva
-    var currentTargetRepsMin = 8;
-    var currentTargetRepsMax = 12;
-
-    function openLogModal(exId, exName, repsMin, repsMax) {
-      currentTargetRepsMin = repsMin || 8;
-      currentTargetRepsMax = repsMax || 12;
-
-      document.getElementById('modalExId').value = exId;
-      document.getElementById('modalExName').value = exName;
-      document.getElementById('modalExerciseTitle').textContent = 'Registrar: ' + exName;
-
-      var targetInfo = document.getElementById('modalTargetRepsInfo');
-      if (targetInfo) {
-        targetInfo.innerHTML = '🎯 <strong>Rango Objetivo Fase 2:</strong> ' + currentTargetRepsMin + ' a ' + currentTargetRepsMax + ' reps (RIR 1-2)<br>' +
-          '💡 <strong>Regla de Sobrecarga:</strong> Cuando logres ' + currentTargetRepsMax + ' reps en todas tus series, ¡en tu siguiente sesión sube de peso!';
-      }
-
-      var lastInfo = document.getElementById('modalLastWeightInfo');
-      var logs = getStoredLogs();
-      var last = logs.find(function(l) { return l.name === exName; });
-      if (last && lastInfo) {
-        lastInfo.innerHTML = '⏮️ <strong>Último registro guardado:</strong> <span style="color:#fff; font-weight:700;">' + last.weight + '</span> (' + last.reps + ') el ' + last.date;
-        document.getElementById('modalExWeight').value = last.weight;
-      } else if (lastInfo) {
-        lastInfo.innerHTML = '🌱 <em>Primer registro de este ejercicio. Registra con qué peso inicias hoy.</em>';
-        document.getElementById('modalExWeight').value = '';
-      }
-
-      document.getElementById('modalExReps').value = '';
-      document.getElementById('modalExNotes').value = '';
-      var fb = document.getElementById('modalProgressionFeedback');
-      if (fb) fb.innerHTML = '';
-
-      document.getElementById('logModal').classList.add('open');
-    }
-
-    // Feedback en vivo cuando el usuario digita las repeticiones
-    function onRepsInputChanged() {
-      var val = document.getElementById('modalExReps').value;
-      var num = parseInt(val.replace(/\D/g, '')) || 0;
-      var feedbackEl = document.getElementById('modalProgressionFeedback');
-      if (!feedbackEl) return;
-
-      if (num >= currentTargetRepsMax && currentTargetRepsMax > 0) {
-        feedbackEl.innerHTML = '<div style="color:var(--accent-green); font-weight:700; font-size:0.75rem; background:rgba(16,185,129,0.1); padding:4px 8px; border-radius:4px;">🚀 ¡Tope alcanzado (' + num + ' reps)! En tu próxima sesión sube +1 a +2 kg en mancuernas (+2.5 a +5 kg en máquinas).</div>';
-      } else if (num >= currentTargetRepsMin) {
-        feedbackEl.innerHTML = '<div style="color:var(--accent-blue); font-weight:700; font-size:0.75rem; background:rgba(59,130,246,0.1); padding:4px 8px; border-radius:4px;">🔥 Buen rango hipertrófico (' + num + ' reps). Mantén el peso y busca +1 repetición la próxima semana.</div>';
-      } else if (num > 0 && num < currentTargetRepsMin) {
-        feedbackEl.innerHTML = '<div style="color:var(--accent-amber); font-weight:700; font-size:0.75rem; background:rgba(245,158,11,0.1); padding:4px 8px; border-radius:4px;">⚖️ Peso alto (' + num + ' reps). Mantén este peso hasta dominar al menos ' + currentTargetRepsMin + ' reps estrictas antes de subir.</div>';
-      } else {
-        feedbackEl.innerHTML = '';
-      }
-    }
-
-    function closeLogModal() {
-      document.getElementById('logModal').classList.remove('open');
-    }
-
     function getStoredLogs() {
       try {
         var v2 = SafeStorage.get('voleyfit_logs_v2', null);
@@ -6450,78 +6588,494 @@
       return [];
     }
 
+    function saveStoredLogs(logs) {
+      SafeStorage.set('voleyfit_logs_v2', JSON.stringify(logs));
+    }
+
+    function matchesExerciseLog(log, exId, exName) {
+      if (!log) return false;
+      if (exId && log.exId && log.exId === exId) return true;
+      var aliases = (exId && EXERCISE_ALIASES[exId]) ? EXERCISE_ALIASES[exId] : [];
+      if (exName && log.name === exName) return true;
+      return aliases.indexOf(log.name) !== -1;
+    }
+
+    function syncBaselineLogs(showNotice) {
+      var logs = getStoredLogs();
+      var added = 0;
+      BASELINE_LOGS_V14.slice().reverse().forEach(function(item) {
+        var exists = logs.some(function(l) {
+          return matchesExerciseLog(l, item.exId, item.name);
+        });
+        if (!exists) {
+          logs.unshift(Object.assign({}, item));
+          added++;
+        }
+      });
+      if (added > 0) saveStoredLogs(logs);
+      SafeStorage.set('voleyfit_v14_seeded', '1');
+      renderSavedLogs();
+      refreshWorkoutWeightBadges();
+      if (showNotice) {
+        alert(added > 0
+          ? '✅ Se cargaron ' + added + ' marcas base (Nov 2026) a tu Bitácora.'
+          : 'ℹ️ Tus marcas base ya estaban registradas en tu Bitácora.');
+      }
+    }
+
+    function ensureInitialLogsSeeded() {
+      var logs = getStoredLogs();
+      var seeded = SafeStorage.get('voleyfit_v14_seeded', '');
+      if (logs.length === 0 && !seeded) {
+        syncBaselineLogs(false);
+      }
+    }
+
+    function parseNumericWeight(w) {
+      if (!w) return 0;
+      var m = String(w).replace(',', '.').match(/\d+(\.\d+)?/);
+      return m ? parseFloat(m[0]) : 0;
+    }
+
+    function parseNumericReps(r) {
+      if (!r) return 0;
+      var s = String(r);
+      var mult = s.match(/x\s*(\d+)/i);
+      if (mult) return parseInt(mult[1], 10);
+      var m = s.match(/\d+/);
+      return m ? parseInt(m[0], 10) : 0;
+    }
+
+    function refreshWorkoutWeightBadges() {
+      var logs = getStoredLogs();
+      document.querySelectorAll('#tab-workout .ex-compact-card').forEach(function(card) {
+        var id = card.id.replace('card-', '');
+        var nameEl = card.querySelector('.ex-compact-name');
+        var subEl = card.querySelector('.ex-compact-sub');
+        var logBtn = card.querySelector('.log-weight-btn');
+        if (!subEl || !nameEl) return;
+
+        card.querySelectorAll('.ex-chip-logged, .ex-chip-ready').forEach(function(el) {
+          el.remove();
+        });
+
+        var exName = nameEl.textContent.trim();
+        var last = logs.find(function(l) { return matchesExerciseLog(l, id, exName); });
+        if (!last) return;
+
+        var badge = document.createElement('span');
+        badge.className = 'ex-chip-logged';
+        badge.textContent = '📌 Último: ' + last.weight + ' × ' + last.reps;
+        subEl.appendChild(badge);
+
+        var maxTarget = 12;
+        if (logBtn) {
+          var onclickAttr = logBtn.getAttribute('onclick') || '';
+          var argsMatch = onclickAttr.match(/,\s*(\d+)\s*,\s*(\d+)\s*\)/);
+          if (argsMatch) maxTarget = parseInt(argsMatch[2], 10);
+        }
+        var achievedReps = parseNumericReps(last.reps);
+        if (maxTarget > 5 && achievedReps >= maxTarget) {
+          var ready = document.createElement('span');
+          ready.className = 'ex-chip-ready';
+          ready.textContent = '🚀 ¡Listo para subir!';
+          subEl.appendChild(ready);
+        }
+      });
+    }
+
+    var currentTargetRepsMin = 8;
+    var currentTargetRepsMax = 12;
+
+    function openLogModal(exId, exName, repsMin, repsMax) {
+      currentTargetRepsMin = repsMin || 8;
+      currentTargetRepsMax = repsMax || 12;
+
+      document.getElementById('modalEditIndex').value = '-1';
+      document.getElementById('modalExId').value = exId || '';
+
+      var nameInput = document.getElementById('modalExName');
+      if (exId) {
+        nameInput.value = exName;
+        nameInput.readOnly = true;
+        nameInput.style.background = 'rgba(255,255,255,0.05)';
+      } else {
+        nameInput.value = exName || '';
+        nameInput.readOnly = false;
+        nameInput.style.background = 'var(--bg-subtle)';
+      }
+
+      document.getElementById('modalExerciseTitle').textContent = exName ? ('Registrar: ' + exName) : 'Registrar Ejercicio Libre';
+      document.getElementById('modalSubmitBtn').textContent = '💾 Guardar en mi Bitácora & Progreso';
+
+      var targetInfo = document.getElementById('modalTargetRepsInfo');
+      if (targetInfo) {
+        targetInfo.innerHTML = '🎯 <strong>Rango Objetivo:</strong> ' + currentTargetRepsMin + ' a ' + currentTargetRepsMax + ' reps (RIR 1-2)<br>' +
+          '💡 <strong>Regla de Sobrecarga:</strong> Al lograr ' + currentTargetRepsMax + ' reps en todas tus series con buena técnica, sube de peso en la próxima sesión.';
+      }
+
+      var lastInfo = document.getElementById('modalLastWeightInfo');
+      var logs = getStoredLogs();
+      var last = logs.find(function(l) { return matchesExerciseLog(l, exId, exName); });
+      if (last && lastInfo) {
+        lastInfo.innerHTML = '⏮️ <strong>Último registro guardado:</strong> <span style="color:#fff; font-weight:700;">' + escapeHtml(last.weight) + '</span> (' + escapeHtml(last.reps) + ' reps) el ' + escapeHtml(last.date);
+        document.getElementById('modalExWeight').value = last.weight;
+      } else if (lastInfo) {
+        lastInfo.innerHTML = '🌱 <em>Primer registro de este ejercicio. Registra con qué peso inicias hoy.</em>';
+        document.getElementById('modalExWeight').value = '';
+      }
+
+      document.getElementById('modalExReps').value = '';
+      document.getElementById('modalExNotes').value = '';
+      var fb = document.getElementById('modalProgressionFeedback');
+      if (fb) fb.innerHTML = '';
+
+      document.getElementById('logModal').classList.add('open');
+    }
+
+    function editLogEntry(idx) {
+      var logs = getStoredLogs();
+      var entry = logs[idx];
+      if (!entry) return;
+
+      currentTargetRepsMin = 8;
+      currentTargetRepsMax = 12;
+      document.getElementById('modalEditIndex').value = String(idx);
+      document.getElementById('modalExId').value = entry.exId || '';
+
+      var nameInput = document.getElementById('modalExName');
+      nameInput.value = entry.name || '';
+      nameInput.readOnly = false;
+      nameInput.style.background = 'var(--bg-subtle)';
+
+      document.getElementById('modalExerciseTitle').textContent = '✏️ Editar Registro';
+      document.getElementById('modalSubmitBtn').textContent = '💾 Actualizar Registro';
+      document.getElementById('modalExWeight').value = entry.weight || '';
+      document.getElementById('modalExReps').value = entry.reps || '';
+      document.getElementById('modalExNotes').value = entry.notes || '';
+      document.getElementById('modalLastWeightInfo').innerHTML = '📅 <strong>Fecha original:</strong> ' + escapeHtml(entry.date);
+      onRepsInputChanged();
+      document.getElementById('logModal').classList.add('open');
+    }
+
+    function deleteLogEntry(idx) {
+      var logs = getStoredLogs();
+      if (!logs[idx]) return;
+      if (!confirm('¿Eliminar el registro "' + logs[idx].name + ' (' + logs[idx].weight + ')"?')) return;
+      logs.splice(idx, 1);
+      saveStoredLogs(logs);
+      renderSavedLogs();
+      refreshWorkoutWeightBadges();
+    }
+
+    function onRepsInputChanged() {
+      var val = document.getElementById('modalExReps').value;
+      var num = parseNumericReps(val);
+      var feedbackEl = document.getElementById('modalProgressionFeedback');
+      if (!feedbackEl) return;
+
+      if (num >= currentTargetRepsMax && currentTargetRepsMax > 0) {
+        feedbackEl.innerHTML = '<div style="color:var(--accent-green); font-weight:700; font-size:0.75rem; background:rgba(16,185,129,0.1); padding:4px 8px; border-radius:4px;">🚀 ¡Tope alcanzado (' + num + ' reps)! En tu próxima sesión sube +1 a +2 kg en mancuernas (+2.5 a +5 kg en placas/máquinas).</div>';
+      } else if (num >= currentTargetRepsMin) {
+        feedbackEl.innerHTML = '<div style="color:var(--accent-blue); font-weight:700; font-size:0.75rem; background:rgba(59,130,246,0.1); padding:4px 8px; border-radius:4px;">🔥 Buen rango hipertrófico (' + num + ' reps). Mantén el peso y busca +1 repetición la próxima sesión.</div>';
+      } else if (num > 0 && num < currentTargetRepsMin) {
+        feedbackEl.innerHTML = '<div style="color:var(--accent-amber); font-weight:700; font-size:0.75rem; background:rgba(245,158,11,0.1); padding:4px 8px; border-radius:4px;">⚖️ Peso exigente (' + num + ' reps). Mantén este peso hasta dominar al menos ' + currentTargetRepsMin + ' reps limpias.</div>';
+      } else {
+        feedbackEl.innerHTML = '';
+      }
+    }
+
+    function closeLogModal() {
+      document.getElementById('logModal').classList.remove('open');
+    }
+
     function saveExerciseLog(e) {
       e.preventDefault();
-      var exName = document.getElementById('modalExName').value;
-      var weight = document.getElementById('modalExWeight').value;
-      var reps = document.getElementById('modalExReps').value;
-      var notes = document.getElementById('modalExNotes').value;
+      var editIdx = parseInt(document.getElementById('modalEditIndex').value, 10);
+      var exId = document.getElementById('modalExId').value.trim();
+      var exName = document.getElementById('modalExName').value.trim();
+      var weight = document.getElementById('modalExWeight').value.trim();
+      var reps = document.getElementById('modalExReps').value.trim();
+      var notes = document.getElementById('modalExNotes').value.trim();
 
       var logs = getStoredLogs();
-      logs.unshift({
-        name: exName,
-        weight: weight,
-        reps: reps,
-        notes: notes,
-        date: new Date().toLocaleDateString('es-PE', { day: '2-digit', month: 'short', year: 'numeric' })
-      });
-      SafeStorage.set('voleyfit_logs_v2', JSON.stringify(logs));
+      if (!isNaN(editIdx) && editIdx >= 0 && logs[editIdx]) {
+        logs[editIdx] = {
+          exId: exId || logs[editIdx].exId || '',
+          name: exName,
+          weight: weight,
+          reps: reps,
+          notes: notes,
+          date: logs[editIdx].date
+        };
+      } else {
+        logs.unshift({
+          exId: exId,
+          name: exName,
+          weight: weight,
+          reps: reps,
+          notes: notes,
+          date: new Date().toLocaleDateString('es-PE', { day: '2-digit', month: 'short', year: 'numeric' })
+        });
+      }
+      saveStoredLogs(logs);
 
       closeLogModal();
       renderSavedLogs();
+      refreshWorkoutWeightBadges();
       loadAllChecks();
-      alert('✅ Peso registrado exitosamente en tu celular.');
+    }
+
+    function setTrackerView(view) {
+      currentTrackerView = (view === 'history') ? 'history' : 'summary';
+      var sumBtn = document.getElementById('trackerViewSummaryBtn');
+      var histBtn = document.getElementById('trackerViewHistoryBtn');
+      if (sumBtn) sumBtn.classList.toggle('active', currentTrackerView === 'summary');
+      if (histBtn) histBtn.classList.toggle('active', currentTrackerView === 'history');
+      renderSavedLogs();
     }
 
     function renderSavedLogs() {
       var container = document.getElementById('logsHistoryList');
       if (!container) return;
       var logs = getStoredLogs();
+      var queryEl = document.getElementById('trackerSearchInput');
+      var query = queryEl ? queryEl.value.trim().toLowerCase() : '';
 
       if (logs.length === 0) {
-        container.innerHTML = '<div style="background:var(--bg-subtle); padding:16px; border-radius:8px; text-align:center; color:var(--text-muted); font-size:0.8rem;">Aún no has anotado pesos. Toca "📝 Anotar Peso" en cualquier ejercicio para guardarlo aquí.</div>';
+        container.innerHTML = '<div style="background:var(--bg-subtle); padding:16px; border-radius:8px; text-align:center; color:var(--text-muted); font-size:0.8rem;">Aún no has anotado pesos. Toca "📝 Anotar Peso" en cualquier ejercicio o "📥 Cargar Marcas Nov 2026".</div>';
         return;
       }
 
-      container.innerHTML = logs.slice(0, 20).map(function(l) {
+      var filtered = logs.map(function(l, idx) { return { item: l, idx: idx }; }).filter(function(pair) {
+        if (!query) return true;
+        return (pair.item.name || '').toLowerCase().indexOf(query) !== -1 ||
+               (pair.item.notes || '').toLowerCase().indexOf(query) !== -1;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div style="background:var(--bg-subtle); padding:14px; border-radius:8px; text-align:center; color:var(--text-muted); font-size:0.8rem;">No se encontraron registros para "' + escapeHtml(query) + '".</div>';
+        return;
+      }
+
+      if (currentTrackerView === 'summary') {
+        var groups = {};
+        var order = [];
+        filtered.forEach(function(pair) {
+          var key = pair.item.exId || pair.item.name;
+          if (!groups[key]) {
+            groups[key] = { latest: pair.item, latestIdx: pair.idx, prWeight: 0, prLabel: '', count: 0 };
+            order.push(key);
+          }
+          var g = groups[key];
+          g.count++;
+          var numW = parseNumericWeight(pair.item.weight);
+          if (numW >= g.prWeight) {
+            g.prWeight = numW;
+            g.prLabel = pair.item.weight + ' × ' + pair.item.reps;
+          }
+        });
+
+        container.innerHTML = order.map(function(key) {
+          var g = groups[key];
+          var l = g.latest;
+          return '<div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:10px; padding:10px 12px;">' +
+            '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">' +
+              '<div>' +
+                '<div style="font-size:0.86rem; font-weight:800; color:#fff;">' + escapeHtml(l.name) + '</div>' +
+                '<div style="font-size:0.7rem; color:var(--text-muted); margin-top:2px;">Último: ' + escapeHtml(l.date) + ' · ' + g.count + (g.count === 1 ? ' registro' : ' registros') + (g.prLabel ? ' · 🏆 PR: <span style="color:#fbbf24; font-weight:700;">' + escapeHtml(g.prLabel) + '</span>' : '') + '</div>' +
+                (l.notes ? '<div style="font-size:0.7rem; color:var(--accent-blue); margin-top:2px;">' + escapeHtml(l.notes) + '</div>' : '') +
+              '</div>' +
+              '<div class="tracker-entry-actions">' +
+                '<div style="background:rgba(16,185,129,0.15); color:var(--accent-green); font-weight:800; font-size:0.78rem; padding:3px 8px; border-radius:12px; font-family:ui-monospace;">' + escapeHtml(l.weight) + ' · ' + escapeHtml(l.reps) + ' reps</div>' +
+                '<button class="mini-icon-btn" onclick="editLogEntry(' + g.latestIdx + ')" title="Editar">✏️</button>' +
+                '<button class="mini-icon-btn danger" onclick="deleteLogEntry(' + g.latestIdx + ')" title="Eliminar">🗑️</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+        return;
+      }
+
+      container.innerHTML = filtered.map(function(pair) {
+        var l = pair.item;
+        var idx = pair.idx;
         return '<div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:8px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">' +
-          '<div><div style="font-size:0.88rem; font-weight:700; color:#fff;">' + l.name + '</div><div style="font-size:0.7rem; color:var(--text-muted);">' + l.date + (l.notes ? ' · <em style="color:var(--accent-blue);">' + l.notes + '</em>' : '') + '</div></div>' +
-          '<div style="background:rgba(16,185,129,0.15); color:var(--accent-green); font-weight:700; font-size:0.8rem; padding:3px 8px; border-radius:12px; font-family:ui-monospace;">' + l.weight + ' · ' + l.reps + '</div>' +
+          '<div><div style="font-size:0.86rem; font-weight:700; color:#fff;">' + escapeHtml(l.name) + '</div><div style="font-size:0.7rem; color:var(--text-muted);">' + escapeHtml(l.date) + (l.notes ? ' · <em style="color:var(--accent-blue);">' + escapeHtml(l.notes) + '</em>' : '') + '</div></div>' +
+          '<div class="tracker-entry-actions">' +
+            '<div style="background:rgba(16,185,129,0.15); color:var(--accent-green); font-weight:700; font-size:0.78rem; padding:3px 8px; border-radius:12px; font-family:ui-monospace;">' + escapeHtml(l.weight) + ' · ' + escapeHtml(l.reps) + '</div>' +
+            '<button class="mini-icon-btn" onclick="editLogEntry(' + idx + ')" title="Editar">✏️</button>' +
+            '<button class="mini-icon-btn danger" onclick="deleteLogEntry(' + idx + ')" title="Eliminar">🗑️</button>' +
+          '</div>' +
         '</div>';
       }).join('');
     }
 
-    // EXAMEN FÍSICO & FICHA MÉDICA
+    function exportLogsJson() {
+      var payload = {
+        app: 'VoleyFit Pro',
+        version: APP_VERSION,
+        exportedAt: new Date().toISOString(),
+        logs: getStoredLogs(),
+        medicalExam: JSON.parse(SafeStorage.get('voleyfit_medical_exam', 'null')),
+        checks: JSON.parse(SafeStorage.get('voleyfit_checks', '{}'))
+      };
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'voleyfit-bitacora-' + new Date().toISOString().split('T')[0] + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function importLogsJson(event) {
+      var file = event.target.files && event.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          var parsed = JSON.parse(ev.target.result);
+          var incomingLogs = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.logs) ? parsed.logs : null);
+          if (!incomingLogs) throw new Error('Formato inválido');
+          saveStoredLogs(incomingLogs);
+          if (parsed && parsed.medicalExam) {
+            SafeStorage.set('voleyfit_medical_exam', JSON.stringify(parsed.medicalExam));
+            renderMedicalSummary();
+          }
+          if (parsed && parsed.checks) {
+            SafeStorage.set('voleyfit_checks', JSON.stringify(parsed.checks));
+          }
+          renderSavedLogs();
+          refreshWorkoutWeightBadges();
+          loadAllChecks();
+          alert('✅ Backup importado (' + incomingLogs.length + ' registros).');
+        } catch(err) {
+          alert('❌ No se pudo importar el archivo JSON: formato no reconocido.');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function copyLogsSummary() {
+      var logs = getStoredLogs();
+      if (logs.length === 0) {
+        alert('Aún no hay registros en la bitácora para copiar.');
+        return;
+      }
+      var seen = {};
+      var lines = ['📊 BITÁCORA VOLEYFIT PRO (' + new Date().toLocaleDateString('es-PE') + ')'];
+      logs.forEach(function(l) {
+        var key = l.exId || l.name;
+        if (seen[key]) return;
+        seen[key] = true;
+        lines.push('• ' + l.name + ': ' + l.weight + ' × ' + l.reps + ' (' + l.date + ')');
+      });
+      var text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          alert('📋 Resumen de marcas copiado al portapapeles.');
+        }).catch(function() {
+          prompt('Copia tu resumen de marcas:', text);
+        });
+      } else {
+        prompt('Copia tu resumen de marcas:', text);
+      }
+    }
+
+    // Checklist Diario de Superávit Nutricional
+    function getTodayDateKey() {
+      return new Date().toISOString().split('T')[0];
+    }
+
+    function loadSurplusChecks() {
+      var store = {};
+      try { store = JSON.parse(SafeStorage.get('voleyfit_daily_nutrition', '{}')); } catch(e) {}
+      var todayData = store[getTodayDateKey()] || {};
+      document.querySelectorAll('#surplusCheckGrid .surplus-check-item').forEach(function(el) {
+        var key = el.getAttribute('data-skey');
+        var done = !!todayData[key];
+        el.classList.toggle('done', done);
+        if (el.firstElementChild) el.firstElementChild.textContent = done ? '✅' : '⬜';
+      });
+    }
+
+    function toggleSurplusCheck(skey) {
+      var store = {};
+      try { store = JSON.parse(SafeStorage.get('voleyfit_daily_nutrition', '{}')); } catch(e) {}
+      var dayKey = getTodayDateKey();
+      if (!store[dayKey]) store[dayKey] = {};
+      store[dayKey][skey] = !store[dayKey][skey];
+      SafeStorage.set('voleyfit_daily_nutrition', JSON.stringify(store));
+      loadSurplusChecks();
+    }
+
+    // EXAMEN FÍSICO & FICHA MÉDICA (con sincronización dinámica del perfil superior)
+    function getInputValue(id, fallback) {
+      var el = document.getElementById(id);
+      return (el && el.value) ? el.value : fallback;
+    }
+
+    function syncProfileCardFromExam(d) {
+      if (!d) return;
+      var hMeters = d.height ? (parseFloat(d.height) / 100).toFixed(2) : '1.72';
+      var w = d.weight || '55.3';
+      var fat = (d.fat && d.fat !== '--') ? d.fat : '8.8';
+      var headerStats = document.getElementById('headerUserStats');
+      if (headerStats) headerStats.textContent = hMeters + ' m · ' + w + ' kg · ' + fat + '% Grasa';
+
+      var statWeight = document.getElementById('statWeight');
+      if (statWeight) statWeight.textContent = w + ' kg';
+
+      var statFat = document.getElementById('statFat');
+      if (statFat) {
+        var fatKg = (parseFloat(w) && parseFloat(fat)) ? ((parseFloat(w) * parseFloat(fat)) / 100).toFixed(1) : '4.9';
+        statFat.innerHTML = escapeHtml(fat) + '% <span style="font-size:0.65rem; color:#94a3b8;">(' + fatKg + 'kg)</span>';
+      }
+
+      var statMuscle = document.getElementById('statMuscle');
+      if (statMuscle && d.muscle && d.muscle !== '--') {
+        var smm = String(d.muscle).split('(')[0].trim();
+        statMuscle.textContent = smm.indexOf('kg') !== -1 ? smm : (smm + ' kg');
+      }
+
+      var dateTag = document.getElementById('profileExamDateTag');
+      if (dateTag && d.date) {
+        dateTag.textContent = 'INFORME NUTRI QALY · ' + d.date;
+      }
+    }
+
     function saveMedicalExam() {
       var examData = {
-        date: document.getElementById('med-date').value || new Date().toISOString().split('T')[0],
-        weight: document.getElementById('med-weight').value || '56.0',
-        height: document.getElementById('med-height').value || '172.0',
-        fat: document.getElementById('med-fat').value || '--',
-        muscle: document.getElementById('med-muscle').value || '--',
-        bp: document.getElementById('med-bp').value || '--',
-        chest: document.getElementById('med-chest').value || '--',
-        waist: document.getElementById('med-waist').value || '--',
-        hips: document.getElementById('med-hips').value || '--',
-        arm: document.getElementById('med-arm').value || '--',
-        thigh: document.getElementById('med-thigh').value || '--',
-        calf: document.getElementById('med-calf').value || '--',
-        gait: document.getElementById('med-gait').value || 'Neutra',
-        knees: document.getElementById('med-knees').value || 'Normal',
-        doctorNotes: document.getElementById('med-doctor-notes').value || '',
-        alerts: document.getElementById('med-alerts').value || 'Sin restricciones'
+        date: getInputValue('med-date', getTodayDateKey()),
+        weight: getInputValue('med-weight', '55.3'),
+        height: getInputValue('med-height', '172.0'),
+        fat: getInputValue('med-fat', '8.8'),
+        muscle: getInputValue('med-muscle', '28.3 kg (50.4 magra)'),
+        bp: getInputValue('med-bp', '115/75 (Normal)'),
+        chest: getInputValue('med-chest', '--'),
+        waist: getInputValue('med-waist', '--'),
+        hips: getInputValue('med-hips', '--'),
+        arm: getInputValue('med-arm', '--'),
+        thigh: getInputValue('med-thigh', '--'),
+        calf: getInputValue('med-calf', '--'),
+        gait: getInputValue('med-gait', 'Neutra'),
+        knees: getInputValue('med-knees', 'Normal'),
+        doctorNotes: getInputValue('med-doctor-notes', ''),
+        alerts: getInputValue('med-alerts', 'Sin restricciones')
       };
 
       SafeStorage.set('voleyfit_medical_exam', JSON.stringify(examData));
       renderMedicalSummary();
-      alert('📋 Ficha médica guardada correctamente en tu celular.');
+      alert('📋 Ficha médica guardada y perfil sincronizado en tu celular.');
     }
 
     function renderMedicalSummary() {
       var dataStr = SafeStorage.get('voleyfit_medical_exam', null);
-      var container = document.getElementById('medicalSummaryDisplay');
-      if (!container) return;
-
       if (!dataStr) {
         var defaultExam = {
           date: '2026-11-05',
@@ -6546,7 +7100,11 @@
       }
 
       var d = JSON.parse(dataStr);
-      // Rellenar campos del formulario con los valores guardados
+      syncProfileCardFromExam(d);
+
+      var container = document.getElementById('medicalSummaryDisplay');
+      if (!container) return;
+
       if (document.getElementById('med-date')) document.getElementById('med-date').value = d.date || '';
       if (document.getElementById('med-weight')) document.getElementById('med-weight').value = d.weight || '';
       if (document.getElementById('med-height')) document.getElementById('med-height').value = d.height || '';
@@ -6559,106 +7117,24 @@
       if (document.getElementById('med-arm')) document.getElementById('med-arm').value = d.arm !== '--' ? d.arm : '';
       if (document.getElementById('med-thigh')) document.getElementById('med-thigh').value = d.thigh !== '--' ? d.thigh : '';
       if (document.getElementById('med-calf')) document.getElementById('med-calf').value = d.calf !== '--' ? d.calf : '';
-      if (document.getElementById('med-gait')) document.getElementById('med-gait').value = d.gait || 'Neutra';
-      if (document.getElementById('med-knees')) document.getElementById('med-knees').value = d.knees || 'Normal';
       if (document.getElementById('med-doctor-notes')) document.getElementById('med-doctor-notes').value = d.doctorNotes || '';
-      if (document.getElementById('med-alerts')) document.getElementById('med-alerts').value = d.alerts || '';
 
       container.innerHTML = '<div style="background:var(--bg-card); border:1px solid rgba(16,185,129,0.3); border-radius:12px; padding:14px;">' +
         '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">' +
           '<h4 style="color:#fff; font-size:0.9rem; font-weight:800;">📄 Última Evaluación Guardada</h4>' +
-          '<span style="color:var(--accent-green); font-size:0.72rem; font-weight:700;">' + d.date + '</span>' +
+          '<span style="color:var(--accent-green); font-size:0.72rem; font-weight:700;">' + escapeHtml(d.date) + '</span>' +
         '</div>' +
         '<div style="font-size:0.76rem; color:var(--text-secondary); line-height:1.6;">' +
-          '<strong>Peso / Talla:</strong> ' + d.weight + ' kg · ' + d.height + ' cm<br>' +
-          '<strong>Grasa / Músculo:</strong> ' + d.fat + '% Grasa · ' + d.muscle + ' Músculo<br>' +
-          '<strong>Presión:</strong> ' + d.bp + ' · <strong>Pisada:</strong> ' + d.gait + ' · <strong>Rodillas:</strong> ' + d.knees + '<br>' +
-          (d.doctorNotes ? '<div style="background:var(--bg-subtle); padding:6px 8px; border-radius:4px; margin-top:6px; color:var(--text-primary);"><strong>Indicaciones del médico:</strong> ' + d.doctorNotes + '</div>' : '') +
-          (d.alerts ? '<div style="color:var(--accent-amber); margin-top:4px;"><strong>Alertas:</strong> ' + d.alerts + '</div>' : '') +
+          '<strong>Peso / Talla:</strong> ' + escapeHtml(d.weight) + ' kg · ' + escapeHtml(d.height) + ' cm<br>' +
+          '<strong>Grasa / Músculo:</strong> ' + escapeHtml(d.fat) + '% Grasa · ' + escapeHtml(d.muscle) + ' Músculo<br>' +
+          '<strong>Presión:</strong> ' + escapeHtml(d.bp) + ' · <strong>Pisada:</strong> ' + escapeHtml(d.gait) + ' · <strong>Rodillas:</strong> ' + escapeHtml(d.knees) + '<br>' +
+          (d.doctorNotes ? '<div style="background:var(--bg-subtle); padding:6px 8px; border-radius:4px; margin-top:6px; color:var(--text-primary);"><strong>Indicaciones del médico:</strong> ' + escapeHtml(d.doctorNotes) + '</div>' : '') +
+          (d.alerts ? '<div style="color:var(--accent-amber); margin-top:4px;"><strong>Alertas:</strong> ' + escapeHtml(d.alerts) + '</div>' : '') +
         '</div>' +
       '</div>';
     }
 
-    // TESTS DE SALTO & RENDIMIENTO
-    function calcJumpHeight() {
-      var stand = parseFloat(document.getElementById('test-reach-stand').value) || 0;
-      var jump = parseFloat(document.getElementById('test-reach-jump').value) || 0;
-      var resEl = document.getElementById('jumpCalcResult');
-      if (jump > stand && stand > 0) {
-        var diff = Math.round((jump - stand) * 10) / 10;
-        resEl.textContent = diff + ' cm';
-        resEl.style.color = 'var(--accent-green)';
-      } else {
-        resEl.textContent = '-- cm';
-      }
-    }
-
-    function saveProgressTest() {
-      var date = document.getElementById('test-jump-date').value || new Date().toISOString().split('T')[0];
-      var stand = parseFloat(document.getElementById('test-reach-stand').value) || 0;
-      var jump = parseFloat(document.getElementById('test-reach-jump').value) || 0;
-      var jumpDiff = (jump > stand && stand > 0) ? (jump - stand) : 0;
-
-      var painL = document.getElementById('test-pain-left').value || '0';
-      var painR = document.getElementById('test-pain-right').value || '0';
-      var ankleL = document.getElementById('test-ankle-left').value || '--';
-      var ankleR = document.getElementById('test-ankle-right').value || '--';
-
-      var testEntry = {
-        date: date,
-        jumpDiff: jumpDiff,
-        stand: stand,
-        jump: jump,
-        painL: painL,
-        painR: painR,
-        ankleL: ankleL,
-        ankleR: ankleR
-      };
-
-      var tests = JSON.parse(SafeStorage.get('voleyfit_progress_tests', '[]'));
-      tests.unshift(testEntry);
-      SafeStorage.set('voleyfit_progress_tests', JSON.stringify(tests));
-
-      renderTestsHistory();
-      alert('📈 Test de rendimiento guardado en tu historial.');
-    }
-
-    function renderTestsHistory() {
-      var container = document.getElementById('testsHistoryContainer');
-      if (!container) return;
-      var tests = JSON.parse(SafeStorage.get('voleyfit_progress_tests', '[]'));
-
-      if (tests.length === 0) {
-        container.innerHTML = '<div style="background:var(--bg-subtle); padding:12px; border-radius:6px; text-align:center; color:var(--text-muted); font-size:0.75rem;">Aún no has registrado tests. Realiza tu primer test de salto vertical arriba.</div>';
-        return;
-      }
-
-      container.innerHTML = tests.slice(0, 10).map(function(t) {
-        return '<div style="background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:8px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center;">' +
-          '<div>' +
-            '<div style="font-size:0.85rem; font-weight:800; color:#fff;">Salto Vertical: <span style="color:var(--accent-green); font-family:ui-monospace;">' + (t.jumpDiff > 0 ? t.jumpDiff + ' cm' : 'Sin salto') + '</span></div>' +
-            '<div style="font-size:0.7rem; color:var(--text-muted);">' + t.date + ' · Rodillas (0-10): ' + t.painL + ' / ' + t.painR + ' · Tobillos: ' + t.ankleL + 'cm / ' + t.ankleR + 'cm</div>' +
-          '</div>' +
-          '<div style="font-size:0.72rem; color:var(--text-secondary); text-align:right;">' +
-            (t.jump > 0 ? 'Alcance: ' + t.jump + 'cm' : '') +
-          '</div>' +
-        '</div>';
-      }).join('');
-    }
-
-    // Inicialización al cargar la página
-    document.addEventListener('DOMContentLoaded', function() {
-      renderSavedLogs();
-      loadAllChecks();
-      renderMedicalSummary();
-      renderTestsHistory();
-      updateTimerDisplay();
-    });
-  </script>
-<script>
-    // ==========================================
-    // SISTEMA DE ACORDEÓN COMPACTO & CHECKLIST
-    // ==========================================
+    // SISTEMA DE ACORDEÓN COMPACTO & CHECKLIST (única definición consolidada)
     function toggleExerciseAccordion(exId) {
       var body = document.getElementById('body-' + exId);
       var card = document.getElementById('card-' + exId);
@@ -6682,14 +7158,8 @@
     function applyCheckUI(exId, isChecked) {
       var btn = document.getElementById('check-btn-' + exId);
       var card = document.getElementById('card-' + exId);
-      if (btn) {
-        if (isChecked) btn.classList.add('checked');
-        else btn.classList.remove('checked');
-      }
-      if (card) {
-        if (isChecked) card.classList.add('completed');
-        else card.classList.remove('completed');
-      }
+      if (btn) btn.classList.toggle('checked', !!isChecked);
+      if (card) card.classList.toggle('completed', !!isChecked);
     }
 
     function updateDayProgress(dayNum) {
@@ -6736,11 +7206,6 @@
       }
     }
 
-    // Inicializar checks al cargar la página
-    window.addEventListener('DOMContentLoaded', function() {
-      loadAllChecks();
-    });
-</script><script>
     function toggleGlossaryCard(id) {
       var body = document.getElementById('body-' + id);
       var arrow = document.getElementById('arrow-' + id);
@@ -6752,5 +7217,16 @@
         arrow.style.color = isHidden ? '#38bdf8' : '#94a3b8';
       }
     }
-</script></body>
+
+    // Inicialización única al cargar la página
+    document.addEventListener('DOMContentLoaded', function() {
+      ensureInitialLogsSeeded();
+      renderSavedLogs();
+      loadAllChecks();
+      refreshWorkoutWeightBadges();
+      renderMedicalSummary();
+      loadSurplusChecks();
+      updateTimerDisplay();
+    });
+  </script></body>
 </html>

@@ -27,33 +27,36 @@
 
 | Día | Nombre de la Sesión | Enfoque Principal | Tipo de Carga |
 | :--- | :--- | :--- | :--- |
-| **Día 1 (Lun)** | Torso Hipertrofia & Salud Escapular | Pecho plano, Dorsal V-Taper, Hombro, Face Pulls | Hipertrofia (RPE 7-8) |
-| **Día 2 (Mar)** | Pierna Fuerza & Salto Vertical | Saltos CMJ, Goblet Squat, Búlgara, Hip Thrust, Gemelos | Potencia & Fuerza |
-| **Día 3 (Mié)** | Recuperación Activa & Blindaje Voley | Isometría Tendón Rotuliano, Manguito Rotador, Pallof, Cardio suave | Cero fatiga del SNC |
-| **Día 4 (Jue)** | Torso Fuerza & Potencia de Remate | Pecho Inclinado, Remo Unilateral, Woodchoppers, Brazos | Hipertrofia & Potencia |
-| **Día 5 (Vie)** | Pierna Hipertrofia & Aterrizaje | Drop Lands, Prensa 45°, Peso Muerto Rumano, Femorales | Hipertrofia & Estabilidad |
-| **Día 6 (Sáb)** | Hombros 3D, Brazos & Armadura | Press Arnold, Elevaciones Polea, Pájaros, Curl Martillo, Granjero | Estética & Agarre |
+| **Día 1 (Lun)** | Torso Hipertrofia & Salud Escapular | Pecho plano con barra, Dorsal V-Taper, Hombro, Face Pulls | Hipertrofia (RPE 7-8) |
+| **Día 2 (Mar)** | Pierna Fuerza & Salto Vertical | Saltos CMJ, Prensa 45°, Búlgara, Hip Thrust en Máquina, Gemelos | Potencia & Fuerza |
+| **Día 3 (Mié)** | Recuperación Activa & Blindaje Voley | Wall Sit Isométrico, Manguito Rotador, Core & Movilidad (Sala Aeróbicos) | Cero fatiga del SNC |
+| **Día 4 (Jue)** | Torso Fuerza & Potencia de Remate | Pecho Inclinado, Remo Unilateral, Máquina Rotación Torso, Fondos, Brazos | Hipertrofia & Potencia |
+| **Día 5 (Vie)** | Activación Gym + Partido de Vóley | Saltos PAP, Wall Sit analgésico, Activación dorsal/hombro, Partido Oficial | Potencia & Cancha |
+| **Día 6 (Sáb)** | Cadena Posterior + Hombros 3D & Brazos | Peso Muerto Rumano, Leg Curl, Sóleo, Militar, Laterales, Brazos + Vóley Tarde | Fuerza & Estética |
 | **Día 7 (Dom)** | Regeneración Total & Movilidad | Apertura torácica, Estiramiento Psoas/Cadera, Ducha caliente/Sauna | Relajación y Salud |
 
 ---
 
-## 3. Pesos Iniciales y Progresión para 56 kg
+## 3. Pesos Actualizados (Progresión Nov 2026)
 
-Al retomar el gimnasio con 56 kg de peso corporal, **el mayor error es querer levantar pesado en la semana 1**. Los músculos se adaptan en semanas, pero los tendones y ligamentos tardan meses en sintetizar nuevo colágeno.
+Tras superar ampliamente las cargas iniciales de adaptación, la rutina incorpora tus marcas reales y escala proporcionalmente el resto de ejercicios bajo la **Regla de Doble Progresión (RIR 1-2)**:
 
-### Reglas de Carga:
-* **Semanas 1 y 2 (Adaptación Biomecánica):** RPE 6 a 7. Todas las series deben terminar sintiendo que podías realizar 3 a 4 repeticiones más de forma limpia.
-* **Pesos Iniciales Sugeridos:**
-  * Mancuernas para Press de Pecho / Inclinado: **6 kg a 8 kg** por mancuerna.
-  * Goblet Squat (Sentadilla copa): **8 kg a 10 kg** (una mancuerna al pecho).
-  * Sentadilla Búlgara: **4 kg a 5 kg** por mancuerna (o peso corporal la primera semana para dominar el equilibrio).
-  * Jalón al Pecho en Polea: **20 kg a 25 kg** en placas.
-  * Elevaciones Laterales: **3 kg a 4 kg** (el deltoides lateral es un músculo pequeño; con más peso compensará el trapecio y cuello).
-  * Hip Thrust: **15 kg a 20 kg** (barra con discos pequeños o mancuerna sobre la pelvis con colchoneta).
-  * Prensa de Piernas: **Solo el carro de la máquina** (aprox. 30 kg) o añadiendo 1 disco de 5 kg o 10 kg por lado.
+### Cargas de Referencia Actualizadas:
+* **Press de Banca Plano (Barra / Mancuernas):** **30 kg con barra** (o 12–14 kg por mancuerna).
+* **Press Inclinado 30°:** **10 kg a 12 kg** por mancuerna.
+* **Press Militar Sentado:** **8 kg a 10 kg** por mancuerna (11 reps logradas con 8 kg).
+* **Elevaciones Laterales:** **6 kg** por mancuerna (9 reps logradas → meta 12 limpias).
+* **Remo en Polea Baja:** **29 kg a 32.5 kg** en placas (11 reps logradas con 29 kg).
+* **Jalón al Pecho en Polea:** **11 kg a 15 kg** (consolidar 10–12 reps desde 8 reps).
+* **Remo Unilateral:** **12 kg a 14 kg** por brazo (12 reps logradas con 12 kg).
+* **Máquina de Rotación de Torso (Día 4):** **15 kg a 25 kg** en placas.
+* **Prensa 45° / Hack:** **55 kg a 65 kg** en discos (50 kg × 12 reps superado).
+* **Hip Thrust en Máquina (Día 2):** **10 kg a 12.5 kg** (progresión tras lograr 7.5 kg × 12 reps).
+* **Sentadilla Búlgara / Peso Muerto Rumano:** **8–10 kg** (Búlgara) / **12–16 kg** (RDL) por mancuerna.
 * **Sobrecarga Progresiva (Regla del Doble Incremento):**
-  * Mantén el peso fijo hasta completar el límite superior de repeticiones (ej. 12 repeticiones en las 4 series con técnica perfecta).
-  * En la siguiente sesión, incrementa al siguiente peso disponible (ej. de mancuernas de 8 kg a 10 kg, o una placa más en la polea) y vuelve a trabajar en el piso de repeticiones (8 reps).
+  * Mantén el peso fijo hasta completar el límite superior de repeticiones (ej. 12 repeticiones en todas las series con técnica limpia).
+  * En la siguiente sesión, sube +1 a 2 kg en mancuernas o +2.5 a 5 kg en máquina/barra y vuelve al piso de repeticiones (8 reps).
+  * La **Bitácora Pro** en la app muestra tu último peso en cada tarjeta, calcula PRs y permite exportar/importar respaldo JSON.
 
 ---
 
@@ -104,11 +107,11 @@ Para subir de peso teniendo 56 kg y entrenando 7 días, tu cuerpo quema un prome
 
 ## 6. Cómo usar la Web App en tu Celular
 
-La aplicación web **VoleyFit Pro** fue creada en tu computadora en:
-* `c:\Users\yefer\Desktop\GANAR-PLATA\GYM\index.html`
-* O a través del acceso directo en la raíz: `c:\Users\yefer\Desktop\GANAR-PLATA\RUTINA_GYM_VOLEY_PRO.html`
+La aplicación web **VoleyFit Pro** está centralizada como única fuente de verdad en:
+* `c:\Users\yefer\Desktop\GANAR-PLATA\voleyfit-repo\index.html`
+* Versión online en GitHub Pages: `https://yefersonsupa.github.io/voleyfit-pro/`
 
 ### Para tenerla en tu Celular:
-1. **Opción Local / WiFi Directo:** Abre una terminal en tu laptop, corre `npx serve c:\Users\yefer\Desktop\GANAR-PLATA\GYM` (o con Python: `python -m http.server 8080`) y escribe la IP de tu laptop en el navegador de tu celular (ej. `http://192.168.1.15:8080`).
+1. **Opción Local / WiFi Directo:** Abre una terminal en tu laptop, corre `npx serve c:\Users\yefer\Desktop\GANAR-PLATA\voleyfit-repo` (o con Python: `python -m http.server 8080`) y escribe la IP de tu laptop en el navegador de tu celular (ej. `http://192.168.1.15:8080`).
 2. **Instalar en Pantalla de Inicio (PWA):** En Chrome o Safari en tu celular, pulsa los 3 puntos (o el botón compartir en iPhone) y elige **"Agregar a la pantalla principal"**. Se instalará con su propio ícono como una app nativa sin barras de navegación.
 3. **Guardar en PDF:** Tanto en la app web como en tu navegador, pulsa el botón **"🖨️ PDF"** en la esquina superior para imprimir o exportar un documento PDF limpio y estilizado.

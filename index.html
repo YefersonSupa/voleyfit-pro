@@ -15,13 +15,13 @@
 <link href="manifest.json" rel="manifest"/>
 <title>VoleyFit Pro · Rutina 7 Días, Vóley &amp; Examen Físico</title>
 <script>
-    // SISTEMA DE CONTROL DE VERSIONES Y AUTO-ACTUALIZACIÓN VOLEYFIT PRO V14
-    const APP_VERSION = 'v14';
+    // SISTEMA DE CONTROL DE VERSIONES Y AUTO-ACTUALIZACIÓN VOLEYFIT PRO V15
+    const APP_VERSION = 'v15';
 
     // 1. Registro y actualización inmediata del Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function() {
-        navigator.serviceWorker.register('./sw.js?v=14').then(function(reg) {
+        navigator.serviceWorker.register('./sw.js?v=15').then(function(reg) {
           reg.update(); // Forzar chequeo de nueva versión en cada carga
           reg.addEventListener('updatefound', function() {
             var newWorker = reg.installing;
@@ -1414,8 +1414,59 @@
       background: rgba(16, 185, 129, 0.1);
       color: #a7f3d0;
     }
+    /* Estilos módulo En Casa v15 */
+    .home-shortcut-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px dashed rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .home-shortcut-btn {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tag-home-hypertrophy {
+      background: rgba(255, 107, 53, 0.16);
+      color: #fdba74;
+      border: 1px solid rgba(255, 107, 53, 0.35);
+    }
+    .tag-home-morning {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .home-mode-legend {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+    }
+    .home-legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
     @media print {
-      .app-header, .bottom-bar, .timer-bar, .tabs-nav, #updateNotificationBanner, .timer-toast, .reset-day-btn, .log-weight-btn, .video-link-btn, .alt-video-btn, .warmup-video-btn, .ex-check-circle, .ex-compact-arrow, .tracker-toolbar, #tab-tracker, #tab-medical form {
+      .app-header, .bottom-bar, .timer-bar, .tabs-nav, #updateNotificationBanner, .timer-toast, .reset-day-btn, .log-weight-btn, .video-link-btn, .alt-video-btn, .warmup-video-btn, .ex-check-circle, .ex-compact-arrow, .tracker-toolbar, #tab-tracker, #tab-medical form, .home-shortcut-bar {
         display: none !important;
       }
       body {
@@ -1441,7 +1492,7 @@
 <body>
   <!-- Banner flotante de auto-actualización disponible -->
   <div id="updateNotificationBanner" style="display:none; position:fixed; top:0; left:0; right:0; background:linear-gradient(90deg, #10b981, #0284c7); color:#ffffff; padding:10px 14px; text-align:center; font-size:0.75rem; font-weight:800; z-index:999999; box-shadow:0 4px 16px rgba(0,0,0,0.6); align-items:center; justify-content:center; gap:10px;">
-    <span>🚀 ¡Nueva versión disponible (v14)!</span>
+    <span>🚀 ¡Nueva versión disponible (v15)!</span>
     <button onclick="forceAppUpdate(false)" style="background:#ffffff; color:#0f172a; border:none; padding:4px 10px; border-radius:12px; font-weight:800; cursor:pointer; font-size:0.72rem;">Actualizar Ahora</button>
   </div>
 
@@ -1459,8 +1510,8 @@
 </div>
 <div class="user-pill" style="display:flex; align-items:center; gap:8px;">
 <span id="headerUserStats">1.72 m · 55.3 kg · 8.8% Grasa</span>
-<button onclick="forceAppUpdate(false)" style="background: linear-gradient(135deg, #10b981, #0284c7); border: none; color: #ffffff; font-size: 0.68rem; font-weight: 800; padding: 4px 10px; border-radius: 12px; cursor: pointer; box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); display: flex; align-items: center; gap: 4px;" title="Forzar recarga de última versión v14">
-          🔄 Actualizar v14
+<button onclick="forceAppUpdate(false)" style="background: linear-gradient(135deg, #10b981, #0284c7); border: none; color: #ffffff; font-size: 0.68rem; font-weight: 800; padding: 4px 10px; border-radius: 12px; cursor: pointer; box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); display: flex; align-items: center; gap: 4px;" title="Forzar recarga de última versión v15">
+          🔄 Actualizar v15
         </button>
 </div>
 </div>
@@ -1511,6 +1562,7 @@
 </div>
 <nav class="tabs-nav" id="mainTabs">
 <button class="tab-btn active" id="tabbtn-workout" onclick="switchMainTab('tab-workout')">🏋️ Rutina 7 Días</button>
+<button class="tab-btn" id="tabbtn-home" onclick="switchMainTab('tab-home')">🏠 En Casa</button>
 <button class="tab-btn" id="tabbtn-voley" onclick="switchMainTab('tab-voley')">🏐 Vóley Pre-Partido</button>
 <button class="tab-btn" id="tabbtn-habits" onclick="switchMainTab('tab-habits')">⚡ Hábitos &amp; Kit GYM</button>
 <button class="tab-btn" id="tabbtn-medical" onclick="switchMainTab('tab-medical')">📋 Examen Físico</button>
@@ -1527,10 +1579,10 @@
 <div class="timer-display" id="timerDisplay">01:30</div>
 </div>
 <div class="timer-presets">
-<button class="preset-btn" id="pbtn-45" onclick="setTimerSeconds(45)">45s</button>
-<button class="preset-btn" id="pbtn-60" onclick="setTimerSeconds(60)">60s</button>
-<button class="preset-btn active" id="pbtn-90" onclick="setTimerSeconds(90)">90s</button>
-<button class="preset-btn" id="pbtn-120" onclick="setTimerSeconds(120)">120s</button>
+<button class="preset-btn" data-sec="45" id="pbtn-45" onclick="setTimerSeconds(45)">45s</button>
+<button class="preset-btn" data-sec="60" id="pbtn-60" onclick="setTimerSeconds(60)">60s</button>
+<button class="preset-btn active" data-sec="90" id="pbtn-90" onclick="setTimerSeconds(90)">90s</button>
+<button class="preset-btn" data-sec="120" id="pbtn-120" onclick="setTimerSeconds(120)">120s</button>
 </div>
 <div class="timer-controls">
 <button class="timer-btn" onclick="adjustTimerSeconds(-15)" title="Restar 15 segundos" style="width:auto; padding:0 7px; font-size:0.7rem; font-weight:800;">-15s</button>
@@ -1580,6 +1632,10 @@
 <div class="day-num">07</div>
 <div class="day-type-dot"></div>
 </div>
+</div>
+<div class="home-shortcut-bar">
+<span style="font-size:0.72rem; color:#bae6fd; font-weight:600;">🏠 ¿Faltaste al gym o recién despiertas?</span>
+<button class="home-shortcut-btn" onclick="openHomeForDay(currentActiveDay)" type="button">Ver versión En Casa de este día →</button>
 </div>
 <!-- CONTENEDOR DE TODOS LOS DÍAS PRE-RENDERIZADOS -->
 <div id="allDaysContainer">
@@ -5114,6 +5170,74 @@
 
 </div>
 </section>
+<!-- TAB EN CASA: HIPERTROFIA SIN MATERIAL (DÍAS 1,2,4,6) + RUTINA AL DESPERTAR (DÍAS 3,5,7) -->
+<section class="tab-pane" id="tab-home" style="display: none;">
+<!-- Temporizador Sincronizado En Casa -->
+<div class="timer-bar" id="homeTimerBar">
+<div>
+<div style="font-size: 0.58rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Descanso</div>
+<div class="timer-display" id="homeTimerDisplay">01:30</div>
+</div>
+<div class="timer-presets">
+<button class="preset-btn" data-sec="45" onclick="setTimerSeconds(45)">45s</button>
+<button class="preset-btn" data-sec="60" onclick="setTimerSeconds(60)">60s</button>
+<button class="preset-btn active" data-sec="90" onclick="setTimerSeconds(90)">90s</button>
+<button class="preset-btn" data-sec="120" onclick="setTimerSeconds(120)">120s</button>
+</div>
+<div class="timer-controls">
+<button class="timer-btn" onclick="adjustTimerSeconds(-15)" title="Restar 15 segundos" style="width:auto; padding:0 7px; font-size:0.7rem; font-weight:800;">-15s</button>
+<button class="timer-btn primary" id="homeTimerToggleBtn" onclick="toggleTimer()">▶</button>
+<button class="timer-btn" onclick="resetTimer()">↺</button>
+<button class="timer-btn" onclick="adjustTimerSeconds(15)" title="Sumar 15 segundos" style="width:auto; padding:0 7px; font-size:0.7rem; font-weight:800;">+15s</button>
+</div>
+</div>
+<div class="day-selector-title">
+<span>🏠 Entrena Desde Casa · Sin Material</span>
+<span style="color: var(--accent-blue); font-size: 0.7rem;">100% Peso Corporal</span>
+</div>
+<div class="home-mode-legend">
+<span class="home-legend-pill"><span style="width:8px; height:8px; border-radius:50%; background:var(--accent-orange); display:inline-block;"></span> <strong>Días 1, 2, 4, 6:</strong> Hipertrofia Sin Material</span>
+<span class="home-legend-pill"><span style="width:8px; height:8px; border-radius:50%; background:var(--accent-green); display:inline-block;"></span> <strong>Días 3, 5, 7:</strong> Rutina al Despertar (10-15 min)</span>
+</div>
+<div class="day-badges" id="homeDayBadges">
+<div class="day-badge-btn active" id="home-badge-day-1" onclick="selectHomeDay(1)">
+<div class="day-name">Lun</div>
+<div class="day-num">01</div>
+<div class="day-type-dot"></div>
+</div>
+<div class="day-badge-btn voley" id="home-badge-day-2" onclick="selectHomeDay(2)">
+<div class="day-name">Mar</div>
+<div class="day-num">02</div>
+<div class="day-type-dot"></div>
+</div>
+<div class="day-badge-btn recovery" id="home-badge-day-3" onclick="selectHomeDay(3)">
+<div class="day-name">Mié</div>
+<div class="day-num">03</div>
+<div class="day-type-dot"></div>
+</div>
+<div class="day-badge-btn" id="home-badge-day-4" onclick="selectHomeDay(4)">
+<div class="day-name">Jue</div>
+<div class="day-num">04</div>
+<div class="day-type-dot"></div>
+</div>
+<div class="day-badge-btn voley" id="home-badge-day-5" onclick="selectHomeDay(5)">
+<div class="day-name">Vie</div>
+<div class="day-num">05</div>
+<div class="day-type-dot" style="background:var(--accent-green);"></div>
+</div>
+<div class="day-badge-btn" id="home-badge-day-6" onclick="selectHomeDay(6)">
+<div class="day-name">Sáb</div>
+<div class="day-num">06</div>
+<div class="day-type-dot"></div>
+</div>
+<div class="day-badge-btn recovery" id="home-badge-day-7" onclick="selectHomeDay(7)">
+<div class="day-name">Dom</div>
+<div class="day-num">07</div>
+<div class="day-type-dot"></div>
+</div>
+</div>
+<div id="homeDaysContainer"></div>
+</section>
 <!-- TAB 2: VÓLEY & PRECALENTAMIENTO PRE-PARTIDO EN CANCHA -->
 <section class="tab-pane" id="tab-voley" style="display: none;">
 <div class="day-header-card">
@@ -6257,13 +6381,13 @@
 <span class="icon">🏋️</span>
 <span>Rutina</span>
 </button>
+<button class="nav-item" id="nav-btn-home" onclick="switchMainTab('tab-home')">
+<span class="icon">🏠</span>
+<span>Casa</span>
+</button>
 <button class="nav-item" id="nav-btn-voley" onclick="switchMainTab('tab-voley')">
 <span class="icon">🏐</span>
 <span>Vóley</span>
-</button>
-<button class="nav-item" id="nav-btn-habits" onclick="switchMainTab('tab-habits')">
-<span class="icon">⚡</span>
-<span>Hábitos</span>
 </button>
 <button class="nav-item" id="nav-btn-medical" onclick="switchMainTab('tab-medical')">
 <span class="icon">📋</span>
@@ -6345,6 +6469,7 @@
     };
 
     var currentActiveDay = 1;
+    var currentActiveHomeDay = 1;
     var currentTrackerView = 'summary';
 
     function escapeHtml(str) {
@@ -6409,9 +6534,10 @@
       if (tabId === 'tab-nutrition') loadSurplusChecks();
       loadAllChecks();
       refreshWorkoutWeightBadges();
+      updateTimerDisplay();
     }
 
-    // Cambiar de Día (1 al 7)
+    // Cambiar de Día (1 al 7) en Gym
     function selectDay(dayNum) {
       currentActiveDay = dayNum;
       for (var i = 1; i <= 7; i++) {
@@ -6426,6 +6552,28 @@
         }
       }
       window.scrollTo({ top: 160, behavior: 'smooth' });
+    }
+
+    // Cambiar de Día (1 al 7) en Entrena Desde Casa
+    function selectHomeDay(dayNum) {
+      currentActiveHomeDay = dayNum;
+      for (var i = 1; i <= 7; i++) {
+        var dayBlock = document.getElementById('home-day-view-' + i);
+        var badge = document.getElementById('home-badge-day-' + i);
+        if (dayBlock) {
+          dayBlock.style.display = (i === dayNum) ? 'block' : 'none';
+        }
+        if (badge) {
+          if (i === dayNum) badge.classList.add('active');
+          else badge.classList.remove('active');
+        }
+      }
+      window.scrollTo({ top: 160, behavior: 'smooth' });
+    }
+
+    function openHomeForDay(dayNum) {
+      switchMainTab('tab-home');
+      selectHomeDay(dayNum || currentActiveDay || 1);
     }
 
     // Alternar Acordeón Calentamiento
@@ -6454,8 +6602,10 @@
       var m = Math.floor(timerSeconds / 60);
       var s = timerSeconds % 60;
       var text = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-      var el = document.getElementById('timerDisplay');
-      if (el) el.textContent = text;
+      ['timerDisplay', 'homeTimerDisplay'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = text;
+      });
     }
 
     function setTimerSeconds(s) {
@@ -6465,10 +6615,9 @@
       updateTimerDisplay();
 
       document.querySelectorAll('.timer-presets .preset-btn').forEach(function(btn) {
-        btn.classList.remove('active');
+        var sec = parseInt(btn.getAttribute('data-sec'), 10);
+        btn.classList.toggle('active', sec === s || btn.id === ('pbtn-' + s));
       });
-      var b = document.getElementById('pbtn-' + s);
-      if (b) b.classList.add('active');
     }
 
     function adjustTimerSeconds(delta) {
@@ -6508,9 +6657,11 @@
     }
 
     function showTimerToast() {
-      var bar = document.getElementById('timerBar');
+      ['timerBar', 'homeTimerBar'].forEach(function(id) {
+        var bar = document.getElementById(id);
+        if (bar) bar.classList.add('ringing');
+      });
       var toast = document.getElementById('timerToast');
-      if (bar) bar.classList.add('ringing');
       if (toast) toast.classList.add('show');
       if (navigator.vibrate) {
         try { navigator.vibrate([200, 100, 200]); } catch(e) {}
@@ -6520,9 +6671,11 @@
     }
 
     function dismissTimerToast() {
-      var bar = document.getElementById('timerBar');
+      ['timerBar', 'homeTimerBar'].forEach(function(id) {
+        var bar = document.getElementById(id);
+        if (bar) bar.classList.remove('ringing');
+      });
       var toast = document.getElementById('timerToast');
-      if (bar) bar.classList.remove('ringing');
       if (toast) toast.classList.remove('show');
     }
 
@@ -6532,11 +6685,13 @@
       isTimerRunning = true;
       if (timerSeconds <= 0) timerSeconds = timerTotal;
       timerEndTime = Date.now() + timerSeconds * 1000;
-      var btn = document.getElementById('timerToggleBtn');
-      if (btn) {
-        btn.textContent = '⏸';
-        btn.style.background = 'var(--accent-orange)';
-      }
+      ['timerToggleBtn', 'homeTimerToggleBtn'].forEach(function(id) {
+        var btn = document.getElementById(id);
+        if (btn) {
+          btn.textContent = '⏸';
+          btn.style.background = 'var(--accent-orange)';
+        }
+      });
 
       timerInterval = setInterval(function() {
         var remaining = Math.max(0, Math.ceil((timerEndTime - Date.now()) / 1000));
@@ -6557,11 +6712,13 @@
         clearInterval(timerInterval);
         timerInterval = null;
       }
-      var btn = document.getElementById('timerToggleBtn');
-      if (btn) {
-        btn.textContent = '▶';
-        btn.style.background = 'var(--accent-green)';
-      }
+      ['timerToggleBtn', 'homeTimerToggleBtn'].forEach(function(id) {
+        var btn = document.getElementById(id);
+        if (btn) {
+          btn.textContent = '▶';
+          btn.style.background = 'var(--accent-green)';
+        }
+      });
     }
 
     function resetTimer() {
@@ -7134,6 +7291,685 @@
       '</div>';
     }
 
+    // ==========================================================================
+    // MÓDULO ENTRENA EN CASA (100% PESO CORPORAL · HIPERTROFIA + RUTINA MATUTINA)
+    // ==========================================================================
+    const HOME_DAYS_DATA = [
+      {
+        day: 1,
+        mode: 'hypertrophy',
+        tag: '🔥 Hipertrofia en Casa · Sin Material',
+        title: 'Día 1 (Lun): Torso Hipertrofia Corporal (Pecho, Espalda Escapular & Hombros)',
+        desc: 'Reemplazo completo del lunes sin equipamiento. Usamos tempo lento (3 seg bajada + 1 seg pausa) para estimular pecho, espalda y hombros con tu propio peso corporal.',
+        chips: ['Modo: <strong>Hipertrofia Tempo 3-1-1</strong>', 'Equipamiento: <strong>Ninguno (solo suelo y pared)</strong>', 'Duración: <strong>35 - 45 min</strong>'],
+        bannerTag: '💪 REGLA DE HIPERTROFIA SIN PESAS (RIR 1-2)',
+        bannerText: 'Sin pesas, la tensión mecánica viene de <strong>bajar lento en 3 segundos</strong>, hacer <strong>pausa de 1-2 segundos</strong> en el punto más difícil y terminar cada serie sintiendo que solo podías hacer 1 o 2 reps más limpias.',
+        warmup: [
+          { name: 'Círculos amplios de brazos y hombros', desc: '20 s adelante y 20 s atrás para lubricar la cápsula articular.', q: 'rotaciones+brazos+calentamiento+hombros' },
+          { name: 'Flexiones escapulares en plancha', desc: '12 reps juntando y separando omóplatos con codos rectos.', q: 'flexiones+escapulares+serrato+anterior' },
+          { name: '5 flexiones suaves en rodillas', desc: 'Activación rápida de pecho y tríceps antes de la primera serie.', q: 'flexiones+rodillas+calentamiento' }
+        ],
+        exercises: [
+          {
+            id: 'home-d1-ex1', num: '#1', name: 'Flexiones Clásicas con Tempo Lento (3-1-1)',
+            sets: '4 series · 8 - 15 reps', weight: 'Peso corporal (tempo 3-1-1)', muscle: 'Pectoral Mayor',
+            rest: '90 seg',
+            tech: 'Manos apenas más anchas que los hombros, cuerpo recto apretando abdomen y glúteos. Baja en 3 segundos con codos en flecha a 45° hasta rozar el suelo con el pecho, haz pausa de 1 segundo sin apoyar el peso y empuja firme arriba.',
+            bio: ['Sientes congestión clara en el centro del pecho en cada subida.', 'Codos apuntando en diagonal hacia atrás (45°), nunca abiertos en cruz a 90°.', 'Cadera alineada sin hundirse hacia el piso.'],
+            mistakes: ['Abrir los codos a 90° forzando el hombro.', 'Dejar caer la cadera arqueando la espalda baja.', 'Hacer rebotes rápidos sin controlar los 3 segundos de bajada.'],
+            videoQ: 'flexiones+de+pecho+tecnica+correcta+tempo',
+            planB: { name: 'Flexiones con Rodillas Apoyadas (Tempo 3-1-1)', tech: 'Apoya rodillas manteniendo cadera recta y baja 3 s al piso.', bio: 'Permite llegar a 10-15 reps limpias si la variante normal supera tu límite.', q: 'flexiones+rodillas+tecnica+correcta' },
+            planC: { name: 'Flexiones Arqueras o Manos Amplias con Pausa', tech: 'Desplaza ligeramente el peso hacia un brazo alternando lados.', bio: 'Aumenta la carga unilateral si ya pasas de 15 reps fácilmente.', q: 'archer+push+ups+flexiones+arqueras' },
+            voley: 'Mantiene la fuerza de empuje horizontal para bloquear firme en la red sin depender de mancuernas ni barra.'
+          },
+          {
+            id: 'home-d1-ex2', num: '#2', name: 'Ángeles Deslizantes Boca Abajo (Prone Lat Swimmers)',
+            sets: '4 series · 10 - 12 reps lentas', weight: 'Peso corporal en suelo', muscle: 'Dorsal Ancho (Espalda V-Taper)',
+            rest: '75 seg',
+            tech: 'Túmbate boca abajo en el piso mirando al suelo (frente a 2 cm del piso). Despega ligeramente los brazos estirados sobre la cabeza y deslízalos en arco amplio hasta llevar los codos pegados a tus costillas como haciendo un jalón al pecho. Aprieta los dorsales 2 segundos abajo y vuelve al frente.',
+            bio: ['Sientes la contracción lateral de la espalda bajo las axilas al llevar los codos atrás.', 'El cuello permanece relajado mirando el piso, sin tensar el trapecio.', 'Movimiento lento y fluido en todo el arco.'],
+            mistakes: ['Levantar la cabeza mirando al frente cargando las cervicales.', 'Hacer el recorrido rápido sin apretar 2 segundos en la cintura.', 'Encoger los hombros hacia las orejas.'],
+            videoQ: 'prone+lat+pulldown+floor+back+exercise+no+equipment',
+            planB: { name: 'Superman Pull (Jalón en el Suelo)', tech: 'Pecho apenas despegado 2 cm, jala ambos codos hacia atrás apretando omóplatos.', bio: 'Menor amplitud pero altísima contracción escapular 100% en piso.', q: 'superman+pull+espalda+sin+material' },
+            planC: { name: 'Remo Escapular Supino (Floor Elbow Push)', tech: 'Boca arriba empuja fuerte los codos contra el piso levantando la parte alta de la espalda.', bio: 'Activa dorsales y romboides usando tu peso como resistencia.', q: 'supine+floor+pull+back+bodyweight' },
+            voley: 'Conserva la activación del dorsal y la retracción escapular clave para armar el brazo rematador.'
+          },
+          {
+            id: 'home-d1-ex3', num: '#3', name: 'Pike Push-Ups (Flexiones en V Invertida)',
+            sets: '4 series · 8 - 12 reps', weight: 'Peso corporal (ángulo 60-75°)', muscle: 'Deltoides Anterior & Medio',
+            rest: '90 seg',
+            tech: 'Desde plancha alta camina los pies hacia las manos elevando las caderas en forma de V invertida. Baja la frente por delante de la línea de las manos (formando un triángulo) con codos hacia atrás a 45°. Empuja hacia el techo hasta extender brazos.',
+            bio: ['Sientes la carga directa en la parte frontal y superior de ambos hombros.', 'Tu cabeza baja adelante de tus manos, no en medio de ellas.', 'Codos cerrados hacia atrás al bajar.'],
+            mistakes: ['Bajar en línea recta entre las manos convirtiéndolo en flexión de pecho.', 'Abrir los codos hacia los lados.', 'Flexionar la cabeza en exceso en lugar de mantener cuello neutro.'],
+            videoQ: 'pike+push+ups+tecnica+correcta+hombros',
+            planB: { name: 'Pike Push-Ups con Rodillas Semiflexionadas', tech: 'Dobla ligeramente rodillas o aleja los pies si falta flexibilidad de isquios.', bio: 'Reduce tensión lumbar y enfoca el 100% en los hombros.', q: 'pike+push+up+principiantes+hombros' },
+            planC: { name: 'Pike Elevado (Pies en Cama o Silla)', tech: 'Apoya pies o rodillas en el borde firme de cama/silla para mayor verticalidad.', bio: 'Simula casi el 80% de un press militar vertical sin pesas.', q: 'elevated+pike+push+ups+tecnica' },
+            voley: 'Mantiene la fuerza vertical sobre la cabeza necesaria para bloqueos altos y estables.'
+          },
+          {
+            id: 'home-d1-ex4', num: '#4', name: 'Remo Escapular Supino (Empuje de Codos al Piso)',
+            sets: '4 series · 12 reps · Pausa 2 seg', weight: 'Peso corporal boca arriba', muscle: 'Espalda Media & Romboides',
+            rest: '75 seg',
+            tech: 'Acuéstate boca arriba con rodillas flexionadas y pies planos. Coloca los codos clavados en el piso junto a tus costillas a 45° con antebrazos apuntando al techo. Empuja los codos con fuerza contra el suelo para despegar la espalda alta unos centímetros juntando los omóplatos y sostén 2 segundos.',
+            bio: ['Notas que los omóplatos se juntan con fuerza entre sí en la parte media de la espalda.', 'La cabeza y los glúteos apoyan suaves sin hacer puente lumbar exagerado.', 'Pausa firme de 2 segundos arriba en cada repetición.'],
+            mistakes: ['Empujar con la zona lumbar como si fuera puente de glúteo en vez de usar los codos.', 'Subir los hombros hacia las orejas.', 'Dejar los codos demasiado abiertos a 90°.'],
+            videoQ: 'supine+elbow+push+floor+row+no+equipment',
+            planB: { name: 'Prone W-Squeeze Boca Abajo (Pausa 3s)', tech: 'Boca abajo forma una W con los brazos y aprieta escápulas hacia el centro.', bio: 'Alternativa directa si los codos molestan sobre piso duro.', q: 'prone+w+exercise+upper+back' },
+            planC: { name: 'Plancha con Retracción Escapular Lenta', tech: 'En plancha alta hunde el pecho entre hombros y vuelve a empujar el piso.', bio: 'Fortalece serrato y estabilizadores de espalda.', q: 'scapular+push+up+tecnica' },
+            voley: 'Mantiene el equilibrio postural entre pecho y espalda media para frenar el brazo tras el remate.'
+          },
+          {
+            id: 'home-d1-ex5', num: '#5', name: 'Y-T Raises en el Suelo Boca Abajo (Floor Face Pull)',
+            sets: '4 series · 12 - 15 reps', weight: 'Peso corporal (pausa 2s arriba)', muscle: 'Deltoides Posterior & Manguito Rotador',
+            rest: '60 seg',
+            tech: 'Boca abajo mirando al suelo. Alterna o realiza series elevando ambos brazos en forma de "Y" (30° arriba) y luego en forma de "T" con los pulgares apuntando al techo. Aguanta 2 segundos en el punto alto sintiendo la parte trasera del hombro.',
+            bio: ['Ardor claro detrás de los hombros y entre los omóplatos sin peso adicional.', 'Pulgares apuntando hacia arriba (rotación externa segura).', 'Torso quieto en el suelo sin dar tirones lumbares.'],
+            mistakes: ['Usar impulso levantando el pecho del piso.', 'Rotar las palmas hacia abajo pinzando el hombro.', 'Hacer las repeticiones a toda velocidad sin la pausa de 2 segundos.'],
+            videoQ: 'prone+y+t+w+raises+shoulder+rehab',
+            planB: { name: 'Ángeles en Pared (Wall Angels)', tech: 'Espalda y antebrazos pegados a la pared deslizando arriba y abajo.', bio: 'Excelente 100% de pie si prefieres no tumbarte en el piso.', q: 'wall+angels+hombros+postura' },
+            planC: { name: 'Rotación Externa Isométrica contra Pared', tech: 'Codo pegado al costado a 90°, presiona el dorso de la mano contra el marco/pared 15s.', bio: 'Activa directamente el infraespinoso del manguito rotador.', q: 'isometric+shoulder+external+rotation+wall' },
+            voley: 'Blindaje esencial del manguito rotador del hombro rematador aun cuando entrenas en casa.'
+          },
+          {
+            id: 'home-d1-ex6', num: '#6', name: 'Plancha Lateral con Apertura en T + Hold Escapular',
+            sets: '3 series · 10 - 12 reps por lado', weight: 'Peso corporal', muscle: 'Deltoides Lateral & Estabilidad de Hombro',
+            rest: '60 seg',
+            tech: 'En plancha alta o lateral estable, estabiliza el hombro de apoyo empujando fuerte el suelo y abre el brazo libre hasta formar una T vertical controlada, bajando en 2 segundos. O realiza elevación lateral isométrica presionando el dorso de la mano contra el marco de una puerta/pared durante 15-20 s.',
+            bio: ['Sientes trabajo intenso en el hombro de apoyo (deltoides lateral y estabilizadores) y oblicuos.', 'El hombro se mantiene lejos de la oreja durante toda la serie.', 'Cero caída de cadera.'],
+            mistakes: ['Hundir el cuello entre los hombros en la plancha.', 'Girar con impulso dejando caer el brazo rápido.', 'Arquear la espalda baja.'],
+            videoQ: 'side+plank+t+rotation+shoulder+stability',
+            planB: { name: 'Empuje Lateral Isométrico en Marco/Pared', tech: 'De pie en un marco o pared, presiona hacia afuera con el brazo a 30° en plano escapular durante 20 s al 80% de esfuerzo.', bio: 'Aislamiento sorprendente del deltoides lateral sin una sola pesa.', q: 'isometric+lateral+raise+wall+doorway' },
+            planC: { name: 'Círculos Controlados en Cruz (45 seg continuos)', tech: 'Brazos a 30° adelante haciendo círculos pequeños lentos sin bajarlos.', bio: 'Congestión metabólica pura en deltoides laterales.', q: 'arm+circles+shoulder+burn+no+equipment' },
+            voley: 'Estabilidad del hombro en el aire y amplitud del deltoides lateral.'
+          }
+        ]
+      },
+      {
+        day: 2,
+        mode: 'hypertrophy',
+        tag: '🔥 Hipertrofia en Casa · Sin Material',
+        title: 'Día 2 (Mar): Pierna Fuerza & Salto Vertical en Casa (Sin Material)',
+        desc: 'Trabajo unilateral profundo y explosividad vertical usando tu propio peso corporal, la pared y opcionalmente el borde de tu cama/silla (con alternativa 100% suelo).',
+        chips: ['Modo: <strong>Potencia + Hipertrofia Unilateral</strong>', 'Equipamiento: <strong>Ninguno (pared / cama opcional)</strong>', 'Duración: <strong>35 - 45 min</strong>'],
+        bannerTag: '⚡ CLAVE DE PIERNA SIN PESAS',
+        bannerText: 'Para hipertrofiar muslos (43 cm) sin discos, duplicamos la carga por pierna trabajando <strong>unilateralmente (a una pierna)</strong> con bajadas lentas de 3 segundos.',
+        warmup: [
+          { name: 'Balanceos de pierna frontal y lateral', desc: '15 balanceos suaves por pierna sujetándote de la pared.', q: 'balanceos+pierna+calentamiento' },
+          { name: 'Puentes de glúteo bilaterales suaves', desc: '2 series de 12 reps despertando caderas antes de saltar.', q: 'glute+bridge+sin+peso' },
+          { name: 'Dorsiflexión de tobillo contra pared', desc: '10 oscilaciones por pie sin despegar talón.', q: 'dorsiflexion+tobillo+pared' }
+        ],
+        exercises: [
+          {
+            id: 'home-d2-ex1', num: '#1', name: 'Saltos con Contramovimiento (CMJ) con Caída Silenciosa',
+            sets: '3 series · 5 saltos máximos', weight: 'Peso corporal (100% explosivo)', muscle: 'Potencia Neuromuscular',
+            rest: '90 seg',
+            tech: 'De pie en espacio libre, desciende rápido a 1/4 de sentadilla llevando brazos atrás y despega con máxima intención hacia el techo. Aterriza sobre metatarsos doblando rodillas y caderas en silencio absoluto.',
+            bio: ['Cada salto se hace fresco al 100% reajustando postura 2-3 segundos entre saltos.', 'Aterrizaje silencioso sin golpear los talones en el piso.', 'Rodillas alineadas hacia adelante, sin colapsar hacia adentro.'],
+            mistakes: ['Hacer saltos seguidos sin pausa perdiendo altura máxima.', 'Caer con rodillas trabadas o generando ruido fuerte.', 'Meter rodillas hacia adentro al despegar (valgo).'],
+            videoQ: 'countermovement+jump+cmj+volleyball+vertical+jump',
+            planB: { name: 'Sentadilla con Salto Submáxima (75%)', tech: 'Si el techo es bajo o piso resbaloso, enfócate en el despegue rápido y recepción estable.', bio: 'Mantiene la coordinación de triple extensión con menos altura.', q: 'squat+jump+landing+mechanics' },
+            planC: { name: 'Pogo Jumps Elásticos en el Sitio', tech: 'Rebotes rápidos sobre puntas de pie con rodillas semi-rígidas (15 s).', bio: 'Reactividad pura del tendón de Aquiles.', q: 'pogo+jumps+pliometria' },
+            voley: 'Transferencia directa a tu despegue vertical en ataque y bloqueo sin necesitar gimnasio.'
+          },
+          {
+            id: 'home-d2-ex2', num: '#2', name: 'Sentadilla Búlgara Corporal en Cama/Silla (Tempo 3-1-1)',
+            sets: '4 series · 10 - 14 reps por pierna', weight: 'Peso corporal unilateral', muscle: 'Cuádriceps & Glúteo Mayor',
+            rest: '90 seg',
+            tech: 'Apoya el empeine del pie trasero sobre el borde firme de tu cama o silla. Da un paso largo al frente, inclina levemente el torso adelante y baja en 3 segundos controlados hasta que la rodilla trasera casi toque el piso. Pausa 1 segundo y empuja fuerte desde el talón delantero.',
+            bio: ['El 85% del ardor muscular se concentra en el cuádriceps y glúteo de la pierna adelantada.', 'La rodilla delantera sigue la línea de la punta del pie sin tambalearse.', 'Bajada controlada de 3 segundos en cada repetición.'],
+            mistakes: ['Paso demasiado corto que levanta el talón delantero.', 'Rebotar abajo tocando brusco con la rodilla trasera.', 'Ir rápido sin marcar los 3 segundos de bajada.'],
+            videoQ: 'sentadilla+bulgara+sin+peso+en+casa+tecnica',
+            planB: { name: 'Sentadilla 1.5 Reps (100% en Piso)', tech: 'Sin usar cama ni silla: baja hasta abajo, sube solo a la mitad, vuelve a bajar y sube completo (=1 rep).', bio: 'Multiplica el tiempo bajo tensión de los cuádriceps sin ningún mueble.', q: '1.5+rep+bodyweight+squat+quads' },
+            planC: { name: 'Zancadas Atrás Lentas Alternadas (Reverse Lunges)', tech: 'Da un paso atrás bajando lento en 3 s y regresa empujando desde el talón delantero.', bio: 'Muy amigable para la rótula si prefieres estabilidad en el piso.', q: 'reverse+lunges+bodyweight+tecnica' },
+            voley: 'Construye fuerza unilateral de piernas y masa en muslos equivalente a la Prensa 45° cuando no vas al gym.'
+          },
+          {
+            id: 'home-d2-ex3', num: '#3', name: 'Sentadilla Ciclista / Sissy Asistida en Pared',
+            sets: '3 series · 12 - 15 reps', weight: 'Peso corporal (en puntas)', muscle: 'Cuádriceps Aislado (Recto Femoral)',
+            rest: '75 seg',
+            tech: 'De pie cerca de la pared (una mano apenas tocando para equilibrio), junta pies a 10-15 cm y elévate sobre los metatarsos. Baja llevando las rodillas hacia adelante mientras inclinas el torso ligeramente atrás en línea recta hasta sentir estiramiento y tensión máxima en cuádriceps, luego empuja arriba.',
+            bio: ['Ardor intenso y directo en la parte frontal baja del muslo (vasto interno y recto femoral).', 'Cadera y torso forman una sola línea recta sin doblar la cintura.', 'Control lento en la bajada protegiendo el tendón rotuliano.'],
+            mistakes: ['Doblar la cadera hacia atrás perdiendo el aislamiento del cuádriceps.', 'Bajar demasiado rápido si sientes molestia en la rótula.', 'Colapsar las rodillas hacia adentro.'],
+            videoQ: 'assisted+sissy+squat+wall+quads+at+home',
+            planB: { name: 'Sentadilla Estrecha en Puntas (Tempo 3s) en Piso', tech: 'Pies juntos sin pared, eleva ligeramente talones o mantén pies planos bajando bien vertical en 3 segundos.', bio: 'Alternativa 100% libre más conservadora para las rodillas.', q: 'narrow+stance+bodyweight+squat+tempo' },
+            planC: { name: 'Step-Down Lento en Escalón/Cama Baja', tech: 'Baja un pie lentamente hacia el suelo en 3 segundos frenando con el cuádriceps de apoyo.', bio: 'Excelente control excéntrico protector de la rótula.', q: 'poliquin+step+down+at+home' },
+            voley: 'Reemplaza la máquina de Leg Extension en casa aislando el recto femoral y fortaleciendo el tendón rotuliano.'
+          },
+          {
+            id: 'home-d2-ex4', num: '#4', name: 'Puente de Glúteo Unilateral en Suelo (Single-Leg Glute Bridge)',
+            sets: '4 series · 12 - 15 reps por pierna', weight: 'Peso corporal (pausa 2s)', muscle: 'Glúteo Mayor (Extensión Cadera)',
+            rest: '75 seg',
+            tech: 'Acuéstate boca arriba en el suelo. Abraza o mantén flexionada en el aire una rodilla hacia el pecho y apoya el otro talón firme en el piso (espinilla vertical a 90°). Empuja el suelo con el talón hasta alinear rodilla, cadera y hombro apretando fuerte el glúteo durante 2 segundos arriba.',
+            bio: ['Contracción máxima y profunda en el glúteo de la pierna apoyada.', 'Pelvis nivelada sin inclinarse hacia un lado.', 'Pausa clara de 2 segundos en la parte alta.'],
+            mistakes: ['Arquear la zona lumbar subiendo demasiado la barriga.', 'Poner el pie muy lejos (carga solo isquios) o muy cerca.', 'Dejar caer la cadera de golpe sin frenar 2 segundos al bajar.'],
+            videoQ: 'single+leg+glute+bridge+tecnica+correcta',
+            planB: { name: 'Puente de Glúteo con Pies en Cama/Silla (Bilateral)', tech: 'Apoya ambos talones sobre el borde de tu cama/silla y eleva la cadera con mayor rango de recorrido.', bio: 'Gran estiramiento y activación simultánea de glúteos.', q: 'feet+elevated+glute+bridge+at+home' },
+            planC: { name: 'Puente Bilateral con Marcha Lenta (Glute Bridge March)', tech: 'Sostén el puente arriba y despega alternadamente un pie 5 cm del suelo sin que caiga la pelvis.', bio: 'Trabaja glúteo mayor y estabilidad pélvica anti-rotacional.', q: 'glute+bridge+march+core+glutes' },
+            voley: 'Sustituto casero directo del Hip Thrust en máquina para mantener la potencia de extensión de cadera del salto.'
+          },
+          {
+            id: 'home-d2-ex5', num: '#5', name: 'Elevación de Talones Unilateral (Tempo 3-2-1)',
+            sets: '4 series · 15 - 20 reps por pierna', weight: 'Peso corporal unilateral', muscle: 'Gastrocnemio (Gemelos)',
+            rest: '60 seg',
+            tech: 'De pie en un escalón o en el piso plano apoyando dos dedos en la pared para equilibrio, levanta un pie y trabaja con una sola pierna (rodilla recta). Sube explosivo al punto más alto, aguanta 2 segundos en contracción máxima y desciende en 3 segundos lentos.',
+            bio: ['Quemazón intensa en el gemelo de trabajo desde la mitad de la serie.', 'Rodilla completamente estirada para enfocar el gastrocnemio.', 'Control total de los 2 segundos arriba sin rebotar.'],
+            mistakes: ['Doblar la rodilla al subir.', 'Rebotar rápido aprovechando el tendón sin pausa arriba.', 'Balancear la cadera para ayudarse.'],
+            videoQ: 'single+leg+calf+raise+bodyweight+tecnica',
+            planB: { name: 'Elevación Bilateral Explosiva + Pausa 2s en Piso', tech: 'Con ambos pies juntos, sube explosivo y aguanta 2-3 s en máxima altura.', bio: 'Opción rápida si ya terminaste con fatiga alta en tobillos.', q: 'standing+calf+raises+no+equipment' },
+            planC: { name: 'Rebotes de Tobillo en Escalón (Rango Corto)', tech: 'Controla el estiramiento bajo antes de subir a punta máxima.', bio: 'Refuerza la elasticidad del tendón de Aquiles.', q: 'achilles+tendon+calf+raise+home' },
+            voley: 'Mantiene la fuerza del resorte final del pie en despegues y caídas.'
+          },
+          {
+            id: 'home-d2-ex6', num: '#6', name: 'Wall Sit Isométrico Profundo hasta Ardor Muscular',
+            sets: '3 series · 45 - 60 seg', weight: 'Peso corporal contra pared', muscle: 'Cuádriceps & Tendón Rotuliano',
+            rest: '60 seg',
+            tech: 'Espalda plana y cabeza pegadas contra una pared lisa. Deslízate hasta formar exactamente 90° en rodillas y caderas. Brazos sueltos a los costados o cruzados al pecho. Respira rítmico por la nariz hasta completar el tiempo.',
+            bio: ['Ardor sostenido en la parte frontal de los muslos sin pinchazos agudos en la rótula.', 'Rodillas alineadas sobre los tobillos sin juntarse.', 'Espalda baja en contacto continuo con la pared.'],
+            mistakes: ['Apoyar las manos sobre los muslos para quitar carga.', 'Despegar talones del suelo.', 'Aguantar la respiración.'],
+            videoQ: 'wall+sit+90+grados+tecnica+correcta',
+            planB: { name: 'Sentadilla Isométrica Libre a 90° en Piso', tech: 'Si no tienes pared libre, mantén postura de sentadilla abajo con brazos al frente 40 seg.', bio: 'Exige también equilibrio y erectores espinales.', q: 'isometric+squat+hold+at+home' },
+            planC: { name: 'Wall Sit con Talones Ligeramente Elevados (Últimos 15s)', tech: 'Despega apenas 1 cm los talones en los últimos 15 s para rematar cuádriceps.', bio: 'Estímulo metabólico final seguro sin peso externo.', q: 'wall+sit+heel+lift+quads' },
+            voley: 'Combina hipertrofia metabólica de cuádriceps con analgesia comprobada para el tendón rotuliano.'
+          }
+        ]
+      },
+      {
+        day: 3,
+        mode: 'morning',
+        tag: '🌅 Rutina al Despertar · 12 Min',
+        title: 'Día 3 (Mié): Despertar Anti-Rigidez & Blindaje Articular',
+        desc: 'Rutina suave de 12 minutos para hacer ni bien te levantas de la cama. Quita la rigidez matutina lumbar, despierta el manguito rotador y protege la rodilla sin generar fatiga.',
+        chips: ['Momento: <strong>Ni bien despertar (en pijama/cómodo)</strong>', 'Equipamiento: <strong>Ninguno</strong>', 'Duración: <strong>10 - 12 min</strong>'],
+        bannerTag: '☀️ PROTOCOLO MATUTINO MIÉRCOLES',
+        bannerText: 'Tras dormir 7-8 horas tus discos intervertebrales y tendones están fríos y rígidos. Haz esta secuencia <strong>sin prisa y respirando por la nariz</strong> antes de desayunar o ir a la UNSAAC.',
+        warmup: [],
+        exercises: [
+          {
+            id: 'home-d3-ex1', num: '#1', name: 'Gato-Vaca Respiratorio al Despertar (Cat-Cow)',
+            sets: '2 series · 10 ciclos lentos', weight: 'Peso corporal al lado de cama', muscle: 'Columna Lumbar & Torácica',
+            rest: '30 seg',
+            tech: 'En cuatro apoyos junto a tu cama, inhala por la nariz dejando caer suavemente el abdomen y sacando pecho (Vaca), luego exhala largo redondeando toda la espalda hacia el techo empujando el piso (Gato).',
+            bio: ['Sientes cómo se lubrica vértebra por vértebra la rigidez matutina de la espalda.', 'La respiración guía la velocidad del movimiento.', 'Cero dolor lumbar; rango suave y fluido.'],
+            mistakes: ['Hacer el movimiento rápido sin coordinar la respiración.', 'Doblar los codos en lugar de mover la columna.', 'Forzar el cuello hacia atrás.'],
+            videoQ: 'cat+cow+gato+vaca+movilidad+matutina',
+            planB: { name: 'Balanceo de Rodillas Acostado en Cama (Supine Twist)', tech: 'Aún boca arriba antes de pararte, dobla rodillas y déjalas caer suave lado a lado.', bio: 'Ideal en los primeros 60 segundos tras abrir los ojos.', q: 'supine+spinal+twist+morning+bed' },
+            planC: { name: 'Child Pose con Respiración Profunda (45s)', tech: 'Siéntate sobre talones estirando brazos al frente.', bio: 'Descomprime suavemente toda la espalda baja.', q: 'child+pose+morning+stretch' },
+            voley: 'Libera la columna antes de tu jornada de clases sentado en la universidad.'
+          },
+          {
+            id: 'home-d3-ex2', num: '#2', name: 'Estiramiento del Mundo (World\'s Greatest Stretch)',
+            sets: '2 series · 5 giros lentos por lado', weight: 'Peso corporal', muscle: 'Cadera, Psoas & Columna Torácica',
+            rest: '30 seg',
+            tech: 'Da una zancada larga adelante apoyando ambas manos por dentro del pie delantero. Lleva el codo interno hacia el empeine abriendo la ingle y luego rota ese brazo hacia el techo siguiendo la mano con la mirada. Cambia de pierna tras 5 giros.',
+            bio: ['Sientes apertura simultánea en la cadera trasera, isquio delantero y espalda alta.', 'El pie delantero permanece 100% plano en el suelo.', 'Mirada acompaña la mano que sube sin forzar el cuello.'],
+            mistakes: ['Hacerlo a las apuradas sin marcar 2 segundos arriba en la rotación.', 'Dejar caer la rodilla trasera bruscamente.', 'Despegar el talón delantero.'],
+            videoQ: 'worlds+greatest+stretch+movilidad+cadera+toracica',
+            planB: { name: 'Zancada Baja con Giro de Torso Apoyando Rodilla', tech: 'Apoya la rodilla trasera en el piso/alfombra para mayor comodidad.', bio: 'Mismo beneficio de apertura de cadera y tórax con cero esfuerzo.', q: 'low+lunge+thoracic+rotation' },
+            planC: { name: 'Sentadilla Profunda Asistida con Rotación', tech: 'En cuclillas abre una mano al techo alternando lados.', bio: 'Abre tobillos, caderas y espalda a la vez.', q: 'deep+squat+thoracic+reach' },
+            voley: 'Prepara la movilidad torácica del remate y desbloquea flexores de cadera.'
+          },
+          {
+            id: 'home-d3-ex3', num: '#3', name: 'Wall Sit Analgésico Matutino (60° - 75°)',
+            sets: '2 series · 35 - 45 seg', weight: 'Peso corporal en pared', muscle: 'Tendón Rotuliano',
+            rest: '45 seg',
+            tech: 'Apoya la espalda en la pared de tu habitación y baja solo a 60°-75° (un poco más alto que 90°). Sostén 35-45 segundos respirando hondo para lubricar e inhibir molestias matutinas del tendón rotuliano.',
+            bio: ['Calor agradable en los muslos sin fatiga ni sudoración excesiva.', 'Cero dolor punzante en la rodilla.', 'Te deja las piernas listas y despiertas para caminar.'],
+            mistakes: ['Bajar hasta quemar al fallo (en la mañana es activación suave).', 'Aguantar la respiración.', 'Despegar talones.'],
+            videoQ: 'wall+sit+tendon+rotuliano+analgesico',
+            planB: { name: 'Sentadilla Isométrica Libre Alta (30 seg)', tech: 'Sin pared, sostén media sentadilla suave 30 s.', bio: 'Activa cuádriceps en cualquier rincón.', q: 'half+squat+isometric+hold' },
+            planC: { name: 'Extensión de Rodilla Sentado en Borde de Cama (Activación)', tech: 'Sentado en tu cama estira suave una pierna apretando cuádriceps 3 s.', bio: 'Despierta la articulación si sientes pesadez extrema al levantarte.', q: 'quad+sets+knee+activation' },
+            voley: 'Mantiene el protocolo analgésico de rodilla del Día 3 sin necesidad de bajar al gym.'
+          },
+          {
+            id: 'home-d3-ex4', num: '#4', name: 'Wall Slides (Ángeles Deslizantes en Pared)',
+            sets: '2 series · 12 reps controladas', weight: 'Peso corporal contra pared', muscle: 'Manguito Rotador & Postura',
+            rest: '30 seg',
+            tech: 'Pega talones, glúteos, espalda media y nuca contra la pared (pies un pasito al frente). Apoya dorso de manos y codos a 90° contra la pared y desliza los brazos hacia arriba en Y sin despegar muñecas ni arquear la espalda baja.',
+            bio: ['Sientes activación limpia entre los omóplatos y parte trasera del hombro.', 'Las costillas no se disparan hacia adelante al subir los brazos.', 'Postura erguida instantánea al despegarte de la pared.'],
+            mistakes: ['Arquear la zona lumbar para poder tocar la pared con las manos.', 'Encoger los hombros hacia las orejas.', 'Hacerlo rápido sin sentir el deslizamiento escapular.'],
+            videoQ: 'wall+slides+hombros+postura+escapular',
+            planB: { name: 'Floor Slides Boca Arriba en Piso', tech: 'Haz el mismo deslizamiento de brazos acostado boca arriba en el piso.', bio: 'Aún más fácil evitar arquear la espalda baja.', q: 'floor+slides+shoulder+mobility' },
+            planC: { name: 'Rotación Externa Isométrica en Pared', tech: 'Presiona dorso de mano contra marco 15 s por brazo.', bio: 'Refuerza el manguito rotador en 1 minuto.', q: 'wall+isometric+external+rotation' },
+            voley: 'Corrige la postura de hombros adelantados y cuida el hombro antes de clases.'
+          },
+          {
+            id: 'home-d3-ex5', num: '#5', name: 'Plancha Corta con Toques Suaves de Hombro',
+            sets: '2 series · 12 toques lentos (6/lado)', weight: 'Peso corporal', muscle: 'Core Profundo',
+            rest: '45 seg',
+            tech: 'En plancha alta con pies algo separados, toca alternadamente cada hombro de forma lenta manteniendo la pelvis completamente inmóvil mientras respiras fluido por la nariz.',
+            bio: ['Abdomen despierto y firme desde primera hora sin agotar el sistema nervioso.', 'Cero bamboleo de cadera de lado a lado.', 'Terminas sintiéndote energizado, no agotado.'],
+            mistakes: ['Correr los toques moviendo la cadera como péndulo.', 'Dejar caer la zona lumbar.', 'Hacer demasiadas series hasta fatigarse.'],
+            videoQ: 'plank+shoulder+taps+tecnica+core',
+            planB: { name: 'Plancha Estática en Antebrazos (30 seg)', tech: 'Sostén plancha recta 30 segundos apretando abdomen y glúteos.', bio: 'Activación limpia de core en 1 minuto.', q: 'forearm+plank+30+seconds+tecnica' },
+            planC: { name: 'Bird-Dog Suave en Piso (6/lado)', tech: 'Extiende brazo y pierna opuesta con pausa de 2 segundos.', bio: 'Muy amigable recién despierto si aún hay sueño.', q: 'bird+dog+ejercicio+tecnica' },
+            voley: 'Activa la faja abdominal protectora para todo el día.'
+          }
+        ]
+      },
+      {
+        day: 4,
+        mode: 'hypertrophy',
+        tag: '🔥 Hipertrofia en Casa · Sin Material',
+        title: 'Día 4 (Jue): Torso Fuerza, Potencia de Remate & Brazos en Casa',
+        desc: 'Segundo estímulo semanal de torso 100% peso corporal. Pecho superior con flexiones declinadas, tracción unilateral en suelo, oblicuos para remate y superserie de brazos sin pesas.',
+        chips: ['Modo: <strong>Hipertrofia Tempo 3-1-1</strong>', 'Equipamiento: <strong>Ninguno (cama/silla opcional)</strong>', 'Duración: <strong>35 - 45 min</strong>'],
+        bannerTag: '💥 POTENCIA DE TORSO Y BRAZOS SIN PESAS',
+        bannerText: 'Para brazos (meta salir de 25 cm) sin mancuernas, combinamos <strong>tríceps esfinge/diamante</strong> con <strong>auto-resistencia isométrica</strong> de 4 segundos por fase en bíceps.',
+        warmup: [
+          { name: 'Rotaciones de muñecas y hombros', desc: '30 s preparando muñecas para apoyar en el piso.', q: 'calentamiento+munecas+hombros' },
+          { name: 'Flexiones suaves de activación', desc: '2 series de 6-8 reps controladas sin fatigar.', q: 'flexiones+pecho+calentamiento' }
+        ],
+        exercises: [
+          {
+            id: 'home-d4-ex1', num: '#1', name: 'Flexiones Declinadas (Pies en Cama/Silla, Tempo 3s)',
+            sets: '4 series · 8 - 12 reps', weight: 'Peso corporal inclinado', muscle: 'Pectoral Superior (Haz Clavicular)',
+            rest: '90 seg',
+            tech: 'Coloca la punta de los pies sobre el borde firme de tu cama o silla y las manos en el suelo al ancho ligeramente mayor que los hombros. Baja en 3 segundos llevando la parte alta del pecho hacia el piso con codos a 45° y empuja explosivo.',
+            bio: ['Sientes la tensión directa en la porción alta del pecho (debajo de las clavículas) y hombros frontales.', 'Core apretado evitando que se hunda la cintura.', 'Codos apuntando en flecha a 45°, nunca abiertos a 90°.'],
+            mistakes: ['Dejar caer la zona lumbar arqueando la espalda.', 'Acortar el recorrido bajando solo la cabeza.', 'Usar un apoyo inestable o resbaloso.'],
+            videoQ: 'decline+push+ups+pectoral+superior+tecnica',
+            planB: { name: 'Flexiones en Piso con Pausa de 2 Segundos Abajo', tech: '100% en el suelo: baja en 3 s, pausa 2 s a 2 cm del piso y empuja explosivo.', bio: 'Recluta fibras superiores y elimina cualquier rebote sin usar cama.', q: 'paused+push+ups+chest+hypertrophy' },
+            planC: { name: 'Flexiones Hindú / Dive Bomber', tech: 'Desde V invertida desliza el pecho rozando el suelo hacia arriba.', bio: 'Gran rango de pecho superior y deltoides sin equipamiento.', q: 'hindu+push+ups+tecnica' },
+            voley: 'Sustituto casero del Press Inclinado 30° para firmeza en bloqueo sobre la red.'
+          },
+          {
+            id: 'home-d4-ex2', num: '#2', name: 'Tracción Unilateral Boca Abajo (Prone Single-Arm Lat Sweep)',
+            sets: '4 series · 12 reps por brazo (pausa 2s)', weight: 'Peso corporal unilateral', muscle: 'Dorsal Ancho',
+            rest: '75 seg',
+            tech: 'Boca abajo en el piso, apoya una mano bajo la frente y estira el brazo de trabajo recto hacia adelante sin tocar el suelo. Jala ese brazo en arco pegado al costado llevando el codo hacia tu cadera/bolsillo y aprieta el dorsal lateral durante 2 segundos antes de volver al frente.',
+            bio: ['Sientes la contracción profunda en el dorsal del lado que jala antes de doblar el codo.', 'Tu pecho permanece cerca del piso sin rotar hacia el techo.', 'Pausa firme de 2 segundos en cada repetición.'],
+            mistakes: ['Girar el torso de lado para trampear el recorrido.', 'Tensar el cuello mirando hacia arriba.', 'Hacer el jalón rápido sin pausa atrás.'],
+            videoQ: 'prone+single+arm+lat+pull+bodyweight',
+            planB: { name: 'Superman Pull Bilateral Lento (3s pausa)', tech: 'Jala ambos brazos atrás a la vez apretando dorsales 3 segundos.', bio: 'Ahorra tiempo manteniendo alta congestión en dorsales.', q: 'prone+lat+pull+bodyweight+back' },
+            planC: { name: 'Plancha Alta con Remo Escapular Unilateral (Hold 2s)', tech: 'En plancha lleva un codo atrás pegado a costillas sin girar cadera.', bio: 'Suma trabajo anti-rotacional de core y espalda.', q: 'plank+renegade+row+bodyweight' },
+            voley: 'Mantiene la tracción unilateral idéntica al gesto de armado del remate.'
+          },
+          {
+            id: 'home-d4-ex3', num: '#3', name: 'Bicicleta Cruzada Lenta (Slow Bicycle Crunch) / Giros V-Sit',
+            sets: '3 series · 12 - 15 reps por lado', weight: 'Peso corporal (2s por lado)', muscle: 'Oblicuos & Core Rotacional',
+            rest: '60 seg',
+            tech: 'Acostado boca arriba, dedos apenas detrás de las orejas (sin jalar el cuello). Eleva ligeramente omóplatos y lleva el hombro/axila derecha hacia la rodilla izquierda mientras la pierna derecha se estira cerca del suelo. Sostén 1-2 segundos sintiendo el oblicuo y cambia de lado en 2 segundos lentos.',
+            bio: ['Quemazón intensa en los oblicuos y abdomen sin tirones en el cuello.', 'Rotas desde el pecho y costillas, no solo doblando los codos.', 'La zona lumbar baja permanece pegada al piso al estirar la pierna.'],
+            mistakes: ['Hacer bicicletas frenéticas a toda velocidad con puro impulso.', 'Jalar la nuca con las manos.', 'Despegar la espalda baja arqueándola al estirar la pierna.'],
+            videoQ: 'slow+bicycle+crunch+oblicuos+tecnica',
+            planB: { name: 'Giros Rusos Lentos en V-Sit (Sin Peso)', tech: 'Sentado en equilibrio con pecho erguido, gira hombros lado a lado tocando el piso con las manos.', bio: 'Alternativa directa al movimiento de la Máquina de Rotación de Torso.', q: 'russian+twist+sin+peso+oblicuos' },
+            planC: { name: 'Plancha con Giro de Cadera (Plank Hip Dips)', tech: 'En plancha de antebrazos baja suavemente la cadera hacia un lado y otro.', bio: 'Excelente control rotacional de oblicuos en plancha.', q: 'plank+hip+dips+obliques' },
+            voley: 'Reemplazo en casa de la Máquina de Rotación de Torso para potencia rotacional del remate.'
+          },
+          {
+            id: 'home-d4-ex4', num: '#4', name: 'Flexiones Diamante o Codos Pegados (Close-Grip Push-Ups)',
+            sets: '3 series · 8 - 14 reps', weight: 'Peso corporal (tempo 3s)', muscle: 'Tríceps & Pecho Interno',
+            rest: '90 seg',
+            tech: 'Manos juntas bajo el esternón formando un diamante suave (o separadas al ancho exacto de hombros si prefieres cuidar muñecas). Desciende lento en 3 segundos manteniendo los codos pegados a tus costillas hasta rozar las manos con el pecho y empuja extendiendo tríceps.',
+            bio: ['Ardor dominante en la parte trasera de ambos brazos (tríceps).', 'Codos rozando las costillas en todo el recorrido.', 'Cero molestia en muñecas (si molesta diamante, separa manos al ancho de hombros con codos cerrados).'],
+            mistakes: ['Abrir los codos hacia afuera perdiendo el estímulo de tríceps.', 'Dejar caer la cadera antes de llegar abajo.', 'Hacer medias repeticiones rápidas.'],
+            videoQ: 'diamond+push+ups+vs+close+grip+triceps',
+            planB: { name: 'Fondos en Borde de Cama o Silla Firme', tech: 'Manos apoyadas en el borde detrás de ti, pies adelante, baja doblando codos a 90° en 3 s.', bio: 'Reemplazo casi exacto de los fondos asistidos del gimnasio.', q: 'bench+dips+at+home+chair+triceps' },
+            planC: { name: 'Flexiones Codos Cerrados en Rodillas (Tempo 3-1-1)', tech: 'Baja en rodillas manteniendo codos pegados al cuerpo.', bio: 'Permite controlar la bajada completa cuando los tríceps ya están fatigados.', q: 'close+grip+knee+push+ups' },
+            voley: 'Fuerza de extensión rápida de codo indispensable para bloqueos firmes.'
+          },
+          {
+            id: 'home-d4-ex5', num: '#5', name: 'Superserie Brazos Corporal: Extensiones Esfinge + Auto-Resistencia Bíceps',
+            sets: '3 series · 10 - 12 reps cada uno', weight: 'Peso corporal + Auto-resistencia', muscle: 'Tríceps + Bíceps Braquial',
+            rest: '75 seg al terminar ambos',
+            tech: '1) Extensiones Esfinge (Bodyweight Skullcrushers): En plancha apoyado sobre antebrazos y manos al frente, empuja con las palmas extendiendo los codos hasta quedar en plancha alta (solo tríceps) y baja lento en 3 s hasta apoyar antebrazos. 2) Sin descanso, de pie coloca tu mano contraria encima de la muñeca del brazo que trabaja y haz curl lento aplicando resistencia firme durante 4 s de subida y 4 s de bajada.',
+            bio: ['Tríceps: sientes estiramiento y bombeo puro al extender desde antebrazos sin mover la cadera.', 'Bíceps: congestión real al regular tú mismo una tensión constante de 4+4 segundos.', 'Brazos llenos de sangre al cerrar la superserie sin necesitar ni una mancuerna.'],
+            mistakes: ['En Esfinge: subir levantando la cadera en vez de extender los codos.', 'En Auto-Resistencia: ir rápido sin aplicar resistencia real en la bajada excéntrica de 4 segundos.', 'Mover el codo hacia adelante en el curl de bíceps.'],
+            videoQ: 'bodyweight+tricep+extensions+sphinx+push+ups',
+            planB: { name: 'Flexiones Cobra para Tríceps + Curl Isométrico 10s', tech: 'En suelo empuja solo con tríceps manteniendo cadera abajo, y alterna sosteniendo tensión máxima de bíceps mano contra mano 3×10 s.', bio: 'Opción súper cómoda si los antebrazos rozan el suelo duro.', q: 'self+resistance+bicep+curl+no+equipment' },
+            planC: { name: 'Fondos en Silla + Auto-Resistencia Martillo', tech: 'Combina fondos en silla/cama con agarre neutro mano contra mano.', bio: 'Trabaja también el braquiorradial del antebrazo.', q: 'self+resistance+hammer+curl+home' },
+            voley: 'Mantiene el estímulo de hipertrofia en brazos (meta >25 cm) incluso los días sin gimnasio.'
+          }
+        ]
+      },
+      {
+        day: 5,
+        mode: 'morning',
+        tag: '🌅 Rutina al Despertar · 10 Min Pre-Partido',
+        title: 'Día 5 (Vie): Despertar Reactivo Pre-Partido (Sin Fatiga)',
+        desc: 'Secuencia rápida de 10 minutos al despertar el viernes (día de partido a las 11:00 AM). Activa tobillos, cadera, manguito rotador y sistema nervioso para llegar ligero y explosivo a la cancha.',
+        chips: ['Momento: <strong>Ni bien despertar (Viernes)</strong>', 'Equipamiento: <strong>Ninguno</strong>', 'Duración: <strong>8 - 10 min</strong>'],
+        bannerTag: '🏐 ACTIVACIÓN MATUTINA PRE-PARTIDO',
+        bannerText: 'Cero fatiga muscular: solo <strong>lubricación y chispa neuromuscular</strong> al levantarte. Más tarde en la cancha haces el calentamiento completo de la pestaña Vóley.',
+        warmup: [],
+        exercises: [
+          {
+            id: 'home-d5-ex1', num: '#1', name: 'Oscilaciones de Tobillo contra Pared (Knee-to-Wall)',
+            sets: '2 series · 12 oscilaciones por pie', weight: 'Peso corporal', muscle: 'Dorsiflexión de Tobillo & Aquiles',
+            rest: '20 seg',
+            tech: 'Frente a la pared con un pie adelantado a unos 8-10 cm, empuja suavemente la rodilla hacia la pared hasta rozarla SIN que el talón se despegue del piso. Regresa rítmico.',
+            bio: ['Sientes cómo se suelta la parte delantera del tobillo y se estira suave el tendón de Aquiles.', 'El talón nunca se levanta del suelo.', 'Movimiento continuo y elástico.'],
+            mistakes: ['Despegar el talón para tocar la pared.', 'Dejar caer la rodilla hacia adentro.', 'Hacer fuerza brusca o dolorosa.'],
+            videoQ: 'knee+to+wall+ankle+dorsiflexion+mobility',
+            planB: { name: 'Círculos y Caminata en Puntas/Talones', tech: 'Camina 20 s en talones y 20 s en puntas por tu habitación.', bio: 'Despierta tobillos y tibiales sin usar pared.', q: 'heel+toe+walks+ankle+warmup' },
+            planC: { name: 'Elevaciones Suaves de Gemelos (15 reps)', tech: 'Sube y baja fluido para bombear sangre al tendón.', bio: 'Lubricación rápida pre-partido.', q: 'calf+raises+warm+up' },
+            voley: 'Mejora la profundidad de recepción baja y la amortiguación al caer en cancha.'
+          },
+          {
+            id: 'home-d5-ex2', num: '#2', name: 'Puente de Glúteo Activador (Pausa 2s)',
+            sets: '2 series · 12 reps fluidas', weight: 'Peso corporal', muscle: 'Glúteo Mayor (Extensión de Cadera)',
+            rest: '30 seg',
+            tech: 'Boca arriba con rodillas flexionadas, empuja con talones hasta alinear cadera apretando glúteos 2 segundos arriba para despertar los extensores tras dormir.',
+            bio: ['Glúteos activos y calientes sin sensación de cansancio.', 'Espalda baja neutra sin arquear en exceso.', 'Ritmo ágil y controlado.'],
+            mistakes: ['Hacer 30 reps hasta quemar en exceso.', 'Empujar con puntas de pie.', 'Arquear lumbares.'],
+            videoQ: 'glute+bridge+activation+volleyball',
+            planB: { name: 'Buenos Días Corporal Rápido (12 reps)', tech: 'De pie empuja caderas atrás con espalda recta y sube apretando glúteos.', bio: 'Si ya estás de pie y calzado.', q: 'bodyweight+good+morning+activation' },
+            planC: { name: 'Clamshells o Pasos Laterales en Posición Baja', tech: 'Despierta glúteo medio moviendo rodillas lateralmente.', bio: 'Protege rodillas en desplazamientos defensivos.', q: 'volleyball+glute+activation+no+band' },
+            voley: 'Despierta el motor principal de tu salto desde primera hora.'
+          },
+          {
+            id: 'home-d5-ex3', num: '#3', name: 'Rotación Externa Isométrica en Pared + Círculos',
+            sets: '2 series · 15 seg por hombro', weight: 'Peso corporal contra pared', muscle: 'Manguito Rotador (Hombro de Remate)',
+            rest: '20 seg',
+            tech: 'De lado a un marco o pared con codo pegado a la costilla doblado a 90°, presiona suavemente el dorso de la mano hacia afuera contra la pared al 60% durante 15 s. Al terminar haz 10 círculos amplios y sueltos con cada brazo.',
+            bio: ['Hombro lubricado, estable y ligero sin agotarse.', 'Codo pegado al cuerpo durante los 15 s.', 'Cero pinchazos articulares.'],
+            mistakes: ['Empujar al 100% agotando el músculo.', 'Separar el codo de la costilla.', 'Encoger el hombro hacia la oreja.'],
+            videoQ: 'isometric+external+rotation+wall+shoulder',
+            planB: { name: 'W-Y Suaves de Pie (12 reps)', tech: 'De pie forma Y y W juntando escápulas suavemente.', bio: 'No requiere ni pared ni marco.', q: 'standing+y+w+shoulder+warmup' },
+            planC: { name: 'Péndulo de Codman + Círculos Cruzados', tech: 'Suelta el brazo relajado haciendo círculos suaves.', bio: 'Ideal si sientes el hombro cargado.', q: 'shoulder+circles+volleyball+warmup' },
+            voley: 'Lubrica el manguito rotador antes del partido de las 11:00 AM.'
+          },
+          {
+            id: 'home-d5-ex4', num: '#4', name: 'Pogo Jumps Elásticos Suaves en Puntas (50%)',
+            sets: '2 series · 15 seg suaves', weight: 'Peso corporal', muscle: 'Tendón de Aquiles & Reactividad',
+            rest: '45 seg',
+            tech: 'Rebotes cortos, bajos y elásticos sobre los metatarsos en el sitio al 50% de intensidad, sin golpear talones ni agotar gemelos.',
+            bio: ['Sensación de resorte ligero en los pies.', 'Contacto ultra corto con el piso.', 'Cero fatiga ni jadeo fuerte.'],
+            mistakes: ['Saltar al máximo durante 1 minuto fatigando las piernas.', 'Caer con talones pesados haciendo ruido.', 'Doblar mucho las rodillas.'],
+            videoQ: 'pogo+jumps+light+warmup',
+            planB: { name: 'Skipping Bajo Suave en el Sitio (20 seg)', tech: 'Eleva rodillas bajo ritmo ágil alternando puntas.', bio: 'Si prefieres menos rebote en piso duro.', q: 'low+skipping+warmup' },
+            planC: { name: 'Balanceos Rápidos en Puntas (15 reps)', tech: 'Sube y baja ágil sobre metatarsos.', bio: 'Cero impacto si hay vecinos abajo.', q: 'fast+calf+raises+warmup' },
+            voley: 'Despierta las fibras rápidas y la elasticidad tendinosa al levantarte.'
+          },
+          {
+            id: 'home-d5-ex5', num: '#5', name: '3 Saltos Técnicos Suaves + Caída Silenciosa',
+            sets: '2 series · 3 saltos al 70%', weight: 'Peso corporal', muscle: 'Coordinación de Aterrizaje',
+            rest: '45 seg',
+            tech: 'Realiza 3 saltos de bloqueo suaves al 70% de altura enfocándote 100% en caer sobre metatarsos y doblar rodillas/caderas en silencio absoluto.',
+            bio: ['Despegue coordinado y aterrizaje silencioso como gato.', 'Sistema nervioso despierto y listo para tu día.', 'Terminas sintiéndote ágil y fresco.'],
+            mistakes: ['Saltar al 100% en frío recién levantado.', 'Caer con piernas rígidas.', 'Hacer más de 6 saltos totales.'],
+            videoQ: 'soft+landing+volleyball+jump+mechanics',
+            planB: { name: 'Simulación de Batida sin Despegar Alto (3 reps)', tech: 'Marca el freno de 3 pasos y eleva talones explosivo.', bio: 'Cero ruido si estás en segundo piso.', q: 'volleyball+approach+footwork+at+home' },
+            planC: { name: 'Respiración Activadora + 400 ml Agua con Pizca de Sal', tech: 'Hidrata el espacio extracelular apenas termines.', bio: 'Clave para llegar hidratado al partido de las 11 AM.', q: 'hidratacion+deportiva+voleibol' },
+            voley: 'Deja calibrada tu mecánica de salto y aterrizaje desde temprano.'
+          }
+        ]
+      },
+      {
+        day: 6,
+        mode: 'hypertrophy',
+        tag: '🔥 Hipertrofia en Casa · Sin Material',
+        title: 'Día 6 (Sáb): Cadena Posterior, Hombros 3D & Brazos en Casa',
+        desc: 'Enfoque completo en femorales/isquiosurales, sóleo, deltoides 3D y brazos usando solo tu cuerpo, el piso y una pared o silla. Sin fatigar cuádriceps antes del vóley de la tarde.',
+        chips: ['Modo: <strong>Hipertrofia Posterior + Hombros 3D</strong>', 'Equipamiento: <strong>Ninguno (solo piso / silla)</strong>', 'Duración: <strong>35 - 45 min</strong>'],
+        bannerTag: '🛡️ CADENA POSTERIOR & HOMBROS SIN MATERIAL',
+        bannerText: 'Los femorales se trabajan con <strong>caminatas en puente (Hamstring Walkouts)</strong> y <strong>RDL unilateral lento</strong>, logrando gran tensión excéntrica sin máquina de Leg Curl.',
+        warmup: [
+          { name: 'Good Mornings corporales', desc: '15 bisagras de cadera sin peso para despertar femorales.', q: 'good+morning+sin+peso+calentamiento' },
+          { name: 'Caminata en talones y puntas', desc: '45 segundos activando sóleo y tobillo.', q: 'caminar+en+talones+y+puntas' },
+          { name: 'Círculos amplios de hombro', desc: '20 s adelante y 20 s atrás.', q: 'rotaciones+brazos+calentamiento' }
+        ],
+        exercises: [
+          {
+            id: 'home-d6-ex1', num: '#1', name: 'Peso Muerto Rumano Unilateral Corporal (Single-Leg RDL)',
+            sets: '4 series · 10 - 12 reps por pierna', weight: 'Peso corporal unilateral', muscle: 'Isquiosurales (Femorales) & Tobillo',
+            rest: '75 seg',
+            tech: 'Apoyado en una pierna con rodilla fija semi-flexionada (15°), empuja las caderas atrás bajando el torso recto en 3 segundos mientras la otra pierna se extiende atrás como balanza. Siente el estiramiento en el femoral de apoyo y sube apretando glúteo e isquio.',
+            bio: ['Estiramiento agudo y limpio en la parte trasera del muslo de apoyo.', 'Caderas cuadradas mirando al suelo sin abrirse de lado.', 'Espalda recta y neutra en toda la bajada.'],
+            mistakes: ['Encorvar la espalda baja intentando tocar el piso con las manos.', 'Doblar demasiado la rodilla de apoyo como sentadilla.', 'Abrir la cadera hacia afuera perdiendo equilibrio.'],
+            videoQ: 'single+leg+rdl+bodyweight+tecnica',
+            planB: { name: 'Single-Leg RDL Apoyando 1 Dedo en Pared/Silla', tech: 'Usa un apoyo suave de la mano libre para concentrarte en cargar el femoral sin tambalear.', bio: 'Maximiza la hipertrofia y tensión en isquiosurales.', q: 'supported+single+leg+rdl+bodyweight' },
+            planC: { name: 'Buenos Días Bilateral Tempo 4-1-1', tech: 'Pies al ancho de cadera, manos tras la nuca, baja en 4 s sacando glúteos atrás.', bio: 'Alternativa estable 100% piso.', q: 'bodyweight+good+morning+hamstrings' },
+            voley: 'Fortalece el freno de los isquios y la estabilidad unipodal del tobillo.'
+          },
+          {
+            id: 'home-d6-ex2', num: '#2', name: 'Caminata de Talones en Puente (Hamstring Walkouts)',
+            sets: '4 series · 8 - 12 pasadas', weight: 'Peso corporal excéntrico', muscle: 'Isquiosurales (Aislamiento Femoral)',
+            rest: '75 seg',
+            tech: 'Boca arriba en puente de glúteo con talones apoyados. Sin dejar caer la cadera al suelo, da pasitos cortos hacia adelante con los talones hasta casi estirar las piernas (sintiendo máxima tensión trasera) y regresa paso a paso hasta volver a 90°.',
+            bio: ['Quemazón masiva en toda la parte posterior del muslo (reemplazo casero del Leg Curl).', 'Los glúteos nunca tocan el suelo durante la serie.', 'Pasos cortos y controlados sin apuro.'],
+            mistakes: ['Dejar caer la cadera al piso al alejar los pies.', 'Hacer pasos gigantes perdiendo tensión.', 'Apoyar la planta plana en lugar de los talones.'],
+            videoQ: 'hamstring+walkouts+glute+bridge+walkouts',
+            planB: { name: 'Deslizamiento Femoral con Medias en Piso Liso', tech: 'Con medias sobre piso liso, parte del puente arriba y desliza ambos talones adelante lento en 3 s.', bio: 'Alternativa de altísima intensidad excéntrica para femorales.', q: 'sock+hamstring+curls+floor+sliders' },
+            planC: { name: 'Puente Femoral Largo (Pies Muy Alejados, 3x15)', tech: 'Coloca los talones bien adelante con rodillas casi rectas (135°) y eleva la cadera.', bio: 'Aislamiento seguro sin deslizarse.', q: 'long+lever+glute+bridge+hamstrings' },
+            voley: 'Protege los ligamentos cruzados y equilibra cuádriceps/femorales antes del vóley de la tarde.'
+          },
+          {
+            id: 'home-d6-ex3', num: '#3', name: 'Elevación de Sóleo en Sentadilla Isométrica (Bent-Knee)',
+            sets: '4 series · 15 - 20 reps', weight: 'Peso corporal (rodillas 90°)', muscle: 'Músculo Sóleo (Pantorrilla Profunda)',
+            rest: '60 seg',
+            tech: 'En un Wall Sit ligero o apoyando manos suave en la pared con rodillas dobladas a 70°-90°, elévate lo más alto posible sobre las puntas de pie aguantando 2 segundos arriba y baja lento en 2-3 segundos.',
+            bio: ['Quemazón baja y profunda en la pantorrilla (por debajo de los gemelos).', 'Las rodillas permanecen dobladas durante toda la serie aislando el sóleo.', 'Pausa clara de 2 segundos en la cima.'],
+            mistakes: ['Estirar las rodillas al subir.', 'Rebotar rápido sin pausa arriba.', 'Recargar peso en la espalda baja.'],
+            videoQ: 'bent+knee+calf+raise+soleus+at+home',
+            planB: { name: 'Elevación de Sóleo Sentado Empujando Rodillas', tech: 'Sentado en el borde de la cama/silla a 90°, presiona tus rodillas hacia abajo con tus manos mientras subes a puntas.', bio: 'Puedes regular tú mismo la resistencia extra con tus brazos.', q: 'seated+calf+raise+no+weights+home' },
+            planC: { name: 'Elevación Unilateral de Sóleo con Rodilla Doblada', tech: 'Apoyado en pared a una sola pierna con rodilla flexionada a 45°.', bio: 'Duplica la carga por pantorrilla.', q: 'single+leg+bent+knee+calf+raise' },
+            voley: 'El sóleo absorbe hasta 8 veces tu peso corporal en cada aterrizaje de partido.'
+          },
+          {
+            id: 'home-d6-ex4', num: '#4', name: 'Pike Push-Ups con Pausa Abajo (2 seg)',
+            sets: '3 series · 8 - 12 reps', weight: 'Peso corporal', muscle: 'Deltoides Anterior',
+            rest: '75 seg',
+            tech: 'En V invertida, baja lento en 3 segundos hasta que la frente roce delante de las manos, sostén 2 segundos sin apoyar la cabeza en el piso y empuja arriba.',
+            bio: ['Trabajo directo en hombros anteriores y estabilidad superior.', 'Pausa limpia de 2 segundos abajo sin rebotar.', 'Abdomen compacto protegiendo espalda baja.'],
+            mistakes: ['Apoyar el peso de la cabeza en el suelo descansando.', 'Abrir codos a 90°.', 'Arquear espalda baja al empujar.'],
+            videoQ: 'pike+push+up+paused+shoulders',
+            planB: { name: 'Flexiones Hindú Lentas', tech: 'Transición controlada de V invertida a cobra alta.', bio: 'Alternativa fluida para hombros y pectoral.', q: 'hindu+push+up+shoulders' },
+            planC: { name: 'Wall Handstand Hold (Aguante Invertido en Pared)', tech: 'Camina pies por la pared hasta ángulo cómodo y sostén 20-30 s.', bio: 'Isometría intensa de deltoides y trapecio.', q: 'wall+walk+handstand+hold+shoulders' },
+            voley: 'Prepara la estabilidad superior de hombros para el bloqueo de la tarde.'
+          },
+          {
+            id: 'home-d6-ex5', num: '#5', name: 'Prone T-Y Raises + Empuje Lateral Isométrico en Pared',
+            sets: '4 series · 12 - 15 reps + 15s hold', weight: 'Peso corporal', muscle: 'Deltoides Lateral & Posterior (Hombros 3D)',
+            rest: '60 seg',
+            tech: 'Haz 12-15 elevaciones en T y Y boca abajo con pausa de 2 s (deltoides posterior) y al levantarte apoya el dorso de muñeca/brazo contra una pared o marco a 30° en plano escapular y empuja lateralmente 15 segundos por brazo al 80% de fuerza.',
+            bio: ['Congestión total en la cara lateral y posterior del hombro sin pesas.', 'Cero elevación de trapecios hacia las orejas.', 'Ángulo seguro de 30° hacia el frente en el empuje en pared.'],
+            mistakes: ['Inclinar el tronco al empujar contra la pared.', 'Hacer las T-Y sin pausa de 2 segundos.', 'Subir hombros hacia el cuello.'],
+            videoQ: 'isometric+lateral+raise+wall+prone+t+raises',
+            planB: { name: 'Círculos Lentos con Brazos en Plano Escapular (45s)', tech: 'De pie eleva brazos 30° al frente hasta la horizontal y haz círculos lentos 45 s.', bio: 'No requiere ni pared; quemazón pura en deltoides lateral.', q: 'shoulder+circles+burnout+no+weights' },
+            planC: { name: 'Plancha Lateral con Elevación en T', tech: 'Abre el brazo superior lentamente desde plancha lateral.', bio: 'Integra hombro lateral con estabilidad de core.', q: 'side+plank+arm+raise' },
+            voley: 'Ensancha tus hombros 3D y blinda la parte trasera antes del partido.'
+          },
+          {
+            id: 'home-d6-ex6', num: '#6', name: 'Superserie Brazos Corporal: Fondos en Silla/Cama + Auto-Resistencia Martillo',
+            sets: '3 series · 10 - 12 reps cada uno', weight: 'Peso corporal + Auto-resistencia', muscle: 'Braquiorradial + Tríceps',
+            rest: '75 seg al terminar ambos',
+            tech: '1) Fondos en borde firme de cama/silla bajando codos atrás hasta 90° en 3 segundos y subiendo firme. 2) Sin pausa, de pie coloca el brazo que trabaja con palma neutra (agarre martillo) y presiona hacia abajo con tu mano contraria resistiendo 4 s de subida y 4 s de bajada.',
+            bio: ['Tríceps: ardor claro sin abrir los codos hacia los lados.', 'Martillo: congestión profunda en antebrazo y músculo braquial que ensancha el brazo.', 'Brazos bien bombeados sin material.'],
+            mistakes: ['En fondos: alejar demasiado la espalda del borde forzando la parte frontal del hombro.', 'En martillo: girar la muñeca perdiendo el agarre neutro.', 'Bajar demasiado rápido sin frenar 4 segundos.'],
+            videoQ: 'chair+dips+triceps+self+resistance+hammer+curl',
+            planB: { name: 'Extensiones Esfinge en Piso + Auto-Resistencia Martillo', tech: '100% en suelo si no quieres usar cama o silla.', bio: 'Mismo estímulo de tríceps y antebrazo.', q: 'sphinx+push+ups+triceps' },
+            planC: { name: 'Flexiones Codos Pegados + Hold Isométrico Martillo 12s', tech: 'Combina flexión estrecha con isometría a 90° mano contra mano.', bio: 'Tensión máxima en mínimo tiempo.', q: 'isometric+hammer+curl+self+resistance' },
+            voley: 'Mantiene el estímulo de grosor en brazos y fuerza de muñecas para el partido de la tarde.'
+          }
+        ]
+      },
+      {
+        day: 7,
+        mode: 'morning',
+        tag: '🌅 Rutina al Despertar · 12 - 15 Min',
+        title: 'Día 7 (Dom): Reset Matutino & Movilidad Profunda al Despertar',
+        desc: 'Secuencia restauradora para hacer apenas despiertas el domingo (ideal hoy!). Descarga espalda, psoas y glúteos tras los partidos de viernes y sábado sin exigir esfuerzo.',
+        chips: ['Momento: <strong>Ni bien despertar (Domingo)</strong>', 'Equipamiento: <strong>Ninguno</strong>', 'Duración: <strong>12 - 15 min</strong>'],
+        bannerTag: '🌿 RESET MATUTINO DOMINICAL',
+        bannerText: 'Sin cargas, sin prisas y respirando largo (inhalar 4 s / exhalar 6 s). Suelta la musculatura acumulada de toda la semana para arrancar el lunes fresco.',
+        warmup: [],
+        exercises: [
+          {
+            id: 'home-d7-ex1', num: '#1', name: 'Postura del Niño (Child\'s Pose) con Alcance Lateral',
+            sets: '2 series · 30s centro + 20s/lado', weight: 'Peso corporal en piso/cama', muscle: 'Dorsales & Espalda Baja',
+            rest: '20 seg',
+            tech: 'Arrodillado, lleva glúteos hacia los talones y camina las manos al frente estirando dorsales 30 s. Luego camina ambas manos hacia la derecha (20 s) y hacia la izquierda (20 s) respirando hacia las costillas.',
+            bio: ['Sientes cómo se descomprime la espalda baja y se estira el lateral del dorsal.', 'Hombros relajados hacia el suelo.', 'Respiración nasal lenta y profunda.'],
+            mistakes: ['Forzar las rodillas si sientes molestia (pon una almohada o abre más las rodillas).', 'Aguantar la respiración.', 'Tensar el cuello.'],
+            videoQ: 'child+pose+lateral+reach+lat+stretch',
+            planB: { name: 'Rodillas al Pecho Boca Arriba en la Cama', tech: 'Abraza ambas rodillas suavemente balanceándote lado a lado.', bio: 'Opción aún más cómoda antes de salir de la cama.', q: 'knees+to+chest+lower+back+stretch' },
+            planC: { name: 'Estiramiento en Marco de Puerta Colgado Suave', tech: 'Sujeta el marco a altura media y echa cadera atrás suave.', bio: 'Estira dorsales de pie.', q: 'doorframe+lat+stretch' },
+            voley: 'Descarga los dorsales y espalda tras el partido del sábado.'
+          },
+          {
+            id: 'home-d7-ex2', num: '#2', name: 'Libro Abierto (Open Books) al Lado de la Cama',
+            sets: '2 series · 8 aperturas lentas/lado', weight: 'Peso corporal', muscle: 'Columna Torácica & Pectoral',
+            rest: '20 seg',
+            tech: 'De lado con rodillas dobladas a 90° juntas en el piso, abre el brazo superior en arco grande hacia el lado opuesto siguiendo la mano con la mirada mientras exhalas largo, sin despegar las rodillas.',
+            bio: ['Liberación agradable en mitad de la espalda y apertura de pecho.', 'Rodillas firmes tocando el suelo/alfombra.', 'Cada exhalación te permite ganar un poco más de giro sin dolor.'],
+            mistakes: ['Despegar la rodilla superior para girar más.', 'Hacer el movimiento rápido sin exhalar.', 'Forzar el hombro si hay molestia.'],
+            videoQ: 'open+book+thoracic+rotation+stretch',
+            planB: { name: 'Rotación Torácica en 4 Apoyos (Mano en Nuca)', tech: 'En cuatro apoyos abre el codo al techo 8 veces por lado.', bio: 'Desbloqueo rápido de espalda media.', q: 'quadruped+thoracic+rotation' },
+            planC: { name: 'Apertura de Pecho en Esquina / Marco de Puerta', tech: 'Antebrazo a 90° contra el marco, gira suave el torso hacia afuera 30 s.', bio: 'Abre pectorales si no quieres acostarte.', q: 'doorway+pec+stretch' },
+            voley: 'Restaura la rotación torácica que se acorta tras rematar y estudiar.'
+          },
+          {
+            id: 'home-d7-ex3', num: '#3', name: 'Estiramiento Suave del Psoas en Estocada Baja',
+            sets: '2 series · 40 seg por pierna', weight: 'Peso corporal', muscle: 'Psoas Ilíaco (Flexores de Cadera)',
+            rest: '20 seg',
+            tech: 'En estocada con rodilla trasera apoyada en piso/almohada, mantén el torso erguido, aprieta el glúteo de la pierna trasera y avanza suavemente la pelvis unos centímetros hasta notar el estiramiento en la ingle.',
+            bio: ['Alargamiento limpio en la parte frontal de la cadera e ingle trasera.', 'Espalda recta sin arquear la zona lumbar.', 'Glúteo trasero contraído protegiendo la espalda baja.'],
+            mistakes: ['Arquear la espalda baja en lugar de bascular la pelvis.', 'Hacer rebotes bruscos.', 'Dejar la rodilla delantera muy adelantada sin apoyo firme.'],
+            videoQ: 'half+kneeling+hip+flexor+stretch+psoas',
+            planB: { name: 'Estiramiento de Psoas de Pie en Paso Largo', tech: 'De pie en zancada larga bascula pelvis adentro y levanta el brazo del lado trasero.', bio: 'Ideal si no quieres apoyar la rodilla en el piso.', q: 'standing+hip+flexor+stretch' },
+            planC: { name: 'Estiramiento en Borde de Cama (Thomas Stretch)', tech: 'Acostado en el borde deja colgar una pierna suave.', bio: 'Cero tensión en rodillas.', q: 'bed+edge+hip+flexor+stretch' },
+            voley: 'Desbloquea los flexores acortados por saltos y horas sentado.'
+          },
+          {
+            id: 'home-d7-ex4', num: '#4', name: 'Figura 4 Boca Arriba (Glúteo y Piramidal)',
+            sets: '2 series · 45 seg por lado', weight: 'Peso corporal', muscle: 'Glúteo Medio & Piramidal',
+            rest: '20 seg',
+            tech: 'Acostado boca arriba, cruza el tobillo derecho sobre el muslo izquierdo y abraza suavemente el muslo izquierdo hacia tu pecho manteniendo cabeza y hombros apoyados.',
+            bio: ['Estiramiento profundo y liberador en el glúteo y cadera lateral.', 'Cero torsión ni molestia en las rodillas.', 'Hombros relajados contra el suelo/cama.'],
+            mistakes: ['Levantar la cabeza y tensar el cuello para alcanzar la pierna.', 'Forzar el tobillo cruzado doblando la rodilla.', 'Aguantar el aire.'],
+            videoQ: 'figure+4+stretch+lying+glute+piriformis',
+            planB: { name: 'Figura 4 Sentado en Borde de Cama o Silla', tech: 'Sentado cruza el tobillo sobre la rodilla e inclina el torso recto adelante.', bio: 'Súper práctico sentado recién levantado.', q: 'seated+figure+4+stretch' },
+            planC: { name: 'Paloma Suave en Piso (Pigeon Pose)', tech: 'Espinilla cruzada al frente y pierna trasera estirada.', bio: 'Mayor profundidad si tus caderas tienen buena movilidad.', q: 'pigeon+pose+gentle+stretch' },
+            voley: 'Previene sobrecarga lumbosacra y descarga glúteos tras los partidos.'
+          },
+          {
+            id: 'home-d7-ex5', num: '#5', name: 'Respiración 4-7-8 + 500 ml de Agua al Despertar',
+            sets: '1 sesión · 3 - 5 min', weight: 'Recuperación Parasimpática', muscle: 'Sistema Nervioso & Hidratación',
+            rest: 'Sin descanso',
+            tech: 'Siéntate o recuéstate cómodo: inhala 4 segundos por nariz inflando el abdomen, sostén 4-7 segundos suave y exhala lento en 6-8 segundos por la boca (6 ciclos). Al terminar bebe 1 vaso grande (500 ml) de agua fresca antes del desayuno.',
+            bio: ['Pulso cardíaco calmado y mente despejada desde primera hora.', 'Rehidratación inmediata tras 7-8 horas de ayuno nocturno (clave por tu ECF de 13.8 L).', 'Listo para cumplir tu superávit calórico del domingo.'],
+            mistakes: ['Tomar café en ayunas sin haber tomado primero agua.', 'Forzar la apnea respiratoria hasta marearse.', 'Saltarse el desayuno proteico de domingo.'],
+            videoQ: 'respiracion+4+7+8+relajacion+matutina',
+            planB: { name: 'Respiración Cuadrada 4-4-4-4 (2 min)', tech: 'Inhala 4s, mantén 4s, exhala 4s, mantén 4s.', bio: 'Equilibra el sistema nervioso fácilmente.', q: 'box+breathing+4+4+4+4' },
+            planC: { name: 'Ducha Tibia Relajante + Hidratación', tech: 'Ducha tibia seguida de desayuno completo.', bio: 'Activa circulación suavemente.', q: 'respiracion+diafragmatica+matutina' },
+            voley: 'Recuperación integral y rehidratación para iniciar el lunes al 100%.'
+          }
+        ]
+      }
+    ];
+
+    function buildHomeExerciseCardHtml(ex, dayNum) {
+      var bioHtml = ex.bio.map(function(item) { return '<li>✓ ' + escapeHtml(item) + '</li>'; }).join('');
+      var errHtml = ex.mistakes.map(function(item) { return '<li>✗ ' + escapeHtml(item) + '</li>'; }).join('');
+      var dayKey = 'home-' + dayNum;
+      return '<div class="ex-compact-card" id="card-' + ex.id + '">' +
+        '<div class="ex-compact-header" onclick="toggleExerciseAccordion(\'' + ex.id + '\')">' +
+          '<div class="ex-check-circle" id="check-btn-' + ex.id + '" onclick="event.stopPropagation(); toggleExerciseCheck(\'' + ex.id + '\', \'' + dayKey + '\');" title="Marcar como culminado">' +
+            '<span class="check-icon">✓</span>' +
+          '</div>' +
+          '<div class="ex-compact-info">' +
+            '<div class="ex-compact-title">' +
+              '<span class="ex-compact-num">' + escapeHtml(ex.num) + '</span>' +
+              '<span class="ex-compact-name">' + escapeHtml(ex.name) + '</span>' +
+            '</div>' +
+            '<div class="ex-compact-sub">' +
+              '<span class="ex-chip-sets">' + escapeHtml(ex.sets) + '</span>' +
+              '<span class="ex-chip-weight">' + escapeHtml(ex.weight) + '</span>' +
+              '<span class="ex-chip-muscle">' + escapeHtml(ex.muscle) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="ex-compact-arrow" id="arrow-' + ex.id + '">▼</div>' +
+        '</div>' +
+        '<div class="ex-compact-body" id="body-' + ex.id + '" style="display: none;">' +
+          '<div class="ex-params-grid">' +
+            '<div class="param-box"><div class="p-lbl">Series / Reps</div><div class="p-val">' + escapeHtml(ex.sets) + '</div></div>' +
+            '<div class="param-box"><div class="p-lbl">Descanso</div><div class="p-val">' + escapeHtml(ex.rest) + '</div></div>' +
+            '<div class="param-box"><div class="p-lbl">Modalidad</div><div class="p-val">' + escapeHtml(ex.weight) + '</div></div>' +
+          '</div>' +
+          '<div class="ex-section-box">' +
+            '<div class="ex-sec-title">🎯 Técnica de Ejecución Correcta</div>' +
+            '<div class="ex-sec-text">' + escapeHtml(ex.tech) + '</div>' +
+          '</div>' +
+          '<div class="ex-biofeedback-box">' +
+            '<div class="ex-sec-title" style="color:#34d399;">💡 ¿Cómo saber si lo estás haciendo bien?</div>' +
+            '<ul class="ex-check-list">' + bioHtml + '</ul>' +
+          '</div>' +
+          '<div class="ex-mistakes-box">' +
+            '<div class="ex-sec-title" style="color:#f87171;">⚠️ Errores comunes a evitar</div>' +
+            '<ul class="ex-mistake-list">' + errHtml + '</ul>' +
+          '</div>' +
+          '<div class="ex-actions-bar">' +
+            '<a class="video-link-btn" href="https://www.youtube.com/results?search_query=' + ex.videoQ + '" rel="noopener noreferrer" target="_blank">▶ Ver Técnica en Video</a>' +
+          '</div>' +
+          '<div class="alt-block dumbbell-alt">' +
+            '<div class="alt-header"><span class="alt-badge">🏠 Plan B: Variante 100% Piso / Más Accesible</span><span class="alt-condition">(Sin muebles o si fatiga)</span></div>' +
+            '<div class="alt-name"><strong>' + escapeHtml(ex.planB.name) + '</strong></div>' +
+            '<div class="alt-technique"><strong>Técnica:</strong> ' + escapeHtml(ex.planB.tech) + '</div>' +
+            '<div class="alt-bio"><strong>Sensación correcta:</strong> ' + escapeHtml(ex.planB.bio) + '</div>' +
+            '<a class="alt-video-btn" href="https://www.youtube.com/results?search_query=' + ex.planB.q + '" rel="noopener noreferrer" target="_blank">▶ Ver Técnica en Video</a>' +
+          '</div>' +
+          '<div class="alt-block cable-alt">' +
+            '<div class="alt-header"><span class="alt-badge cable">🔄 Plan C: Progresión / Alternativa Corporal</span><span class="alt-condition">(Variante complementaria)</span></div>' +
+            '<div class="alt-name"><strong>' + escapeHtml(ex.planC.name) + '</strong></div>' +
+            '<div class="alt-technique"><strong>Técnica:</strong> ' + escapeHtml(ex.planC.tech) + '</div>' +
+            '<div class="alt-bio"><strong>Sensación de trabajo:</strong> ' + escapeHtml(ex.planC.bio) + '</div>' +
+            '<a class="alt-video-btn" href="https://www.youtube.com/results?search_query=' + ex.planC.q + '" rel="noopener noreferrer" target="_blank">▶ Ver Variante en Video</a>' +
+          '</div>' +
+          '<div class="ex-voley-benefit"><strong>🏐 Transferencia a Voleibol &amp; Salto:</strong> ' + escapeHtml(ex.voley) + '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function renderHomeDays() {
+      var container = document.getElementById('homeDaysContainer');
+      if (!container) return;
+      container.innerHTML = HOME_DAYS_DATA.map(function(d) {
+        var tagCls = d.mode === 'hypertrophy' ? 'tag-home-hypertrophy' : 'tag-home-morning';
+        var chipsHtml = d.chips.map(function(c) { return '<span class="meta-chip">' + c + '</span>'; }).join('');
+        var warmupHtml = '';
+        if (d.warmup && d.warmup.length > 0) {
+          var wItems = d.warmup.map(function(w) {
+            return '<div class="warmup-item-card">' +
+              '<div class="warmup-item-info"><div class="warmup-item-name">⚡ ' + escapeHtml(w.name) + '</div><div class="warmup-item-desc">' + escapeHtml(w.desc) + '</div></div>' +
+              '<a class="warmup-video-btn" href="https://www.youtube.com/results?search_query=' + w.q + '" rel="noopener noreferrer" target="_blank">▶ Ver técnica</a>' +
+            '</div>';
+          }).join('');
+          warmupHtml = '<div class="warmup-box collapsed">' +
+            '<div class="warmup-box-header" onclick="toggleWarmup(\'home-' + d.day + '\')">' +
+              '<h3>🔥 Activación Rápida en Casa (4 min)</h3>' +
+              '<span id="warmupArrow-home-' + d.day + '" style="color:var(--accent-blue); font-size:0.8rem;">▼</span>' +
+            '</div>' +
+            '<div class="warmup-content" id="warmupContent-home-' + d.day + '" style="display: none;">' +
+              '<div class="warmup-items-list">' + wItems + '</div>' +
+            '</div>' +
+          '</div>';
+        }
+        var exHtml = d.exercises.map(function(ex) { return buildHomeExerciseCardHtml(ex, d.day); }).join('');
+        return '<div class="day-view-block" id="home-day-view-' + d.day + '" style="display: ' + (d.day === 1 ? 'block' : 'none') + ';">' +
+          '<div class="day-header-card">' +
+            '<span class="day-tag ' + tagCls + '">' + escapeHtml(d.tag) + '</span>' +
+            '<h2>' + escapeHtml(d.title) + '</h2>' +
+            '<p>' + escapeHtml(d.desc) + '</p>' +
+            '<div class="day-meta-chips">' + chipsHtml + '</div>' +
+          '</div>' +
+          '<div class="workout-progress-card">' +
+            '<div class="progress-info-row">' +
+              '<div class="progress-label"><span class="prog-dot"></span><strong>Progreso En Casa:</strong> <span id="prog-text-home-d' + d.day + '">0 de ' + d.exercises.length + ' completados (0%)</span></div>' +
+              '<button class="reset-day-btn" onclick="resetDayChecks(\'home-' + d.day + '\')">↺ Reiniciar</button>' +
+            '</div>' +
+            '<div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-bar-home-d' + d.day + '" style="width: 0%;"></div></div>' +
+          '</div>' +
+          '<div class="progression-guide-banner">' +
+            '<div class="prog-guide-tag">' + escapeHtml(d.bannerTag) + '</div>' +
+            '<p>' + d.bannerText + '</p>' +
+          '</div>' +
+          warmupHtml +
+          '<div class="exercise-list compact-mode">' + exHtml + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
     // SISTEMA DE ACORDEÓN COMPACTO & CHECKLIST (única definición consolidada)
     function toggleExerciseAccordion(exId) {
       var body = document.getElementById('body-' + exId);
@@ -7147,12 +7983,12 @@
       }
     }
 
-    function toggleExerciseCheck(exId, dayNum) {
+    function toggleExerciseCheck(exId, dayKey) {
       var checks = JSON.parse(SafeStorage.get('voleyfit_checks', '{}'));
       checks[exId] = !checks[exId];
       SafeStorage.set('voleyfit_checks', JSON.stringify(checks));
       applyCheckUI(exId, checks[exId]);
-      updateDayProgress(dayNum);
+      updateDayProgress(dayKey);
     }
 
     function applyCheckUI(exId, isChecked) {
@@ -7162,8 +7998,28 @@
       if (card) card.classList.toggle('completed', !!isChecked);
     }
 
-    function updateDayProgress(dayNum) {
-      var dayBlock = document.getElementById('day-view-' + dayNum);
+    function resolveDayScope(dayKey) {
+      var keyStr = String(dayKey);
+      if (keyStr.indexOf('home-') === 0) {
+        var hd = keyStr.replace('home-', '');
+        return {
+          blockId: 'home-day-view-' + hd,
+          barId: 'prog-bar-home-d' + hd,
+          textId: 'prog-text-home-d' + hd,
+          label: 'Día ' + hd + ' (En Casa)'
+        };
+      }
+      return {
+        blockId: 'day-view-' + keyStr,
+        barId: 'prog-bar-d' + keyStr,
+        textId: 'prog-text-d' + keyStr,
+        label: 'Día ' + keyStr
+      };
+    }
+
+    function updateDayProgress(dayKey) {
+      var scope = resolveDayScope(dayKey);
+      var dayBlock = document.getElementById(scope.blockId);
       if (!dayBlock) return;
       var checks = JSON.parse(SafeStorage.get('voleyfit_checks', '{}'));
       var cards = dayBlock.querySelectorAll('.ex-compact-card');
@@ -7175,15 +8031,16 @@
         if (checks[id]) completed++;
       });
       var pct = Math.round((completed / total) * 100);
-      var bar = document.getElementById('prog-bar-d' + dayNum);
-      var text = document.getElementById('prog-text-d' + dayNum);
+      var bar = document.getElementById(scope.barId);
+      var text = document.getElementById(scope.textId);
       if (bar) bar.style.width = pct + '%';
       if (text) text.textContent = completed + ' de ' + total + ' completados (' + pct + '%)';
     }
 
-    function resetDayChecks(dayNum) {
-      if (!confirm('¿Deseas reiniciar los checks del Día ' + dayNum + ' para una nueva sesión?')) return;
-      var dayBlock = document.getElementById('day-view-' + dayNum);
+    function resetDayChecks(dayKey) {
+      var scope = resolveDayScope(dayKey);
+      if (!confirm('¿Deseas reiniciar los checks del ' + scope.label + ' para una nueva sesión?')) return;
+      var dayBlock = document.getElementById(scope.blockId);
       if (!dayBlock) return;
       var checks = JSON.parse(SafeStorage.get('voleyfit_checks', '{}'));
       var cards = dayBlock.querySelectorAll('.ex-compact-card');
@@ -7193,7 +8050,7 @@
         applyCheckUI(id, false);
       });
       SafeStorage.set('voleyfit_checks', JSON.stringify(checks));
-      updateDayProgress(dayNum);
+      updateDayProgress(dayKey);
     }
 
     function loadAllChecks() {
@@ -7203,6 +8060,7 @@
       }
       for (var d = 1; d <= 7; d++) {
         updateDayProgress(d);
+        updateDayProgress('home-' + d);
       }
     }
 
@@ -7220,6 +8078,7 @@
 
     // Inicialización única al cargar la página
     document.addEventListener('DOMContentLoaded', function() {
+      renderHomeDays();
       ensureInitialLogsSeeded();
       renderSavedLogs();
       loadAllChecks();

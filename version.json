@@ -1,5 +1,5 @@
 {
-  "version": "v14",
-  "buildTime": 1795899000000,
-  "releaseNotes": "Hip Thrust en Máquina (Día 2), Máquina de Rotación de Torso (Día 4), actualización proporcional de pesos, Bitácora Pro con PRs/edición/backup JSON, Plan Anti-Estancamiento nutricional y corrección de bugs v13"
+  "version": "v15",
+  "buildTime": 1795985400000,
+  "releaseNotes": "Nueva pestaña Entrena en Casa 100% peso corporal sin material: Hipertrofia (Días 1, 2, 4, 6) y Rutina Matutina al despertar (Días 3, 5, 7)"
 }

@@ -35,6 +35,10 @@
 | **Día 6 (Sáb)** | Cadena Posterior + Hombros 3D & Brazos | Peso Muerto Rumano, Leg Curl, Sóleo, Militar, Laterales, Brazos + Vóley Tarde | Fuerza & Estética |
 | **Día 7 (Dom)** | Regeneración Total & Movilidad | Apertura torácica, Estiramiento Psoas/Cadera, Ducha caliente/Sauna | Relajación y Salud |
 
+### Alternativa 🏠 Entrena en Casa (100% Peso Corporal Sin Material)
+* **Días de Hipertrofia (Días 1, 2, 4 y 6):** Reemplazo completo en casa con tempo lento `3-1-1`, pausas isométricas y progresiones unilaterales (solo suelo, pared y borde opcional de cama/silla).
+* **Días Matutinos al Despertar (Días 3, 5 y 7):** Rutina distinta de 10–15 min ni bien te levantas para movilidad articular (Mié), activación reactiva pre-partido (Vie) y reset dominical (Dom).
+
 ---
 
 ## 3. Pesos Actualizados (Progresión Nov 2026)

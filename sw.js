@@ -1,4 +1,4 @@
-const CACHE_NAME = 'voleyfit-v14';
+const CACHE_NAME = 'voleyfit-v15';
 const CRITICAL_ASSETS = [
   './',
   './index.html',

@@ -1,8 +1,11 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../auth/domain/auth_repository.dart';
 import '../../auth/domain/auth_user.dart';
@@ -28,19 +31,69 @@ class AthleteProfileScreen extends StatefulWidget {
 
 class _AthleteProfileScreenState extends State<AthleteProfileScreen> {
   final ImagePicker _picker = ImagePicker();
+  Uint8List? _avatarBytes;
   File? _localAvatarFile;
   bool _isSaving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSavedAvatar();
+  }
+
+  Future<void> _loadSavedAvatar() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final base64String =
+          prefs.getString('voleyfit_avatar_b64_${widget.user.uid}');
+      if (base64String != null && mounted) {
+        setState(() {
+          _avatarBytes = base64Decode(base64String);
+        });
+        return;
+      }
+      final localPath =
+          prefs.getString('voleyfit_avatar_path_${widget.user.uid}');
+      if (localPath != null && mounted) {
+        final file = File(localPath);
+        if (file.existsSync()) {
+          setState(() {
+            _localAvatarFile = file;
+          });
+        }
+      }
+    } catch (_) {}
+  }
 
   Future<void> _pickAvatar() async {
     try {
       final picked = await _picker.pickImage(
         source: ImageSource.gallery,
+        maxWidth: 400,
+        maxHeight: 400,
         imageQuality: 75,
       );
       if (picked != null && mounted) {
-        setState(() {
-          _localAvatarFile = File(picked.path);
-        });
+        final bytes = await picked.readAsBytes();
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString(
+          'voleyfit_avatar_b64_${widget.user.uid}',
+          base64Encode(bytes),
+        );
+        await prefs.setString(
+          'voleyfit_avatar_path_${widget.user.uid}',
+          picked.path,
+        );
+
+        if (mounted) {
+          setState(() {
+            _avatarBytes = bytes;
+            _localAvatarFile = File(picked.path);
+          });
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('✅ Foto de perfil guardada permanentemente.')),
+          );
+        }
       }
     } catch (e) {
       if (mounted) {
@@ -192,13 +245,16 @@ class _AthleteProfileScreenState extends State<AthleteProfileScreen> {
                             radius: 42,
                             backgroundColor:
                                 theme.colorScheme.primary.withValues(alpha: 0.15),
-                            backgroundImage: _localAvatarFile != null
-                                ? FileImage(_localAvatarFile!)
-                                : (widget.user.photoUrl != null
-                                    ? NetworkImage(widget.user.photoUrl!)
-                                        as ImageProvider
-                                    : null),
-                            child: _localAvatarFile == null &&
+                            backgroundImage: _avatarBytes != null
+                                ? MemoryImage(_avatarBytes!)
+                                : (_localAvatarFile != null
+                                    ? FileImage(_localAvatarFile!)
+                                    : (widget.user.photoUrl != null
+                                        ? NetworkImage(widget.user.photoUrl!)
+                                            as ImageProvider
+                                        : null)),
+                            child: _avatarBytes == null &&
+                                    _localAvatarFile == null &&
                                     widget.user.photoUrl == null
                                 ? Icon(
                                     Icons.person_rounded,

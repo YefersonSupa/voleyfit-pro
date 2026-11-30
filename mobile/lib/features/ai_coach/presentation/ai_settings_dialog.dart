@@ -23,6 +23,7 @@ class _AiSettingsDialogState extends State<AiSettingsDialog> {
   late AiProviderType _selectedProvider;
   late TextEditingController _apiKeyCtrl;
   late TextEditingController _modelCtrl;
+  late String _thinkingLevel;
   bool _obscureKey = true;
   bool _isSaving = false;
 
@@ -32,6 +33,7 @@ class _AiSettingsDialogState extends State<AiSettingsDialog> {
     _selectedProvider = widget.initialSettings.provider;
     _apiKeyCtrl = TextEditingController(text: widget.initialSettings.apiKey);
     _modelCtrl = TextEditingController(text: widget.initialSettings.modelName);
+    _thinkingLevel = widget.initialSettings.thinkingLevel;
   }
 
   @override
@@ -71,6 +73,7 @@ class _AiSettingsDialogState extends State<AiSettingsDialog> {
       modelName: _modelCtrl.text.trim().isEmpty
           ? _selectedProvider.defaultModel
           : _modelCtrl.text.trim(),
+      thinkingLevel: _thinkingLevel,
     );
     await AiProviderSettings.saveForUser(widget.uid, nextSettings);
     if (mounted) {
@@ -194,11 +197,37 @@ class _AiSettingsDialogState extends State<AiSettingsDialog> {
             TextField(
               key: const Key('ai_model_input'),
               controller: _modelCtrl,
+              onChanged: (_) => setState(() {}),
               decoration: const InputDecoration(
                 labelText: 'Modelo activo (editable para nuevas versiones)',
-                helperText: 'Ej. gemini-2.0-flash, gemini-1.5-pro, gpt-4o...',
+                helperText: 'Ej. gemini-4-hydrogen, gemini-4-carbon, gemini-3.5-flash-lite, gpt-4o...',
               ),
             ),
+            if (_selectedProvider == AiProviderType.gemini) ...[
+              const SizedBox(height: 12),
+              const Text(
+                '3. Nivel de pensamiento:',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+              ),
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: AiProviderSettings.allowedThinkingLevels(
+                  _modelCtrl.text,
+                ).map((lvl) {
+                  final selected = _thinkingLevel == lvl;
+                  return ChoiceChip(
+                    label: Text(
+                      lvl == 'auto' ? 'Predeterminado' : lvl,
+                      style: const TextStyle(fontSize: 11.5),
+                    ),
+                    selected: selected,
+                    onSelected: (_) => setState(() => _thinkingLevel = lvl),
+                  );
+                }).toList(),
+              ),
+            ],
           ],
         ),
       ),

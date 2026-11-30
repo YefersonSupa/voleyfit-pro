@@ -59,12 +59,12 @@ void main() {
 
       expect(find.text('Enlazar tu IA de Confianza'), findsOneWidget);
       await tester.enterText(find.byKey(const Key('ai_api_key_input')), 'AIzaDemo123');
-      await tester.tap(find.text('gemini-1.5-pro'));
+      await tester.tap(find.text('gemini-4-carbon'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('save_ai_settings_btn')));
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('gemini-1.5-pro'), findsWidgets);
+      expect(find.textContaining('gemini-4-carbon'), findsWidgets);
 
       // Envía consulta técnica
       await tester.enterText(
@@ -101,7 +101,7 @@ void main() {
           settings: const AiProviderSettings(
             provider: AiProviderType.gemini,
             apiKey: 'AIzaDemo123',
-            modelName: 'gemini-2.0-flash',
+            modelName: 'gemini-4-hydrogen',
           ),
           currentExam: MedicalExam.defaultBaseline(),
         );

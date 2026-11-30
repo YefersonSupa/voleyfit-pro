@@ -90,14 +90,28 @@ Subiste casi 1 kg limpio manteniendo tu porcentaje de grasa controlado.
       const geminiSettings = AiProviderSettings(
         provider: AiProviderType.gemini,
         apiKey: 'AIzaTestKey123',
-        modelName: 'gemini-1.5-pro',
+        modelName: 'gemini-4-carbon',
+        thinkingLevel: 'high',
       );
       await AiProviderSettings.saveForUser(uid, geminiSettings);
 
       final loaded = await AiProviderSettings.loadForUser(uid);
       expect(loaded.provider, AiProviderType.gemini);
       expect(loaded.apiKey, 'AIzaTestKey123');
-      expect(loaded.modelName, 'gemini-1.5-pro');
+      expect(loaded.modelName, 'gemini-4-carbon');
+      expect(loaded.thinkingLevel, 'high');
+      expect(
+        AiProviderSettings.allowedThinkingLevels('gemini-4-carbon'),
+        isNot(contains('xhigh')),
+      );
+      expect(
+        AiProviderSettings.allowedThinkingLevels('gemini-4-hydrogen'),
+        contains('xhigh'),
+      );
+      expect(
+        AiProviderSettings.allowedThinkingLevels('gemini-3.5-flash-lite'),
+        contains('minimal'),
+      );
 
       const openaiSettings = AiProviderSettings(
         provider: AiProviderType.openAi,

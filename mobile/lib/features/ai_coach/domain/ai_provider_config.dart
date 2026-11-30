@@ -33,7 +33,7 @@ extension AiProviderTypeExtension on AiProviderType {
   String get defaultModel {
     switch (this) {
       case AiProviderType.gemini:
-        return 'gemini-2.0-flash';
+        return 'gemini-4-hydrogen';
       case AiProviderType.openAi:
         return 'gpt-4o-mini';
       case AiProviderType.claude:
@@ -45,10 +45,11 @@ extension AiProviderTypeExtension on AiProviderType {
     switch (this) {
       case AiProviderType.gemini:
         return const [
-          'gemini-2.0-flash',
-          'gemini-1.5-pro',
-          'gemini-1.5-flash',
-          'gemini-2.5-flash-preview-04-17',
+          'gemini-4-hydrogen',
+          'gemini-3.5-flash-lite',
+          'gemini-4-carbon',
+          'gemini-4-neon',
+          'gemini-4-argon',
         ];
       case AiProviderType.openAi:
         return const [
@@ -92,24 +93,39 @@ class AiProviderSettings {
   final AiProviderType provider;
   final String apiKey;
   final String modelName;
+  final String thinkingLevel;
 
   const AiProviderSettings({
     this.provider = AiProviderType.gemini,
     this.apiKey = '',
     String? modelName,
+    this.thinkingLevel = 'auto',
   }) : modelName = modelName ??
             (provider == AiProviderType.gemini
-                ? 'gemini-2.0-flash'
+                ? 'gemini-4-hydrogen'
                 : provider == AiProviderType.openAi
                     ? 'gpt-4o-mini'
                     : 'claude-3-5-haiku-latest');
 
   bool get hasValidKey => apiKey.trim().isNotEmpty;
 
+  /// Niveles de pensamiento permitidos según la tabla oficial de modelos Gemini.
+  static List<String> allowedThinkingLevels(String model) {
+    final lower = model.trim().toLowerCase();
+    if (lower.contains('flash-lite')) {
+      return const ['auto', 'minimal', 'low', 'medium', 'high'];
+    }
+    if (lower.contains('carbon') || lower.contains('argon')) {
+      return const ['auto', 'low', 'medium', 'high'];
+    }
+    return const ['auto', 'low', 'medium', 'high', 'xhigh'];
+  }
+
   AiProviderSettings copyWith({
     AiProviderType? provider,
     String? apiKey,
     String? modelName,
+    String? thinkingLevel,
   }) {
     final nextProvider = provider ?? this.provider;
     return AiProviderSettings(
@@ -119,6 +135,7 @@ class AiProviderSettings {
           (provider != null && provider != this.provider
               ? nextProvider.defaultModel
               : this.modelName),
+      thinkingLevel: thinkingLevel ?? this.thinkingLevel,
     );
   }
 
@@ -134,11 +151,15 @@ class AiProviderSettings {
     final modelName =
         prefs.getString('voleyfit_ai_model_${uid}_${provider.name}') ??
             provider.defaultModel;
+    final thinkingLevel =
+        prefs.getString('voleyfit_ai_thinking_${uid}_${provider.name}') ??
+            'auto';
 
     return AiProviderSettings(
       provider: provider,
       apiKey: apiKey,
       modelName: modelName,
+      thinkingLevel: thinkingLevel,
     );
   }
 
@@ -154,6 +175,10 @@ class AiProviderSettings {
       settings.modelName.trim().isEmpty
           ? settings.provider.defaultModel
           : settings.modelName.trim(),
+    );
+    await prefs.setString(
+      'voleyfit_ai_thinking_${uid}_${settings.provider.name}',
+      settings.thinkingLevel,
     );
   }
 

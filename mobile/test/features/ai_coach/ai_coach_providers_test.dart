@@ -5,12 +5,86 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:voleyfit_mobile/features/ai_coach/data/providers/claude_provider_client.dart';
+import 'package:voleyfit_mobile/features/ai_coach/data/providers/gemini_provider_client.dart';
 import 'package:voleyfit_mobile/features/ai_coach/data/providers/openai_provider_client.dart';
 import 'package:voleyfit_mobile/features/ai_coach/domain/ai_chat_message.dart';
 import 'package:voleyfit_mobile/features/ai_coach/domain/ai_provider_config.dart';
 
 void main() {
-  group('Multi-Provider AI Client Tests (OpenAI & Claude)', () {
+  group('Multi-Provider AI Client Tests (Gemini 4, OpenAI & Claude)', () {
+    test('GeminiProviderClient usa Interactions API v1 con gemini-4-hydrogen e imagen multimodal', () async {
+      late Map<String, dynamic> capturedBody;
+      late Map<String, String> capturedHeaders;
+
+      final mockHttp = MockClient((request) async {
+        expect(request.url.toString(), 'https://generativelanguage.googleapis.com/v1/interactions');
+        capturedHeaders = request.headers;
+        capturedBody = jsonDecode(request.body) as Map<String, dynamic>;
+        return http.Response(
+          jsonEncode({
+            'id': 'v1_test_interaction',
+            'status': 'completed',
+            'steps': [
+              {
+                'type': 'thought',
+                'summary': [
+                  {'type': 'text', 'text': 'Analizando máquina de poleas...'}
+                ]
+              },
+              {
+                'type': 'model_output',
+                'content': [
+                  {'type': 'text', 'text': 'Es una Polea Alta (Lat Pulldown) para espalda.'}
+                ]
+              }
+            ]
+          }),
+          200,
+        );
+      });
+
+      final client = GeminiProviderClient(httpClient: mockHttp);
+      final reply = await client.generateReply(
+        prompt: '¿Qué máquina es esta?',
+        imageBytes: Uint8List.fromList([9, 8, 7]),
+        systemContext: 'Contexto VoleyFit 55.3kg',
+        history: [
+          AiChatMessage(
+            id: 'g1',
+            text: 'Hola coach',
+            isUser: true,
+            timestamp: DateTime(2026, 11, 29),
+          ),
+          AiChatMessage(
+            id: 'g2',
+            text: '¡Hola! ¿Qué entrenamos hoy?',
+            isUser: false,
+            timestamp: DateTime(2026, 11, 29),
+          ),
+        ],
+        settings: const AiProviderSettings(
+          provider: AiProviderType.gemini,
+          apiKey: 'AIzaTestGemini4',
+          modelName: 'gemini-4-hydrogen',
+          thinkingLevel: 'xhigh',
+        ),
+      );
+
+      expect(reply, 'Es una Polea Alta (Lat Pulldown) para espalda.');
+      expect(capturedHeaders['x-goog-api-key'], 'AIzaTestGemini4');
+      expect(capturedHeaders['Api-Revision'], '2026-05-20');
+      expect(capturedBody['model'], 'gemini-4-hydrogen');
+      expect(capturedBody['store'], isFalse);
+      expect(capturedBody['system_instruction'], 'Contexto VoleyFit 55.3kg');
+      final genCfg = capturedBody['generation_config'] as Map<String, dynamic>;
+      expect(genCfg['thinking_level'], 'xhigh');
+      expect(genCfg.containsKey('temperature'), isFalse);
+      final inputTurns = capturedBody['input'] as List<dynamic>;
+      expect(inputTurns.length, 3);
+      expect(inputTurns.last['type'], 'user_input');
+      final lastContent = inputTurns.last['content'] as List<dynamic>;
+      expect(lastContent.any((p) => p['type'] == 'image'), isTrue);
+    });
     test('OpenAiProviderClient envía payload multimodal con contexto e historial', () async {
       late Map<String, dynamic> capturedBody;
       late Map<String, String> capturedHeaders;

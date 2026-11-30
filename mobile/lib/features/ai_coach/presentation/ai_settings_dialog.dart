@@ -2,17 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../data/providers/ai_provider_client.dart';
+import '../data/providers/claude_provider_client.dart';
+import '../data/providers/gemini_provider_client.dart';
+import '../data/providers/openai_provider_client.dart';
 import '../domain/ai_provider_config.dart';
 
 /// Diálogo interactivo para enlazar cuenta de IA (Gemini, ChatGPT, Claude) y elegir modelo sin tocar código.
 class AiSettingsDialog extends StatefulWidget {
   final String uid;
   final AiProviderSettings initialSettings;
+  final Future<String> Function(AiProviderSettings settings)? onTestConnection;
 
   const AiSettingsDialog({
     super.key,
     required this.uid,
     required this.initialSettings,
+    this.onTestConnection,
   });
 
   @override
@@ -26,6 +32,9 @@ class _AiSettingsDialogState extends State<AiSettingsDialog> {
   late String _thinkingLevel;
   bool _obscureKey = true;
   bool _isSaving = false;
+  bool _isTesting = false;
+  bool? _testSuccess;
+  String? _testMessage;
 
   @override
   void initState() {
@@ -57,6 +66,8 @@ class _AiSettingsDialogState extends State<AiSettingsDialog> {
       _selectedProvider = next;
       _apiKeyCtrl.text = savedKey;
       _modelCtrl.text = savedModel;
+      _testSuccess = null;
+      _testMessage = null;
     });
   }
 
@@ -65,9 +76,8 @@ class _AiSettingsDialogState extends State<AiSettingsDialog> {
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
-  Future<void> _save() async {
-    setState(() => _isSaving = true);
-    final nextSettings = AiProviderSettings(
+  AiProviderSettings _buildCurrentSettings() {
+    return AiProviderSettings(
       provider: _selectedProvider,
       apiKey: _apiKeyCtrl.text.trim(),
       modelName: _modelCtrl.text.trim().isEmpty
@@ -75,6 +85,63 @@ class _AiSettingsDialogState extends State<AiSettingsDialog> {
           : _modelCtrl.text.trim(),
       thinkingLevel: _thinkingLevel,
     );
+  }
+
+  Future<void> _testConnection() async {
+    final settings = _buildCurrentSettings();
+    if (!settings.hasValidKey) {
+      setState(() {
+        _testSuccess = false;
+        _testMessage = 'Primero pega tu API Key para poder probar la conexión.';
+      });
+      return;
+    }
+
+    setState(() {
+      _isTesting = true;
+      _testSuccess = null;
+      _testMessage = null;
+    });
+
+    try {
+      String reply;
+      if (widget.onTestConnection != null) {
+        reply = await widget.onTestConnection!(settings);
+      } else {
+        final AiProviderClient client = switch (settings.provider) {
+          AiProviderType.gemini => GeminiProviderClient(),
+          AiProviderType.openAi => OpenAiProviderClient(),
+          AiProviderType.claude => ClaudeProviderClient(),
+        };
+        reply = await client
+            .generateReply(
+              prompt: 'Responde únicamente: CONEXION OK',
+              systemContext: 'Responde en máximo 5 palabras.',
+              history: const [],
+              settings: settings,
+            )
+            .timeout(const Duration(seconds: 20));
+      }
+      if (!mounted) return;
+      setState(() {
+        _testSuccess = true;
+        _testMessage =
+            'Conectado a ${settings.provider.shortName} (${settings.modelName}): "$reply"';
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _testSuccess = false;
+        _testMessage = 'Fallo de conexión: $e';
+      });
+    } finally {
+      if (mounted) setState(() => _isTesting = false);
+    }
+  }
+
+  Future<void> _save() async {
+    setState(() => _isSaving = true);
+    final nextSettings = _buildCurrentSettings();
     await AiProviderSettings.saveForUser(widget.uid, nextSettings);
     if (mounted) {
       Navigator.of(context).pop(nextSettings);
@@ -226,6 +293,61 @@ class _AiSettingsDialogState extends State<AiSettingsDialog> {
                     onSelected: (_) => setState(() => _thinkingLevel = lvl),
                   );
                 }).toList(),
+              ),
+            ],
+            const SizedBox(height: 14),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                key: const Key('test_ai_connection_btn'),
+                onPressed: _isTesting || _isSaving ? null : _testConnection,
+                icon: _isTesting
+                    ? const SizedBox(
+                        width: 14,
+                        height: 14,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.wifi_tethering_rounded, size: 18),
+                label: Text(_isTesting ? 'Verificando clave...' : 'Probar Conexión'),
+              ),
+            ),
+            if (_testMessage != null) ...[
+              const SizedBox(height: 8),
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: (_testSuccess == true
+                          ? AppTheme.accentEmerald
+                          : AppTheme.errorRed)
+                      .withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: _testSuccess == true
+                        ? AppTheme.accentEmerald
+                        : AppTheme.errorRed,
+                  ),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      _testSuccess == true
+                          ? Icons.check_circle_rounded
+                          : Icons.error_outline_rounded,
+                      size: 16,
+                      color: _testSuccess == true
+                          ? AppTheme.accentEmerald
+                          : AppTheme.errorRed,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        _testMessage!,
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           ],

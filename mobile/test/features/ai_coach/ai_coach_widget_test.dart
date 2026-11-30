@@ -6,6 +6,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:voleyfit_mobile/features/ai_coach/data/in_memory_ai_coach_repository.dart';
 import 'package:voleyfit_mobile/features/ai_coach/domain/ai_provider_config.dart';
+import 'package:voleyfit_mobile/features/ai_coach/presentation/ai_settings_dialog.dart';
 import 'package:voleyfit_mobile/features/athlete/data/in_memory_athlete_repository.dart';
 import 'package:voleyfit_mobile/features/athlete/domain/athlete_models.dart';
 import 'package:voleyfit_mobile/features/auth/data/mock_auth_repository.dart';
@@ -132,6 +133,33 @@ void main() {
       final updatedExam = await athleteRepo.getMedicalExamStream(testUser.uid).first;
       expect(updatedExam.weightKg, '56.2');
       expect(updatedExam.armCm, '25.6');
+    });
+
+    testWidgets('AiSettingsDialog prueba la conexión en vivo y muestra éxito o error', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: AiSettingsDialog(
+              uid: testUser.uid,
+              initialSettings: const AiProviderSettings(
+                provider: AiProviderType.gemini,
+                apiKey: 'AIzaTestKeyOk',
+                modelName: 'gemini-4-hydrogen',
+              ),
+              onTestConnection: (settings) async => 'CONEXION OK',
+            ),
+          ),
+        ),
+      );
+
+      final testBtn = find.byKey(const Key('test_ai_connection_btn'));
+      await tester.ensureVisible(testBtn);
+      await tester.pumpAndSettle();
+
+      await tester.tap(testBtn);
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('Conectado a Gemini (gemini-4-hydrogen): "CONEXION OK"'), findsOneWidget);
     });
   });
 }

@@ -85,6 +85,43 @@ void main() {
       final lastContent = inputTurns.last['content'] as List<dynamic>;
       expect(lastContent.any((p) => p['type'] == 'image'), isTrue);
     });
+
+    test('GeminiProviderClient usa endpoint estándar v1beta con gemini-2.0-flash e imagen', () async {
+      final mockHttp = MockClient((request) async {
+        expect(
+          request.url.toString(),
+          'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=AIzaStudioKeyStandard',
+        );
+        return http.Response(
+          jsonEncode({
+            'candidates': [
+              {
+                'content': {
+                  'parts': [
+                    {'text': 'CONEXION OK desde Google AI Studio.'}
+                  ]
+                }
+              }
+            ]
+          }),
+          200,
+        );
+      });
+
+      final client = GeminiProviderClient(httpClient: mockHttp);
+      final reply = await client.generateReply(
+        prompt: 'Prueba',
+        systemContext: 'Contexto VoleyFit',
+        history: const [],
+        settings: const AiProviderSettings(
+          provider: AiProviderType.gemini,
+          apiKey: 'AIzaStudioKeyStandard',
+          modelName: 'gemini-2.0-flash',
+        ),
+      );
+
+      expect(reply, 'CONEXION OK desde Google AI Studio.');
+    });
     test('OpenAiProviderClient envía payload multimodal con contexto e historial', () async {
       late Map<String, dynamic> capturedBody;
       late Map<String, String> capturedHeaders;

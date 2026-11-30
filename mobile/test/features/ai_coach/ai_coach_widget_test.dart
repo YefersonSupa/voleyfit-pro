@@ -60,9 +60,13 @@ void main() {
 
       expect(find.text('Enlazar tu IA de Confianza'), findsOneWidget);
       await tester.enterText(find.byKey(const Key('ai_api_key_input')), 'AIzaDemo123');
-      await tester.tap(find.text('gemini-4-carbon'));
+      final carbonChip = find.text('gemini-4-carbon');
+      await tester.ensureVisible(carbonChip);
+      await tester.tap(carbonChip);
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('save_ai_settings_btn')));
+      final saveBtn = find.byKey(const Key('save_ai_settings_btn'));
+      await tester.ensureVisible(saveBtn);
+      await tester.tap(saveBtn);
       await tester.pumpAndSettle();
 
       expect(find.textContaining('gemini-4-carbon'), findsWidgets);

@@ -1,0 +1,7 @@
+# Plantilla de configuración de firma para Build Release en Android
+# Copiar este archivo como 'key.properties' y rellenar con tus credenciales reales.
+# NUNCA subas 'key.properties' ni archivos '*.jks' al repositorio.
+storePassword=tu_password_keystore
+keyPassword=tu_password_alias
+keyAlias=upload
+storeFile=app/upload-keystore.jks

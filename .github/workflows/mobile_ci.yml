@@ -1,0 +1,39 @@
+name: VoleyFit Mobile CI
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'mobile/**'
+      - '.github/workflows/mobile_ci.yml'
+  pull_request:
+    branches: [ main, master ]
+    paths:
+      - 'mobile/**'
+
+jobs:
+  analyze_and_test:
+    name: Flutter Analyze & Unit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Instalar dependencias
+        working-directory: mobile
+        run: flutter pub get
+
+      - name: Análisis estático estricto
+        working-directory: mobile
+        run: flutter analyze --fatal-infos
+
+      - name: Ejecutar suite de pruebas unitarias y widgets
+        working-directory: mobile
+        run: flutter test

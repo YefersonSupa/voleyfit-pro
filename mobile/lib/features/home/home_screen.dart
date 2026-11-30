@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_theme.dart';
+import '../ai_coach/domain/ai_coach_repository.dart';
+import '../ai_coach/presentation/ai_coach_sheet.dart';
 import '../athlete/domain/athlete_repository.dart';
 import '../athlete/presentation/athlete_profile_screen.dart';
 import '../athlete/presentation/voley_nutrition_screen.dart';
@@ -14,12 +17,14 @@ class RepositoryProvider extends InheritedWidget {
   final AuthRepository authRepository;
   final WorkoutRepository workoutRepository;
   final AthleteRepository athleteRepository;
+  final AiCoachRepository aiCoachRepository;
 
   const RepositoryProvider({
     super.key,
     required this.authRepository,
     required this.workoutRepository,
     required this.athleteRepository,
+    required this.aiCoachRepository,
     required super.child,
   });
 
@@ -34,7 +39,8 @@ class RepositoryProvider extends InheritedWidget {
   bool updateShouldNotify(RepositoryProvider oldWidget) {
     return authRepository != oldWidget.authRepository ||
         workoutRepository != oldWidget.workoutRepository ||
-        athleteRepository != oldWidget.athleteRepository;
+        athleteRepository != oldWidget.athleteRepository ||
+        aiCoachRepository != oldWidget.aiCoachRepository;
   }
 }
 
@@ -118,6 +124,24 @@ class _HomeScreenState extends State<HomeScreen> {
       body: IndexedStack(
         index: _selectedIndex,
         children: pages,
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        key: const Key('ai_coach_fab'),
+        backgroundColor: AppTheme.accentEmerald,
+        foregroundColor: Colors.white,
+        tooltip: 'Consultar al Coach IA',
+        onPressed: () => AiCoachSheet.show(
+          context,
+          user: widget.user,
+          aiCoachRepository: repos.aiCoachRepository,
+          athleteRepository: repos.athleteRepository,
+          workoutRepository: repos.workoutRepository,
+        ),
+        icon: const Icon(Icons.auto_awesome_rounded),
+        label: const Text(
+          'Coach IA',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,

@@ -5,6 +5,9 @@ import 'package:intl/date_symbol_data_local.dart';
 
 import 'core/config/app_config.dart';
 import 'core/theme/app_theme.dart';
+import 'features/ai_coach/data/in_memory_ai_coach_repository.dart';
+import 'features/ai_coach/data/universal_ai_coach_repository.dart';
+import 'features/ai_coach/domain/ai_coach_repository.dart';
 import 'features/athlete/data/firestore_athlete_repository.dart';
 import 'features/athlete/data/in_memory_athlete_repository.dart';
 import 'features/athlete/domain/athlete_repository.dart';
@@ -59,11 +62,17 @@ Future<void> main() async {
       ? FirestoreAthleteRepository()
       : InMemoryAthleteRepository();
 
+  final AiCoachRepository aiCoachRepository =
+      firebaseInitialized && !AppConfig.useDemoMode
+      ? UniversalAiCoachRepository()
+      : InMemoryAiCoachRepository();
+
   runApp(
     VoleyFitApp(
       authRepository: authRepository,
       workoutRepository: workoutRepository,
       athleteRepository: athleteRepository,
+      aiCoachRepository: aiCoachRepository,
     ),
   );
 }
@@ -72,12 +81,14 @@ class VoleyFitApp extends StatefulWidget {
   final AuthRepository authRepository;
   final WorkoutRepository workoutRepository;
   final AthleteRepository athleteRepository;
+  final AiCoachRepository? aiCoachRepository;
 
   const VoleyFitApp({
     super.key,
     required this.authRepository,
     required this.workoutRepository,
     required this.athleteRepository,
+    this.aiCoachRepository,
   });
 
   @override
@@ -87,6 +98,8 @@ class VoleyFitApp extends StatefulWidget {
 class _VoleyFitAppState extends State<VoleyFitApp> {
   // Inicia en modo oscuro deportivo CloudJournal por defecto (conmutador disponible)
   ThemeMode _themeMode = ThemeMode.dark;
+  late final AiCoachRepository _effectiveAiCoachRepo =
+      widget.aiCoachRepository ?? InMemoryAiCoachRepository();
 
   void _toggleTheme() {
     setState(() {
@@ -101,6 +114,7 @@ class _VoleyFitAppState extends State<VoleyFitApp> {
       authRepository: widget.authRepository,
       workoutRepository: widget.workoutRepository,
       athleteRepository: widget.athleteRepository,
+      aiCoachRepository: _effectiveAiCoachRepo,
       child: MaterialApp(
         title: 'VoleyFit Pro',
         debugShowCheckedModeBanner: false,

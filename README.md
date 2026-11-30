@@ -6,7 +6,7 @@
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white)](https://dart.dev)
 [![Firebase](https://img.shields.io/badge/Firebase-Auth_%26_Firestore_Offline-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com)
-[![Tests](https://img.shields.io/badge/Tests-16%2F16_Passing-brightgreen?logo=checkmarx&logoColor=white)](.github/workflows/mobile_ci.yml)
+[![Tests](https://img.shields.io/badge/Tests-23%2F23_Passing-brightgreen?logo=checkmarx&logoColor=white)](.github/workflows/mobile_ci.yml)
 [![Linter](https://img.shields.io/badge/Flutter_Analyze-0_Issues-brightgreen)](.github/workflows/mobile_ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -39,8 +39,9 @@ Además de la PWA original alojada en GitHub Pages, el proyecto ahora incluye un
 - **Rutina Completa de 7 Días (Gym ↔ En Casa):** Conmutador instantáneo entre la rutina completa de gimnasio (38 ejercicios) y la alternativa en casa sin equipamiento, con técnicas detalladas, errores a evitar, variantes Plan B/C y enlaces a video.
 - **Temporizador de Descanso Integrado:** Presets rápidos (`45s`, `60s`, `90s`, `120s`), ajustes `±15s` y retroalimentación háptica al terminar.
 - **Bitácora Pro & Sobrecarga Progresiva:** Cálculo automático de Récords Personales (PR), historial cronológico, buscador en vivo y retroalimentación instantánea según la regla de **Doble Progresión (RIR 1-2)**.
-- **Módulos de Vóley, Nutrición y Ficha Médica:** Calentamiento pre-partido en cancha (12 min), checklist diario de superávit (2,850 kcal) y antropometría editable.
-- **Integración Continua (CI):** Pipeline en GitHub Actions (`.github/workflows/mobile_ci.yml`) que verifica `flutter analyze --fatal-infos` y la suite de 16 pruebas automatizadas.
+- **Coach Biomecánico IA Multimodal (`features/ai_coach/`):** Botón flotante global con arquitectura Multi-Proveedor BYOK (**Google Gemini** con selector de modelo, **OpenAI ChatGPT** y **Anthropic Claude**). Posee acceso integral al contexto del atleta (antropometría, últimos pesos y dieta), memoria conversacional persistente en Firestore, guardrails deportivos estrictos, identificación de máquinas con cámara y **auto-actualización de la Ficha Médica** escaneando reportes del nutricionista.
+- **Módulos de Vóley, Nutrición y Ficha Médica:** Calentamiento pre-partido en cancha (12 min), checklist diario de superávit (2,850 kcal), ficha médica editable y avatar persistente en el dispositivo.
+- **Integración Continua (CI):** Pipeline en GitHub Actions (`.github/workflows/mobile_ci.yml`) que verifica `flutter analyze --fatal-infos` y la suite de 23 pruebas automatizadas.
 
 ---
 
@@ -58,13 +59,14 @@ voleyfit-repo/
 │   ├── lib/
 │   │   ├── core/                     # Config, Excepciones, Tema Material 3 (CloudJournal)
 │   │   ├── features/
+│   │   │   ├── ai_coach/             # Coach IA Universal (Gemini/ChatGPT/Claude + OCR Ficha)
 │   │   │   ├── auth/                 # Login, Registro, Recuperación, AuthGate
 │   │   │   ├── workouts/             # Rutinas 7 Días (Gym/Casa), Temporizador, Bitácora
 │   │   │   ├── athlete/              # Vóley Pre-Partido, Dieta Mercado, Glosario, Ficha Médica
 │   │   │   └── home/                 # Navegación principal e Inyección de Dependencias
 │   │   ├── firebase_options.dart     # Configuración multipantalla de Firebase
 │   │   └── main.dart                 # Punto de entrada con persistencia offline Firestore
-│   ├── test/                         # Suite de pruebas unitarias y de widgets (16 tests)
+│   ├── test/                         # Suite de pruebas unitarias y de widgets (23 tests)
 │   ├── CHANGELOG.md                  # Historial semántico de versiones
 │   └── pubspec.yaml                  # Dependencias de Flutter y generadores de assets
 ├── .gitignore                        # Exclusión estricta de builds, cachés y secretos
